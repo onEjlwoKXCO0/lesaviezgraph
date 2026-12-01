@@ -1,0 +1,1 @@
+Deux grilles de 100 cases : 2 cases colorées pour le poids du cerveau (2 % du corps), 20 cases pour sa consommation d'énergie (20 %).

@@ -1,0 +1,1 @@
+Graphique : probabilité qu'au moins deux personnes aient le même anniversaire, 12 % à 10 personnes, 50,7 % à 23, 89 % à 40 et 99,9 % à 70. À 23 personnes, il y a 253 paires possibles.
