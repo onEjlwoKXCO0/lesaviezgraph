@@ -1,0 +1,30 @@
+name: Publier sur Instagram via l'API (sans musique) — manuel uniquement
+# Mode par défaut = mixte (remind.yml) : l'API ne peut pas ajouter de musique à un carrousel.
+# Pour revenir à la publication 100 % automatique, remettre le bloc schedule ci-dessous.
+on:
+  # schedule:
+  #   - cron: "*/30 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: repo-write, cancel-in-progress: false }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Publier le post dû
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          PUBLIC_BASE_URL: ${{ vars.PUBLIC_BASE_URL }}
+          GRAPH_VERSION: ${{ vars.GRAPH_VERSION || 'v25.0' }}
+        run: python scripts/publish.py
+      - name: Sauver le statut
+        if: always()
+        run: |
+          git config user.name "ig-bot"; git config user.email "ig-bot@users.noreply.github.com"
+          git add content/posts.json
+          git diff --cached --quiet || (git commit -m "publish: statut [skip ci]" && git pull --rebase && git push)

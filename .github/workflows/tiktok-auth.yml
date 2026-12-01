@@ -1,0 +1,36 @@
+name: "TikTok : 1re connexion"
+# 1) Ouvre le lien d'autorisation (job « lien » ci-dessous, sans code) sur ton téléphone, accepte.
+# 2) La page de retour affiche un code : relance ce workflow en le collant dans « code ».
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "Code affiché par la page de retour (laisser vide pour obtenir le lien d'autorisation)"
+        required: false
+jobs:
+  auth:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Lien d'autorisation ou échange du code
+        env:
+          PUBLIC_BASE_URL: ${{ vars.PUBLIC_BASE_URL }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          CODE: ${{ inputs.code }}
+        run: |
+          if [ -z "$CODE" ]; then
+            URL=$(python scripts/tiktok.py --auth-url)
+            echo "### Ouvre ce lien sur ton téléphone : $URL" >> "$GITHUB_STEP_SUMMARY"; echo "$URL"
+          else
+            python scripts/tiktok.py --exchange "$CODE"
+          fi
+      - name: Enregistrer le jeton en secret
+        if: ${{ inputs.code != '' }}
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          gh secret set TIKTOK_REFRESH_TOKEN --body "$(cat .tiktok_refresh)" --repo "$GITHUB_REPOSITORY"; rm -f .tiktok_refresh
+          echo "### ✓ TikTok connecté" >> "$GITHUB_STEP_SUMMARY"

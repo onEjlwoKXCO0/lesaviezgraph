@@ -1,0 +1,28 @@
+name: Tracking performance
+on:
+  schedule:
+    - cron: "17 5 * * *"   # chaque jour ~06:17 Paris (hiver)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: repo-write, cancel-in-progress: false }
+jobs:
+  insights:
+    runs-on: ubuntu-latest
+    env:
+      HAS_META: ${{ secrets.META_ACCESS_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Retrouver les posts publiés à la main + stats du jour
+        if: ${{ env.HAS_META == 'true' }}
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          GRAPH_VERSION: ${{ vars.GRAPH_VERSION || 'v25.0' }}
+        run: python scripts/insights.py
+      - run: |
+          git config user.name "ig-bot"; git config user.email "ig-bot@users.noreply.github.com"
+          git add data reports content/posts.json
+          git diff --cached --quiet || (git commit -m "insights: stats du jour [skip ci]" && git pull --rebase && git push)

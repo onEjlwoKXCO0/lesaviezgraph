@@ -1,6 +1,7 @@
 # CLAUDE.md — Le Saviez-Graph (@lesaviezgraph) · Fun facts vérifiés en infographie
 
-> Ce fichier est la mémoire du projet. Claude le lit avant chaque tâche dans ce repo.
+> Ce fichier est la mémoire technique du projet. Claude le lit avant chaque tâche dans ce repo.
+> **Mémoire des faits et décisions : `claude/journal.md` (doc du projet), à lire en premier et à mettre à jour dans le même tour à chaque info donnée par l'utilisateur.** Comptes et emails : onglet « Comptes » de la base éditoriale. Si une info manque après un résumé de conversation : relire l'historique complet (`read_conversation`, `conversation_id: "current"`) avant de répondre.
 > Objectif : produire, publier et analyser des carrousels Instagram de fun facts **vérifiés** et **dessinés en infographie**, de façon automatisée et **100 % gratuite**, avec la viralité (partages en DM) comme métrique n°1.
 
 ---

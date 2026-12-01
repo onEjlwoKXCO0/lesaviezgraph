@@ -1,0 +1,34 @@
+name: Garder les connexions vivantes (Meta + TikTok)
+on:
+  schedule:
+    - cron: "43 3 * * 1"   # chaque lundi
+  workflow_dispatch:
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      HAS_TT: ${{ secrets.TIKTOK_REFRESH_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Meta (seulement pour un jeton de 60 jours ; rien à faire avec un utilisateur système)
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          META_APP_ID: ${{ secrets.META_APP_ID }}
+          META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+          GRAPH_VERSION: ${{ vars.GRAPH_VERSION || 'v25.0' }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          NEW=$(python scripts/refresh_token.py)
+          if [ -n "$NEW" ]; then gh secret set META_ACCESS_TOKEN --body "$NEW" --repo "$GITHUB_REPOSITORY"; fi
+      - name: TikTok (le jeton de rafraîchissement dure 180 jours et change à chaque usage)
+        if: ${{ env.HAS_TT == 'true' }}
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          python scripts/tiktok.py --refresh
+          if [ -f .tiktok_refresh ]; then gh secret set TIKTOK_REFRESH_TOKEN --body "$(cat .tiktok_refresh)" --repo "$GITHUB_REPOSITORY"; rm -f .tiktok_refresh; fi
