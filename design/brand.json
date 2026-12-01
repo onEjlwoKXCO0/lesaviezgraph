@@ -1,0 +1,77 @@
+{
+  "name": "Le Saviez-Graph",
+  "signature": "le saviez graph",
+  "handle": "@lesaviezgraph",
+  "display_name": "Le Saviez-Graph · Fun facts",
+  "tagline": "Fun facts vérifiés. La preuve en un graphique.",
+  "series": {
+    "mytho": "Mytho ou pas ?",
+    "versus": "X contre Y",
+    "vie": "Ta vie en chiffres",
+    "actu": "Le fait derrière l'actu"
+  },
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "colors": {
+    "paper": "#F3EEE3",
+    "paper_dark": "#E7E0D2",
+    "ink": "#151515",
+    "muted": "#6B655B",
+    "line": "#CFC7B8",
+    "accent": "#FF4F1F"
+  },
+  "fonts": {
+    "display": "Archivo 800/900 : titres et chiffres",
+    "brand": "Space Grotesk 500/700 : signature, étiquettes, chiffres secondaires",
+    "text": "Inter 400/600 : texte courant, sources"
+  },
+  "rules": [
+    "L'orange #FF4F1F ne sert qu'à la donnée clé (le chiffre, la réponse, le dernier point).",
+    "Fond crème par défaut ; fond encre uniquement pour la question « Mytho ou pas ? ».",
+    "Chaque slide porte la signature « le saviez graph ●●●●● » et @lesaviezgraph.",
+    "Pas d'emoji dans les visuels, pas de dégradés.",
+    "Photos : toujours transformées (grain fin par défaut, réglage image_style). Sujet net sur fond simple, aucune personne reconnaissable, aucune marque, pas d'image générée par IA. Noter l'auteur et le lien dans image.credit."
+  ],
+  "pillars": {
+    "vie": {
+      "label": "TA VIE EN CHIFFRES",
+      "accent": "#FF4F1F"
+    },
+    "corps": {
+      "label": "TON CORPS EN CHIFFRES",
+      "accent": "#FF4F1F"
+    },
+    "echelle": {
+      "label": "LE MONDE À L'ÉCHELLE",
+      "accent": "#2B50FF"
+    },
+    "francophonie": {
+      "label": "FRANCOPHONIE EN CHIFFRES",
+      "accent": "#12A06B"
+    },
+    "temps": {
+      "label": "LE TEMPS EST BIZARRE",
+      "accent": "#E09A00"
+    },
+    "cerveau": {
+      "label": "TON CERVEAU TE MENT",
+      "accent": "#9B51E0"
+    },
+    "actu": {
+      "label": "LE FAIT DERRIÈRE L'ACTU",
+      "accent": "#151515"
+    },
+    "quotidien": {
+      "label": "LES DESSOUS DU QUOTIDIEN",
+      "accent": "#12A06B"
+    },
+    "mytho": {
+      "label": "MYTHO OU PAS ?",
+      "accent": "#FF4F1F"
+    }
+  },
+  "motto": "La preuve en un graphique.",
+  "image_style": "dither"
+}

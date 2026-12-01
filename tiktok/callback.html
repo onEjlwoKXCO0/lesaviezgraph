@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connexion TikTok · Le Saviez-Graph</title>
+<style>
+body{margin:0;background:#F3EEE3;color:#151515;font:17px/1.45 system-ui,sans-serif;padding:24px 18px}
+h1{font-size:24px;margin:0 0 12px}code{display:block;word-break:break-all;background:#fff;border:2px solid #151515;border-radius:8px;padding:12px;margin:12px 0;font-size:15px}
+button{border:0;background:#151515;color:#F3EEE3;font:600 16px system-ui;padding:14px 18px;border-radius:8px;min-height:48px}
+ol{padding-left:22px}.err{color:#b3261e}
+</style></head><body>
+<h1>Connexion TikTok</h1>
+<div id="out">Lecture du code…</div>
+<script>
+{
+  const q = new URLSearchParams(location.search), out = document.getElementById('out');
+  const code = q.get('code'), err = q.get('error');
+  if (!code) {
+    out.innerHTML = '';
+    const p = document.createElement('p'); p.className = 'err';
+    p.textContent = 'Pas de code reçu' + (err ? ' (' + err + ')' : '') + '. Relance le lien d’autorisation.';
+    out.appendChild(p);
+  } else {
+    out.innerHTML = '<p>Code reçu. Il est valable quelques minutes :</p><code id="c"></code>' +
+      '<button id="b">Copier le code</button>' +
+      '<ol><li>Ouvre ton dépôt GitHub › Actions › « TikTok : 1re connexion ».</li>' +
+      '<li>Run workflow › colle le code › Run.</li><li>C’est tout : le robot garde la connexion ensuite.</li></ol>';
+    document.getElementById('c').textContent = code;
+    document.getElementById('b').addEventListener('click', e => {
+      navigator.clipboard.writeText(code).then(() => { e.target.textContent = 'Copié ✓'; }, () => {});
+    });
+  }
+}
+</script>
+</body></html>

@@ -1,0 +1,15 @@
+{
+ "_doc": "Créneaux Reels (vendredi et samedi 21 h, heure de Paris). candidates = carrousels parmi lesquels le robot prend celui au meilleur ratio envois/portée ; vide = les carrousels publiés 2 à 7 jours avant. format = boucle ou révélation (test des 2 premières semaines). Le robot remplit post_id, tracks, issue, status (prepared, published, skipped, manual, error).",
+ "slots": [
+  {"date": "2026-12-04", "time": "21:00", "format": "boucle", "candidates": ["003", "005", "001"]},
+  {"date": "2026-12-05", "time": "21:00", "format": "révélation", "candidates": ["003", "005", "001"]},
+  {"date": "2026-12-11", "time": "21:00", "format": "boucle", "candidates": ["006", "009"]},
+  {"date": "2026-12-12", "time": "21:00", "format": "révélation", "candidates": ["007", "008"]},
+  {"date": "2026-12-18", "time": "21:00", "format": "révélation", "candidates": ["013", "014"]},
+  {"date": "2026-12-19", "time": "21:00", "format": "boucle", "candidates": ["012", "004"]},
+  {"date": "2026-12-25", "time": "21:00", "format": "révélation", "candidates": []},
+  {"date": "2026-12-26", "time": "21:00", "format": "révélation", "candidates": []},
+  {"date": "2027-01-01", "time": "21:00", "format": "révélation", "candidates": []},
+  {"date": "2027-01-02", "time": "21:00", "format": "révélation", "candidates": []}
+ ]
+}

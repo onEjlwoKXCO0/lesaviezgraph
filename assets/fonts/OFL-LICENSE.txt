@@ -1,0 +1,8 @@
+Polices incluses (toutes sous SIL Open Font License 1.1, usage commercial libre) :
+- Archivo (Omnibus-Type) : titres et chiffres
+- Space Grotesk (Florian Karsten) : signature « le saviez graph », étiquettes
+- Inter (Rasmus Andersson) : texte courant et sources
+Fichiers issus des paquets @fontsource (npm). Licence complète : https://openfontlicense.org
+- Caveat (Impallari Type) : annotations « au marqueur »
+Autres ressources incluses : Rough.js (MIT, Preet Shihn) pour les traits dessinés à la main ;
+pictogrammes arbre et étoile issus de Tabler Icons (MIT, Paweł Kuna).

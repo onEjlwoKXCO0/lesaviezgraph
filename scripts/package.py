@@ -1,0 +1,226 @@
+#!/usr/bin/env python3
+"""Prépare le dossier « à publier » de chaque post (mode mixte : le robot prépare, l'humain publie
+depuis son téléphone en ajoutant un son tendance).
+
+    python scripts/package.py            # tous les posts verified/ready dont le contenu a changé
+    python scripts/package.py 006 007    # seulement ces posts (forcé)
+    python scripts/package.py --hosted   # output/index.html : page des posts prêts, sans .zip
+                                         # (à héberger : artefact Claude ou GitHub Pages)
+
+Pour chaque post :
+    output/<id>/a-publier/               01.jpg … (carrousel), reel-boucle.mp4, reel-revelation.mp4,
+                                         legende.txt, alt.txt, A-FAIRE.txt (checklist)
+    output/<id>/<id>-a-publier.zip       le tout en un fichier, à télécharger sur le téléphone
+et une page récapitulative pour le téléphone : output/a-publier.html (servie par GitHub Pages),
+avec un bouton « copier la légende » par post.
+"""
+from __future__ import annotations
+
+import hashlib
+import html
+import json
+import os
+import shutil
+import subprocess
+import sys
+import zipfile
+from datetime import datetime
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from reel import make_reels  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+POSTS = ROOT / "content/posts.json"
+OUT = ROOT / "output"
+BRAND = json.loads((ROOT / "design/brand.json").read_text(encoding="utf-8"))
+FB_AUTO = os.environ.get("FB_AUTO") == "1"   # variable GitHub : 1 quand facebook.py publie sur la Page
+FB_LINE = ("NE PAS cocher « Partager sur Facebook » : le robot publie la version Facebook native le lendemain matin"
+           if FB_AUTO else "Cocher « Partager aussi sur Facebook » (tant que la publication Facebook automatique n'est pas branchée)")
+JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+
+
+def when(p: dict) -> str:
+    if not p.get("publish_at"):
+        return "date à fixer"
+    d = datetime.fromisoformat(p["publish_at"])
+    return f"{JOURS[d.weekday()]} {d:%d/%m/%Y à %H:%M} (heure de Paris)"
+
+
+def fingerprint(p: dict) -> str:
+    blob = json.dumps({"post": p, "brand": BRAND}, sort_keys=True, ensure_ascii=False)
+    for f in ("scripts/render.py", "scripts/halftone.py", "scripts/reel.py"):
+        blob += (ROOT / f).read_text(encoding="utf-8")
+    return hashlib.sha256(blob.encode()).hexdigest()[:16]
+
+
+def checklist(p: dict, n: int) -> str:
+    return f"""À PUBLIER — post {p['id']} · {when(p)}
+
+INSTAGRAM (2 min)
+[ ] + › Publication › sélectionner les {n} images dans l'ordre (01 → {n:02d})
+[ ] Icône musique › onglet « Tendances » › un son calme/instrumental (on lit pendant qu'il joue)
+[ ] Coller la légende (legende.txt)
+[ ] Paramètres avancés › Texte alternatif › coller alt.txt sur la 1re image
+[ ] {FB_LINE}
+[ ] Publier, puis répondre aux commentaires pendant la 1re heure
+
+TIKTOK (30 s)
+[ ] Ouvrir la notification TikTok (brouillon envoyé par le robot) › son tendance › coller la légende › Publier
+    (sans brouillon : bouton « TikTok » de la page, qui partage la vidéo)
+
+REEL (vendredi et samedi 21 h, si ce post a le meilleur ratio envois/portée)
+[ ] Notification le jour même vers midi : choisis le son (1, 2 ou 3), le robot publie à 21 h.
+    (Tant que Meta n'est pas branché, la notification te demande de le publier à la main.)
+
+STORY
+[ ] Repartager le carrousel en Story (quiz « vrai ou faux ? » le mercredi)
+
+Rien d'autre : Reels et stats sont automatiques{', Facebook aussi' if FB_AUTO else ''}.
+"""
+
+
+def package(p: dict, force: bool = False) -> bool:
+    pid = p["id"]
+    dest = OUT / pid / "a-publier"
+    fp = fingerprint(p)
+    stamp = dest / ".empreinte"
+    if not force and stamp.exists() and stamp.read_text() == fp:
+        return False
+    subprocess.run([sys.executable, str(ROOT / "scripts/render.py"), pid], check=True, stdout=subprocess.DEVNULL)
+    make_reels(pid, ["boucle", "revelation"])
+    if dest.exists():
+        shutil.rmtree(dest)
+    dest.mkdir(parents=True)
+    slides = sorted((OUT / pid).glob("slide-*.jpg"))
+    for i, s in enumerate(slides, 1):
+        shutil.copy(s, dest / f"{i:02d}.jpg")
+    for r in ("reel-boucle.mp4", "reel-revelation.mp4"):
+        if (OUT / pid / r).exists():
+            shutil.copy(OUT / pid / r, dest / r)
+    (dest / "legende.txt").write_text(p.get("caption", ""), encoding="utf-8")
+    (dest / "alt.txt").write_text(p.get("alt_text", ""), encoding="utf-8")
+    (dest / "A-FAIRE.txt").write_text(checklist(p, len(slides)), encoding="utf-8")
+    z = OUT / pid / f"{pid}-a-publier.zip"
+    with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
+        for f in sorted(dest.iterdir()):
+            if not f.name.startswith("."):
+                zf.write(f, f"{pid}/{f.name}")
+    stamp.write_text(fp)
+    print(f"✓ {pid} → output/{pid}/a-publier/ + {z.name}")
+    return True
+
+
+def index_page(posts: list[dict], hosted: bool = False) -> Path:
+    """hosted=True : version pour une page hébergée sans .zip (seulement les posts prêts)."""
+    states = ("ready",) if hosted else ("draft", "verified", "ready")
+    todo = sorted([p for p in posts if p.get("status") in states
+                   and (OUT / p["id"] / "a-publier").exists()], key=lambda p: p.get("publish_at") or "9")
+    cards = ""
+    for p in todo:
+        pid = p["id"]
+        imgs = "".join(f'<img src="{pid}/a-publier/{f.name}" loading="lazy" alt="">'
+                       for f in sorted((OUT / pid / "a-publier").glob("*.jpg")))
+        badge = {"ready": "prêt", "verified": "à valider"}.get(p["status"], "brouillon")
+        jpgs = [f"{pid}/a-publier/{f.name}" for f in sorted((OUT / pid / "a-publier").glob("*.jpg"))]
+        vid = f"{pid}/a-publier/reel-revelation.mp4"
+        cards += f"""<section id="p{pid}" data-imgs='{json.dumps(jpgs)}' data-vid="{vid}"><h2>Nº{pid} · {html.escape(when(p))} <span class="b {p['status']}">{badge}</span></h2>
+<div class="strip">{imgs}</div>
+<div class="act share"><button class="btn big" data-share="ig">📲 Instagram</button><button class="btn big ghost" data-share="tt">🎵 TikTok</button></div>
+<div class="act">{'' if hosted else f'<a class="btn ghost" href="{pid}/{pid}-a-publier.zip" download>.zip</a>'}
+<button class="btn" onclick="cp('c{pid}',this)">Copier la légende</button>
+<button class="btn" onclick="cp('a{pid}',this)">Copier le texte alt</button>
+<a class="btn ghost" href="{pid}/a-publier/reel-boucle.mp4">Reel boucle</a>
+<a class="btn ghost" href="{vid}">Reel révélation</a></div>
+<p class="st" aria-live="polite"></p>
+<textarea id="c{pid}" readonly>{html.escape(p.get('caption', ''))}</textarea>
+<textarea id="a{pid}" readonly class="alt">{html.escape(alt_of(p))}</textarea></section>"""
+    page = f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>À publier · {html.escape(BRAND['name'])}</title><style>
+body{{margin:0;background:{BRAND['colors']['paper']};color:{BRAND['colors']['ink']};font:16px/1.4 system-ui,sans-serif}}
+header{{padding:20px 16px 4px}} h1{{font-size:22px;margin:0}} header p{{margin:6px 0 0;color:{BRAND['colors']['muted']}}}
+section{{border-top:2px solid {BRAND['colors']['ink']};margin:18px 16px 0;padding-top:14px}}
+h2{{font-size:17px;margin:0 0 10px}} .b{{font-size:12px;padding:2px 8px;border-radius:4px;background:{BRAND['colors']['line']}}}
+.b.ready{{background:{BRAND['colors']['accent']};color:#fff}}
+.strip{{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}} .strip img{{height:220px;border-radius:4px}}
+.act{{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}}
+.btn{{border:2px solid {BRAND['colors']['ink']};background:{BRAND['colors']['ink']};color:{BRAND['colors']['paper']};padding:9px 12px;border-radius:6px;font:600 14px system-ui;text-decoration:none}}
+.btn.ghost{{background:none;color:{BRAND['colors']['ink']}}}
+textarea.alt{{height:60px;margin-top:6px}} .btn.big{{font-size:17px;padding:14px 18px;min-height:48px}} .share{{display:none}} .can .share{{display:flex}} .st{{margin:4px 0;color:{BRAND['colors']['muted']};font-size:14px;min-height:1em}} ol{{margin:8px 0 0;padding-left:20px;color:{BRAND['colors']['muted']}}}
+textarea{{width:100%;box-sizing:border-box;height:120px;font:13px/1.4 system-ui;border:1px solid {BRAND['colors']['line']};border-radius:6px;padding:8px}}
+</style></head><body><header><h1>À publier</h1>
+<p class="how-share">Touche <b>📲 Instagram</b> : la légende est copiée et les images partent dans Instagram (choisis « Publication »). Ajoute un son, colle la légende, publie.</p>
+<p class="how-hold">Appuie longuement sur chaque image pour l'enregistrer{'' if hosted else ", ou télécharge le .zip"}, puis publie depuis Instagram.</p>
+<ol><li>Ajoute un son tendance, colle la légende, et le texte alt (Paramètres avancés).</li>
+<li>{html.escape(FB_LINE)}.</li>
+<li>Après publication : « Ajouter à ta story ». Les Reels du vendredi et du samedi partent tout seuls.</li></ol></header>
+{cards or '<section><p>Rien à publier pour le moment.</p></section>'}
+<script>
+{{
+const can = {'false' if hosted else '!!(navigator.canShare && window.File)'};
+document.body.classList.toggle('can', can);
+document.querySelectorAll(can ? '.how-hold' : '.how-share').forEach(e => e.remove());
+const cache = new Map();
+async function files(sec, kind) {{
+  const key = sec.id + kind;
+  if (!cache.has(key)) {{
+    const urls = kind === 'ig' ? JSON.parse(sec.dataset.imgs) : [sec.dataset.vid];
+    cache.set(key, Promise.all(urls.map(async (u, i) => {{
+      const b = await (await fetch(u)).blob();
+      return new File([b], u.split('/').pop(), {{type: b.type || (kind === 'ig' ? 'image/jpeg' : 'video/mp4')}});
+    }})));
+  }}
+  return cache.get(key);
+}}
+if (can) {{
+  const io = new IntersectionObserver(es => es.forEach(e => {{ if (e.isIntersecting) {{ files(e.target, 'ig'); io.unobserve(e.target); }} }}), {{rootMargin: '400px'}});
+  document.querySelectorAll('section[data-imgs]').forEach(s => io.observe(s));
+  document.querySelectorAll('[data-share]').forEach(btn => btn.addEventListener('click', async () => {{
+    const sec = btn.closest('section'), st = sec.querySelector('.st'), kind = btn.dataset.share;
+    const cap = sec.querySelector('textarea').value;
+    try {{ await navigator.clipboard.writeText(cap); }} catch (e) {{}}
+    try {{
+      const fs = await files(sec, kind);
+      if (!navigator.canShare({{files: fs}})) throw new Error('partage de fichiers non pris en charge ici');
+      await navigator.share({{files: fs}});
+      st.textContent = 'Légende copiée ✓ : colle-la dans ' + (kind === 'ig' ? 'Instagram' : 'TikTok') + '.';
+    }} catch (e) {{
+      if (e.name !== 'AbortError') st.textContent = 'Partage impossible (' + e.message + '). Ouvre cette page dans Chrome, ou enregistre les images à la main.';
+    }}
+  }}));
+}}
+}}
+function cp(id,b){{const t=document.getElementById(id),o=b.textContent,ok=()=>{{b.textContent='Copié ✓';setTimeout(()=>b.textContent=o,1500)}};navigator.clipboard.writeText(t.value).then(ok,()=>{{t.select();document.execCommand('copy');ok()}})}}</script>
+</body></html>"""
+    out = OUT / ("index.html" if hosted else "a-publier.html")
+    out.write_text(page, encoding="utf-8")
+    print(f"✓ {out.relative_to(ROOT)} ({len(todo)} posts)")
+    return out
+
+
+def alt_of(p: dict) -> str:
+    alt = p.get("alt_text", "")
+    if isinstance(alt, list):
+        return "\n".join(f"{i}. {a}" for i, a in enumerate(alt, 1))
+    if isinstance(alt, dict):
+        return "\n".join(f"{k}. {v}" for k, v in alt.items())
+    return str(alt)
+
+
+def main() -> None:
+    posts = json.loads(POSTS.read_text(encoding="utf-8"))["posts"]
+    if "--hosted" in sys.argv:          # page sans .zip pour un hébergement (artefact, Pages…)
+        index_page(posts, hosted=True)
+        return
+    ids = sys.argv[1:]
+    for p in posts:
+        if ids and p["id"] not in ids:
+            continue
+        if not ids and p.get("status") not in ("verified", "ready", "draft"):
+            continue
+        package(p, force=bool(ids))
+    index_page(posts)
+
+
+if __name__ == "__main__":
+    main()

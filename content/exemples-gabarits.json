@@ -1,0 +1,106 @@
+{
+ "posts": [
+  {
+   "id": "demo-carte",
+   "label": "DÉMO",
+   "pillar": "francophonie",
+   "sources": [],
+   "slides": [
+    {
+     "type": "map",
+     "title": "Où parle-t-on français ?",
+     "stat": "Sur *5 continents*.",
+     "view": "world",
+     "cell": 12,
+     "highlight": [
+      "France",
+      "Belgium",
+      "Switzerland",
+      "Luxembourg",
+      "Monaco",
+      "Canada",
+      "Haiti",
+      "Benin",
+      "Burundi",
+      "Cameroon",
+      "Central African Rep.",
+      "Chad",
+      "Comoros",
+      "Côte d'Ivoire",
+      "Djibouti",
+      "Dem. Rep. Congo",
+      "Congo",
+      "Eq. Guinea",
+      "Gabon",
+      "Guinea",
+      "Madagascar",
+      "Rwanda",
+      "Senegal",
+      "Seychelles",
+      "Togo",
+      "Vanuatu"
+     ],
+     "markers": [
+      {
+       "lon": -73.6,
+       "lat": 45.5,
+       "label": "Montréal"
+      },
+      {
+       "lon": 15.3,
+       "lat": -4.3,
+       "label": "Kinshasa"
+      }
+     ],
+     "legend": "français langue officielle",
+     "note": "DÉMO DU GABARIT : liste de pays à vérifier avant publication."
+    },
+    {
+     "type": "map",
+     "title": "Zoom : la francophonie d'Europe",
+     "view": "fit",
+     "cell": 14,
+     "highlight": [
+      "France",
+      "Belgium",
+      "Switzerland",
+      "Luxembourg",
+      "Monaco"
+     ],
+     "pad": 40,
+     "legend": "français langue officielle",
+     "note": "DÉMO : vue « fit » qui cadre automatiquement les pays surlignés (hors outre-mer)."
+    }
+   ]
+  },
+  {
+   "id": "demo-echelle",
+   "label": "DÉMO",
+   "pillar": "echelle",
+   "sources": [],
+   "slides": [
+    {
+     "type": "scale",
+     "title": "La Terre à côté du *Soleil*.",
+     "mode": "length",
+     "max": 1500,
+     "box": 760,
+     "items": [
+      {
+       "label": "la Terre, ce petit point",
+       "value": 12742,
+       "display": "12 742 km",
+       "accent": true
+      },
+      {
+       "label": "le Soleil (diamètre)",
+       "value": 1392700,
+       "display": "1,39 million de km"
+      }
+     ],
+     "note": "Le Soleil est 109 fois plus large que la Terre."
+    }
+   ]
+  }
+ ]
+}

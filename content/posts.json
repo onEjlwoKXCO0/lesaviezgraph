@@ -1,0 +1,1260 @@
+{
+  "_doc": "status: idea -> draft -> verified -> ready -> published. Seuls les posts 'ready' dont publish_at est passé sont publiés par le robot. Heures en Europe/Luxembourg.",
+  "posts": [
+    {
+      "id": "001",
+      "pillar": "echelle",
+      "series": null,
+      "status": "ready",
+      "publish_at": "2026-12-02T21:00:00+01:00",
+      "share_trigger": "Émerveillement + « tu savais ? » à envoyer à un ami",
+      "verified": "30/11/2026",
+      "sources": [
+        {
+          "label": "Crowther et al., « Mapping tree density at a global scale », Nature (2015)",
+          "url": "https://www.nature.com/articles/nature14967"
+        },
+        {
+          "label": "NASA Goddard, « How Many Stars in the Milky Way? »",
+          "url": "https://asd.gsfc.nasa.gov/blueshift/?p=7791"
+        },
+        {
+          "label": "ONU, World Population Prospects 2024",
+          "url": "https://population.un.org/wpp/"
+        }
+      ],
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Il y a plus d'*arbres* sur Terre que d'étoiles dans notre galaxie.",
+          "image": {
+            "src": "assets/images/src/foret-etoiles.png",
+            "top": 130,
+            "height": 560,
+            "dark": true
+          },
+          "hand": [
+            {
+              "text": "100 à 400 milliards d'étoiles",
+              "x": 600,
+              "y": 168,
+              "w": 430,
+              "size": 50,
+              "rot": -3,
+              "halo": true,
+              "arrow": [
+                650,
+                262,
+                560,
+                330
+              ],
+              "bend": -30
+            },
+            {
+              "text": "≈ 3 040 milliards d'arbres",
+              "x": 560,
+              "y": 452,
+              "w": 460,
+              "size": 50,
+              "rot": -3,
+              "halo": true,
+              "arrow": [
+                640,
+                548,
+                560,
+                630
+              ],
+              "bend": -30
+            }
+          ]
+        },
+        {
+          "type": "versus",
+          "title": "Arbres contre étoiles",
+          "a": {
+            "label": "Arbres sur Terre",
+            "value": "3 040",
+            "unit": "milliards (environ)"
+          },
+          "b": {
+            "label": "Étoiles de la Voie lactée",
+            "value": "100-400",
+            "unit": "milliards"
+          },
+          "winner": "a",
+          "ratio": "Même au plus haut : *7,6×* plus d'arbres.",
+          "note": "Estimation des arbres : 2015, à partir de mesures au sol et d'images satellites."
+        },
+        {
+          "type": "dots",
+          "title": "Compte les sapins.",
+          "legend": "1 pictogramme = 20 milliards",
+          "groups": [
+            {
+              "label": "Arbres sur Terre",
+              "value": "≈ 3 040 milliards",
+              "count": 152,
+              "accent": true,
+              "icon": "tree"
+            },
+            {
+              "label": "Étoiles dans la Voie lactée",
+              "value": "100 à 400 milliards",
+              "count": 5,
+              "extra": 15,
+              "icon": "star"
+            }
+          ],
+          "note": "Étoiles vides : l'incertitude des astronomes (100 à 400 milliards).",
+          "hand": [
+            {
+              "text": "même au max, les étoiles perdent",
+              "x": 400,
+              "y": 1010,
+              "w": 600,
+              "size": 44,
+              "rot": -3,
+              "arrow": [
+                560,
+                975,
+                600,
+                925
+              ],
+              "bend": -20
+            }
+          ],
+          "icon_size": 38
+        },
+        {
+          "type": "bignum",
+          "kicker": "Ce qui fait environ",
+          "number": "370",
+          "label": "arbres pour chaque être humain.",
+          "note": "Mais la planète a perdu près de la moitié de ses arbres (≈ −46 %) depuis les débuts de la civilisation.",
+          "hand": [
+            {
+              "text": "toi compris",
+              "x": 740,
+              "y": 795,
+              "w": 300,
+              "size": 54,
+              "rot": -6
+            }
+          ]
+        },
+        {
+          "type": "cta",
+          "target": "qui passe ses soirées *à regarder les étoiles*."
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "caption": "Il y a plus d'arbres sur Terre que d'étoiles dans la Voie lactée. 🌳✨\n\nUne étude publiée dans Nature (2015) estime qu'il y a environ 3 040 milliards d'arbres sur Terre. Notre galaxie compterait entre 100 et 400 milliards d'étoiles. Même avec l'estimation la plus haute, les arbres gagnent par 7,6.\n\nÇa fait environ 370 arbres par humain.\n\n👉 Tu aurais parié sur quoi ? Réponds en commentaire.\n📩 Envoie ça à quelqu'un qui adore regarder les étoiles.\n\nSources : Crowther et al., Nature (2015) · NASA Goddard · ONU (2024)\n\n#funfact #lesaviezvous #infographie #science #culturegenerale",
+      "alt_text": "Infographie : environ 3 040 milliards d'arbres sur Terre contre 100 à 400 milliards d'étoiles dans la Voie lactée, soit 7,6 fois plus d'arbres même au plus haut, et environ 370 arbres par humain."
+    },
+    {
+      "id": "002",
+      "pillar": "temps",
+      "status": "draft",
+      "publish_at": null,
+      "share_trigger": "Cerveau retourné : perception du temps",
+      "sources": [
+        {
+          "label": "Encyclopædia Britannica – Pyramids of Giza",
+          "url": "https://www.britannica.com/topic/Pyramids-of-Giza"
+        },
+        {
+          "label": "Encyclopædia Britannica – Cleopatra",
+          "url": "https://www.britannica.com/biography/Cleopatra-queen-of-Egypt"
+        },
+        {
+          "label": "NASA – Apollo 11 Mission Overview",
+          "url": "https://www.nasa.gov/mission/apollo-11/"
+        }
+      ],
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "*Cléopâtre* est plus proche des premiers pas sur la Lune que de la Grande Pyramide.",
+          "sub": "Oui, la Cléopâtre d'Égypte.",
+          "image": {
+            "src": "assets/images/src/pyramides.jpg",
+            "top": 130,
+            "height": 560,
+            "dark": false,
+            "credit": "Pixabay · henryleester · n° 5584652",
+            "channel": "B",
+            "fit": 380
+          },
+          "hand": [
+            {
+              "text": "Gizeh : déjà ≈ 2 500 ans quand Cléopâtre naît",
+              "x": 560,
+              "y": 150,
+              "w": 470,
+              "size": 46,
+              "rot": -3,
+              "arrow": [
+                700,
+                250,
+                600,
+                330
+              ],
+              "bend": -30
+            }
+          ]
+        },
+        {
+          "type": "timeline",
+          "title": "À l'échelle.",
+          "events": [
+            {
+              "year": -2560,
+              "prefix": "v. ",
+              "label": "Grande Pyramide de Khéops achevée"
+            },
+            {
+              "year": -69,
+              "label": "Naissance de Cléopâtre"
+            },
+            {
+              "year": 1969,
+              "label": "Apollo 11 : premiers pas sur la Lune"
+            }
+          ],
+          "note": "Distances proportionnelles aux années écoulées."
+        },
+        {
+          "type": "text",
+          "title": "Pour elle, les pyramides étaient *déjà antiques*.",
+          "body": [
+            "Quand Cléopâtre naît en 69 av. J.-C., la Grande Pyramide a déjà environ 2 500 ans.",
+            "Entre sa naissance et Apollo 11 : environ 2 040 ans."
+          ]
+        },
+        {
+          "type": "cta",
+          "target": "qui pense que *l'Antiquité*, c'est une seule époque."
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "caption": "Cléopâtre a vécu plus près de l'alunissage d'Apollo 11 que de la construction de la Grande Pyramide. 🤯\n\nLa pyramide de Khéops a été achevée vers 2560 av. J.-C. Cléopâtre naît en 69 av. J.-C. : environ 2 490 ans plus tard. Entre sa naissance et les premiers pas sur la Lune (1969) : environ 2 040 ans.\n\nPour Cléopâtre, les pyramides étaient déjà des monuments antiques.\n\n👉 Quel autre fait sur le temps te retourne le cerveau ?\n📩 Envoie ça à ton ami fan d'histoire.\n\nSources : Britannica · NASA\n\n#lesaviezvous #histoire #funfact #infographie #egypte",
+      "alt_text": "Frise chronologique proportionnelle : Grande Pyramide vers 2560 av. J.-C., naissance de Cléopâtre en 69 av. J.-C., Apollo 11 en 1969. L'écart pyramide-Cléopâtre (≈ 2 490 ans) est plus long que l'écart Cléopâtre-Apollo 11 (≈ 2 040 ans)."
+    },
+    {
+      "id": "003",
+      "pillar": "echelle",
+      "status": "ready",
+      "publish_at": "2026-12-02T18:00:00+01:00",
+      "share_trigger": "Comparaison choc + utile à ressortir à l'orage",
+      "sources": [
+        {
+          "label": "NOAA / National Weather Service – Lightning temperature",
+          "url": "https://weather.gov/safety/lightning-temperature"
+        },
+        {
+          "label": "NOAA SciJinks – What is lightning?",
+          "url": "https://scijinks.gov/lightning/"
+        },
+        {
+          "label": "NOAA NSSL – Severe Weather 101: Lightning",
+          "url": "https://www.nssl.noaa.gov/education/svrwx101/lightning/"
+        }
+      ],
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Un éclair est *5 fois* plus chaud que la surface du Soleil.",
+          "sub": "Pendant une fraction de seconde.",
+          "image": {
+            "src": "assets/images/src/eclair.jpg",
+            "top": 130,
+            "height": 560,
+            "dark": true,
+            "credit": "Pixabay · hunt_on_photos_studio · n° 4963719",
+            "fit": 380
+          },
+          "hand": [
+            {
+              "text": "≈ 27 700 °C, là",
+              "x": 90,
+              "y": 170,
+              "w": 420,
+              "size": 56,
+              "rot": -4,
+              "halo": true,
+              "arrow": [
+                300,
+                250,
+                480,
+                390
+              ],
+              "bend": 40
+            }
+          ]
+        },
+        {
+          "type": "compare",
+          "title": "Qui chauffe le plus ?",
+          "ratio": "×5",
+          "bars": [
+            {
+              "label": "Eau bouillante",
+              "value": 100,
+              "display": "100 °C"
+            },
+            {
+              "label": "Surface du Soleil",
+              "value": 5500,
+              "display": "≈ 5 500 °C"
+            },
+            {
+              "label": "Air autour d'un éclair",
+              "value": 27760,
+              "display": "≈ 27 700 °C",
+              "accent": true
+            }
+          ],
+          "note": "Le cœur du Soleil, lui, dépasse les 15 millions de °C. L'éclair ne bat que sa surface."
+        },
+        {
+          "type": "text",
+          "title": "Mais *pas longtemps*.",
+          "body": [
+            "Le canal d'un éclair ne fait que quelques centimètres de large, et cette chaleur ne dure qu'un instant.",
+            "Ce réchauffement brutal fait exploser l'air autour… et c'est ça, le tonnerre."
+          ]
+        },
+        {
+          "type": "cta",
+          "target": "qui compte les secondes *entre l'éclair et le tonnerre*."
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "caption": "Un éclair chauffe l'air jusqu'à environ 27 700 °C (50 000 °F) : 5 fois plus que la surface du Soleil. ⚡\n\nSelon la NOAA, la surface du Soleil tourne autour de 5 500 °C. Mais l'éclair ne garde cette chaleur qu'un instant, dans un canal de quelques centimètres. Cette expansion brutale de l'air crée le tonnerre.\n\n👉 Tu comptes les secondes entre l'éclair et le tonnerre, toi ?\n📩 Envoie ça à quelqu'un qui a peur de l'orage.\n\nSources : NOAA (weather.gov, SciJinks, NSSL)\n\n#lesaviezvous #science #funfact #infographie #meteo",
+      "alt_text": "Graphique en barres : eau bouillante 100 °C, surface du Soleil environ 5 500 °C, air autour d'un éclair environ 27 700 °C, soit 5 fois plus."
+    },
+    {
+      "id": "004",
+      "pillar": "corps",
+      "status": "ready",
+      "publish_at": "2026-12-17T18:30:00+01:00",
+      "share_trigger": "Relatable + taquiner un ami ('t'as trop réfléchi ?')",
+      "sources": [
+        {
+          "label": "Raichle & Gusnard, « Appraising the brain's energy budget », PNAS (2002)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC124895"
+        },
+        {
+          "label": "Raichle, « A Paradigm Shift in Functional Brain Imaging », J. Neurosci. (2009)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6665302"
+        }
+      ],
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Ton cerveau pèse 2 % de ton corps… mais consomme *20 %* de ton énergie.",
+          "sub": "Le colocataire le plus gourmand de ton corps."
+        },
+        {
+          "type": "waffle",
+          "title": "Sur 100 parts…",
+          "waffles": [
+            {
+              "value": 2,
+              "display": "2 %",
+              "label": "du poids du corps"
+            },
+            {
+              "value": 20,
+              "display": "20 %",
+              "label": "de l'énergie consommée",
+              "accent": true
+            }
+          ],
+          "note": "10 fois plus que ce que son poids laisserait prévoir."
+        },
+        {
+          "type": "text",
+          "title": "Et ça, *même au repos*.",
+          "body": [
+            "Sa consommation reste remarquablement stable, que tu résolves une équation ou que tu fixes le plafond.",
+            "Une tâche difficile n'ajoute souvent que quelques pourcents."
+          ]
+        },
+        {
+          "type": "cta",
+          "target": "qui dit avoir *trop réfléchi* aujourd'hui."
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "caption": "Ton cerveau pèse environ 2 % de ton corps, mais il consomme environ 20 % de ton énergie. 🧠\n\nEt il la consomme même au repos : selon le neuroscientifique Marcus Raichle, une tâche exigeante n'ajoute souvent que moins de 5 % à cette dépense de base.\n\nDonc non, réfléchir très fort ne remplace pas la salle de sport. 😅\n\n👉 Tu l'aurais estimé à combien ?\n📩 Envoie ça à quelqu'un qui dit avoir trop réfléchi aujourd'hui.\n\nSources : Raichle & Gusnard, PNAS (2002) · Raichle, J. Neurosci. (2009)\n\n#lesaviezvous #cerveau #funfact #infographie #science",
+      "alt_text": "Deux grilles de 100 cases : 2 cases colorées pour le poids du cerveau (2 % du corps), 20 cases pour sa consommation d'énergie (20 %)."
+    },
+    {
+      "id": "005",
+      "pillar": "mytho",
+      "series": "mytho",
+      "status": "ready",
+      "publish_at": "2026-12-02T19:30:00+01:00",
+      "share_trigger": "Jeu : on commente sa réponse, on tague l'ami qui y croyait",
+      "verified": "30/11/2026",
+      "sources": [
+        {
+          "label": "NASA, « China's Wall Less Great in View from Space » (2005)",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/PDFs/great_wall_less_great_from_space.pdf"
+        },
+        {
+          "label": "Scientific American, « Is China's Great Wall Visible from Space? » (2008)",
+          "url": "https://www.scientificamerican.com/article/is-chinas-great-wall-visible-from-space/"
+        }
+      ],
+      "slides": [
+        {
+          "type": "mytho_q",
+          "statement": "La Grande Muraille de Chine se voit depuis l'espace à l'œil nu.",
+          "image": {
+            "src": "assets/images/src/terre-iss.png",
+            "top": 130,
+            "height": 440,
+            "dark": true,
+            "fit": 300
+          },
+          "hand": [
+            {
+              "text": "vue depuis la Station spatiale, à 400 km",
+              "x": 560,
+              "y": 150,
+              "w": 440,
+              "size": 46,
+              "rot": -3,
+              "halo": true,
+              "arrow": [
+                640,
+                250,
+                560,
+                360
+              ],
+              "bend": -30
+            }
+          ]
+        },
+        {
+          "type": "mytho_a",
+          "verdict": "mytho",
+          "statement": "La Grande Muraille de Chine se voit depuis l'espace à l'œil nu.",
+          "title": "Trop étroite, et de la même couleur que le paysage.",
+          "body": [
+            "Elle ne fait que *4 à 9 mètres* de large. Depuis la Station spatiale, à 400 km, c'est comme chercher un cheveu à plusieurs mètres de distance.",
+            "Le premier astronaute chinois, Yang Liwei, l'a confirmé en 2003 : « Je n'ai pas vu la Grande Muraille. »"
+          ],
+          "hand": [
+            {
+              "underline": [
+                350,
+                926,
+                578,
+                922
+              ],
+              "sw": 5
+            }
+          ]
+        },
+        {
+          "type": "versus",
+          "title": "Pourquoi l'œil ne peut pas la voir",
+          "a": {
+            "label": "Largeur de la Muraille",
+            "value": "4-9",
+            "unit": "mètres"
+          },
+          "b": {
+            "label": "Plus petit détail visible à l'œil nu depuis 400 km",
+            "value": "≈ 115",
+            "unit": "mètres"
+          },
+          "winner": "b",
+          "ratio": "Il faudrait une muraille *plus de 12× plus large*.",
+          "note": "Calcul : acuité de l'œil ≈ 1 minute d'arc (0,00029 rad) × 400 km. Au zoom ou au radar, on la repère."
+        },
+        {
+          "type": "cta",
+          "target": "qui t'a *toujours* juré l'inverse."
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "caption": "MYTHO OU PAS ? La Grande Muraille de Chine se voit depuis l'espace à l'œil nu. 🤔\n\nRéponse : MYTHO. Elle ne fait que quelques mètres de large et a la même couleur que le sol autour. Le premier astronaute chinois, Yang Liwei, a dit en 2003 ne pas l'avoir vue. On la repère seulement au zoom ou au radar.\n\n👉 Tu y croyais ? Dis-le en commentaire (on ne juge pas).\n📩 Envoie ça à quelqu'un qui t'a toujours juré l'inverse.\n\nSources : NASA (2005) · Scientific American (2008)\n\n#mythooupas #funfact #lesaviezvous #espace #culturegenerale",
+      "alt_text": "Question « Mytho ou pas ? » : la Grande Muraille de Chine se voit-elle depuis l'espace à l'œil nu ? Réponse : mytho, elle est trop étroite et se confond avec le paysage."
+    },
+    {
+      "id": "006",
+      "pillar": "vie",
+      "series": "vie",
+      "status": "ready",
+      "verified": "01/12/2026",
+      "share_trigger": "Identification : envoyer à un collègue",
+      "sources": [
+        {
+          "label": "INSEE, « Durée légale du travail » (1 607 h par an)",
+          "url": "https://www.insee.fr/fr/metadonnees/definition/c1539"
+        },
+        {
+          "label": "Vie publique, « 35 heures : où en est-on ? »",
+          "url": "https://www.vie-publique.fr/en-bref/295638-35-heures-ou-en-est-dans-la-fonction-publique"
+        }
+      ],
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Tu passeras environ *67 500 heures* de ta vie au travail.",
+          "sub": "Soit 7 ans et 8 mois sans dormir ni t'arrêter.",
+          "image": {
+            "src": "assets/images/src/bureaux-nuit.jpg",
+            "top": 130,
+            "height": 500,
+            "credit": "Pixabay · barbaracascao · n° 4991094",
+            "fit": 330,
+            "dark": true
+          }
+        },
+        {
+          "type": "bignum",
+          "kicker": "Le calcul",
+          "number": "67 494",
+          "label": "heures = 1 607 h par an × 42 ans de carrière.",
+          "note": "1 607 h : durée légale annuelle d'un temps plein en France. Hors heures sup, temps partiel et pauses de carrière."
+        },
+        {
+          "type": "waffle",
+          "title": "Sur ces 42 ans, le travail prend…",
+          "waffles": [
+            {
+              "value": 18,
+              "display": "18 %",
+              "label": "de toutes tes heures, nuits comprises"
+            },
+            {
+              "value": 28,
+              "display": "28 %",
+              "label": "de tes heures éveillées",
+              "accent": true
+            }
+          ],
+          "note": "En comptant 8 heures de sommeil par nuit."
+        },
+        {
+          "type": "cta",
+          "target": "qui compte déjà les jours jusqu'aux *vacances*."
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "caption": "Tu passeras environ 67 500 heures de ta vie au travail. ⏳\n\nLe calcul : 1 607 heures par an (la durée légale d'un temps plein en France) × 42 ans de carrière. Mis bout à bout, ça fait 7 ans et 8 mois sans dormir ni t'arrêter, et environ 28 % de tes heures éveillées.\n\nLe chiffre de 90 000 heures qui circule ? Il vient des États-Unis, où on compte 40 h par semaine.\n\n👉 Tu en es à combien d'heures, toi ?\n📩 Envoie ça à un collègue qui compte déjà les jours jusqu'aux vacances.\n\nSources : INSEE · Vie publique\n\n#lesaviezvous #travail #funfact #infographie #tavieenchiffres",
+      "alt_text": "Infographie : 1 607 heures par an pendant 42 ans font environ 67 500 heures au travail, soit 18 % de toutes les heures de la période et 28 % des heures éveillées.",
+      "publish_at": "2026-12-07T19:00:00+01:00"
+    },
+    {
+      "id": "007",
+      "pillar": "cerveau",
+      "series": null,
+      "status": "ready",
+      "verified": "01/12/2026",
+      "share_trigger": "« C'est exactement toi » : taguer l'ami bricoleur",
+      "sources": [
+        {
+          "label": "Norton, Mochon & Ariely, « The IKEA Effect: When Labor Leads to Love », Journal of Consumer Psychology (2012)",
+          "url": "https://dash.harvard.edu/bitstream/handle/1/12136084/norton%20mochon%20ariely%20third%20round%5B1%5D.pdf"
+        },
+        {
+          "label": "Mochon, Norton & Ariely, « Bolstering and Restoring Feelings of Competence via the IKEA Effect », IJRM (2012)",
+          "url": "https://doi.org/10.1016/j.ijresmar.2012.05.001"
+        }
+      ],
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Tu paierais *63 % plus cher* une boîte IKEA… si c'est toi qui l'as montée.",
+          "sub": "Même un peu bancale.",
+          "image": {
+            "src": "assets/images/src/montage-meuble.jpg",
+            "top": 130,
+            "height": 500,
+            "credit": "Pixabay · bidvine · n° 3546193",
+            "fit": 330,
+            "dark": false,
+            "focus": [
+              0.7,
+              0.62
+            ],
+            "zoom": 2.0
+          }
+        },
+        {
+          "type": "compare",
+          "title": "Combien tu la paierais ?",
+          "bars": [
+            {
+              "label": "Déjà montée",
+              "value": 100,
+              "display": "prix de base"
+            },
+            {
+              "label": "Montée par toi",
+              "value": 163,
+              "display": "+63 %",
+              "accent": true
+            }
+          ],
+          "note": "Expérience menée sur des boîtes de rangement IKEA identiques (Norton, Mochon & Ariely, 2012)."
+        },
+        {
+          "type": "text",
+          "title": "Ça s'appelle l'*effet IKEA*.",
+          "body": [
+            "Plus on met d'effort dans un objet, plus on lui donne de valeur.",
+            "Mais seulement si on va au bout : ceux qui ont démonté leur création, ou ne l'ont pas finie, ne la surestimaient plus."
+          ]
+        },
+        {
+          "type": "cta",
+          "target": "qui refuse de jeter *son étagère bancale*."
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "caption": "Tu paierais 63 % plus cher une boîte IKEA… si c'est toi qui l'as montée. 🔧\n\nDes chercheurs de Harvard, Yale et Duke l'ont mesuré en 2012 : les participants qui avaient assemblé leur boîte de rangement étaient prêts à la payer 63 % plus cher qu'une boîte identique déjà montée. Ils l'ont appelé l'effet IKEA.\n\nLe détail qui tue : l'effet disparaît si on ne termine pas le montage.\n\n👉 C'est quoi l'objet bancal que tu refuses de jeter ?\n📩 Envoie ça à l'ami qui défend encore son étagère de travers.\n\nSources : Norton, Mochon & Ariely (2012) · Mochon, Norton & Ariely (2012)\n\n#lesaviezvous #psychologie #funfact #infographie #biaiscognitifs",
+      "alt_text": "Infographie : selon une étude de 2012, les gens sont prêts à payer 63 % plus cher une boîte IKEA qu'ils ont montée eux-mêmes qu'une boîte identique déjà montée. C'est l'effet IKEA.",
+      "publish_at": "2026-12-09T18:00:00+01:00"
+    },
+    {
+      "id": "008",
+      "pillar": "corps",
+      "series": "vie",
+      "status": "ready",
+      "verified": "01/12/2026",
+      "share_trigger": "Émerveillement sur soi",
+      "sources": [
+        {
+          "label": "Cleveland Clinic, « 25 Amazing Facts About Your Heart »",
+          "url": "https://health.clevelandclinic.org/facts-about-the-heart"
+        },
+        {
+          "label": "American Heart Association, « Target Heart Rates »",
+          "url": "https://www.heart.org/en/healthy-living/fitness/fitness-basics/target-heart-rates"
+        }
+      ],
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Ton cœur bat environ *100 000 fois* par jour.",
+          "sub": "Sans que tu lui demandes rien.",
+          "image": {
+            "src": "assets/images/src/livre-coeur.jpg",
+            "top": 130,
+            "height": 500,
+            "credit": "Pixabay · veronika_andrews · n° 5615562",
+            "fit": 330,
+            "dark": false,
+            "focus": [
+              0.6,
+              0.45
+            ]
+          }
+        },
+        {
+          "type": "bignum",
+          "kicker": "En un an, ça fait environ",
+          "number": "37 millions",
+          "label": "de battements. Sans une seule pause.",
+          "note": "Calcul : ≈ 70 battements par minute × 1 440 minutes × 365 jours."
+        },
+        {
+          "type": "compare",
+          "title": "Par jour, selon ton rythme au repos",
+          "bars": [
+            {
+              "label": "60 battements / minute",
+              "value": 86400,
+              "display": "86 400"
+            },
+            {
+              "label": "70 battements / minute",
+              "value": 100800,
+              "display": "≈ 100 000",
+              "accent": true
+            },
+            {
+              "label": "100 battements / minute",
+              "value": 144000,
+              "display": "144 000"
+            }
+          ],
+          "note": "Au repos, 60 à 100 battements par minute, c'est normal pour un adulte (American Heart Association)."
+        },
+        {
+          "type": "cta",
+          "target": "dont le cœur s'emballe dès qu'il *te voit*."
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "caption": "Ton cœur bat environ 100 000 fois par jour. ❤️\n\nAu repos, le cœur d'un adulte bat entre 60 et 100 fois par minute (American Heart Association). À 70 battements par minute, ça fait environ 100 000 battements par jour, et près de 37 millions par an, sans une seule pause.\n\nEt chez les personnes très sportives, il peut descendre autour de 40 au repos.\n\n👉 Tu viens de vérifier ton pouls, avoue.\n📩 Envoie ça à quelqu'un dont le cœur s'emballe dès qu'il te voit.\n\nSources : Cleveland Clinic · American Heart Association\n\n#lesaviezvous #corpshumain #funfact #infographie #coeur",
+      "alt_text": "Infographie : le cœur bat environ 100 000 fois par jour (à 70 battements par minute), soit environ 37 millions de fois par an. Entre 60 et 100 battements par minute, cela va de 86 400 à 144 000 battements par jour.",
+      "publish_at": "2026-12-10T18:30:00+01:00"
+    },
+    {
+      "id": "009",
+      "pillar": "mytho",
+      "series": "mytho",
+      "status": "ready",
+      "verified": "01/12/2026",
+      "share_trigger": "Jeu : voter en commentaire, taguer l'ami qui mange des bananes",
+      "sources": [
+        {
+          "label": "US EPA, « Natural Radioactivity in Food » (une banane ≈ 0,1 µSv)",
+          "url": "https://www.epa.gov/radtown/natural-radioactivity-food"
+        },
+        {
+          "label": "McGill Office for Science and Society, « Is it true that bananas are radioactive? »",
+          "url": "https://www.mcgill.ca/oss/article/you-asked/it-true-banana-radioactive"
+        },
+        {
+          "label": "IRSN, Exposition de la population française aux rayonnements ionisants (4,5 mSv/an)",
+          "url": "https://www.irsn.fr/sites/default/files/documents/actualites_presse/communiques_et_dossiers_de_presse/IRSN_Rapport-EXPOP_def.pdf"
+        }
+      ],
+      "slides": [
+        {
+          "type": "mytho_q",
+          "statement": "Les bananes sont radioactives.",
+          "image": {
+            "src": "assets/images/src/banane.jpg",
+            "top": 130,
+            "height": 440,
+            "credit": "Pixabay · cjmm · n° 5247706",
+            "fit": 300,
+            "dark": true,
+            "focus": [
+              0.5,
+              0.45
+            ],
+            "zoom": 1.3
+          }
+        },
+        {
+          "type": "mytho_a",
+          "verdict": "vrai",
+          "statement": "Les bananes sont radioactives.",
+          "title": "Un peu. Et c'est sans danger.",
+          "body": [
+            "Elles contiennent du potassium, dont une infime partie (0,012 %) est radioactive : le potassium 40.",
+            "Ton corps garde un niveau de potassium constant : manger des bananes ne l'accumule pas."
+          ]
+        },
+        {
+          "type": "bignum",
+          "kicker": "Pour égaler la radioactivité que tu reçois en moyenne chaque jour en France, il faudrait manger environ",
+          "number": "120",
+          "label": "bananes. Par jour.",
+          "note": "Une banane ≈ 0,1 µSv (EPA). Exposition moyenne en France : 4,5 mSv par an (IRSN), soit ≈ 12 µSv par jour."
+        },
+        {
+          "type": "cta",
+          "target": "qui mange *3 bananes par jour*."
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "caption": "MYTHO OU PAS ? Les bananes sont radioactives. 🍌\n\nRéponse : VRAI. Elles contiennent du potassium, dont une infime partie (0,012 %) est radioactive. Mais une banane ne délivre qu'environ 0,1 microsievert, et ton corps élimine l'excédent de potassium : rien ne s'accumule.\n\nPour égaler la radioactivité que tu reçois en moyenne chaque jour en France, il faudrait en manger environ 120.\n\n👉 Tu avais voté quoi ? Dis-le en commentaire.\n📩 Envoie ça à quelqu'un qui mange 3 bananes par jour.\n\nSources : EPA · McGill OSS · IRSN\n\n#mythooupas #funfact #lesaviezvous #science #infographie",
+      "alt_text": "Question « Mytho ou pas ? » : les bananes sont-elles radioactives ? Réponse : vrai, légèrement, à cause du potassium 40, mais sans danger. Il faudrait environ 120 bananes pour égaler la dose moyenne reçue chaque jour en France.",
+      "publish_at": "2026-12-08T19:00:00+01:00"
+    },
+    {
+      "id": "010",
+      "pillar": "cerveau",
+      "series": null,
+      "status": "ready",
+      "verified": "01/12/2026",
+      "share_trigger": "Défi : tester dans son groupe WhatsApp",
+      "sources": [
+        {
+          "label": "Australia's Chief Scientist, « The birthday problem »",
+          "url": "https://www.chiefscientist.gov.au/2011/05/the-birthday-problem"
+        },
+        {
+          "label": "Harvey Mudd College, Math Fun Facts, « Birthday Problem »",
+          "url": "https://math.hmc.edu/funfacts/birthday-problem/"
+        }
+      ],
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "À *23 personnes*, il y a plus d'une chance sur deux que deux aient le même anniversaire.",
+          "sub": "Et pas 183, comme on l'imagine souvent.",
+          "image": {
+            "src": "assets/images/src/bougies.jpg",
+            "top": 130,
+            "height": 500,
+            "credit": "Pixabay · pexels · n° 1835449",
+            "fit": 330,
+            "dark": true,
+            "focus": [
+              0.5,
+              0.9
+            ]
+          }
+        },
+        {
+          "type": "compare",
+          "title": "La probabilité grimpe vite",
+          "bars": [
+            {
+              "label": "10 personnes",
+              "value": 11.7,
+              "display": "12 %"
+            },
+            {
+              "label": "23 personnes",
+              "value": 50.7,
+              "display": "50,7 %",
+              "accent": true
+            },
+            {
+              "label": "40 personnes",
+              "value": 89.1,
+              "display": "89 %"
+            },
+            {
+              "label": "70 personnes",
+              "value": 99.9,
+              "display": "99,9 %"
+            }
+          ],
+          "note": "Calcul classique : 365 jours, naissances réparties au hasard."
+        },
+        {
+          "type": "text",
+          "title": "Pourquoi ton cerveau *se trompe*.",
+          "body": [
+            "Tu penses : « quelqu'un né le même jour que moi ».",
+            "Mais on compare toutes les paires possibles : à 23, il y en a déjà 253."
+          ],
+          "glyph": "253"
+        },
+        {
+          "type": "cta",
+          "target": "qui a plus de 23 personnes dans son *groupe WhatsApp*."
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "caption": "À 23 personnes, il y a plus d'une chance sur deux que deux aient le même anniversaire. 🎂\n\nC'est le « paradoxe des anniversaires » : 50,7 % à 23 personnes, 89 % à 40, 99,9 % à 70. Ça paraît faux parce qu'on pense « quelqu'un né le même jour que moi », alors qu'on compare toutes les paires : à 23, il y en a déjà 253.\n\nPetit défi : vérifiez dans votre groupe.\n\n👉 Il y a deux anniversaires identiques dans ta classe, ton équipe, ta famille ?\n📩 Envoie ça dans un groupe de plus de 23 personnes.\n\nSources : Australia's Chief Scientist · Harvey Mudd College\n\n#lesaviezvous #maths #funfact #infographie #paradoxe",
+      "alt_text": "Graphique : probabilité qu'au moins deux personnes aient le même anniversaire, 12 % à 10 personnes, 50,7 % à 23, 89 % à 40 et 99,9 % à 70. À 23 personnes, il y a 253 paires possibles.",
+      "publish_at": "2026-12-13T20:30:00+01:00"
+    },
+    {
+      "id": "011",
+      "pillar": "francophonie",
+      "series": "versus",
+      "status": "ready",
+      "verified": "01/12/2026",
+      "share_trigger": "Fierté locale Québec / Luxembourg",
+      "sources": [
+        {
+          "label": "Gouvernement du Québec, « À propos du Québec » (1 667 712 km²)",
+          "url": "https://www.quebec.ca/gouvernement/portrait-quebec/a-propos-du-quebec"
+        },
+        {
+          "label": "STATEC, « Le Luxembourg en chiffres 2025 » (2 586 km²)",
+          "url": "https://luxembourg.public.lu/dam-assets/publications/le-luxembourg-en-chiffres/2025/luxembourg-en-chiffres-2025.pdf"
+        }
+      ],
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Le Québec, c'est environ *645 fois* le Luxembourg.",
+          "sub": "En superficie. Pas en nombre de banques."
+        },
+        {
+          "type": "scale",
+          "title": "À la même échelle.",
+          "mode": "area",
+          "max": 1500,
+          "box": 760,
+          "items": [
+            {
+              "label": "le Luxembourg",
+              "value": 2586,
+              "display": "2 586 km²",
+              "accent": true
+            },
+            {
+              "label": "le Québec",
+              "value": 1667712,
+              "display": "1 667 712 km²"
+            }
+          ],
+          "note": "Surfaces des cercles proportionnelles aux superficies (eaux intérieures comprises)."
+        },
+        {
+          "type": "bignum",
+          "kicker": "Il faudrait donc",
+          "number": "645",
+          "label": "Luxembourg pour couvrir le Québec.",
+          "note": "1 667 712 km² ÷ 2 586 km² ≈ 645."
+        },
+        {
+          "type": "cta",
+          "target": "qui habite au Québec… ou au *Luxembourg*."
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "caption": "Le Québec, c'est environ 645 fois le Luxembourg. 🗺️\n\nLe Québec s'étend sur 1 667 712 km² (eaux intérieures comprises), le Grand-Duché sur 2 586 km². Il faudrait donc environ 645 Luxembourg pour couvrir le Québec.\n\nEt pourtant, les deux parlent français.\n\n👉 Tu es plutôt team Québec ou team Luxembourg ?\n📩 Envoie ça à quelqu'un qui habite au Québec… ou au Luxembourg.\n\nSources : Gouvernement du Québec · STATEC\n\n#lesaviezvous #francophonie #funfact #infographie #quebec",
+      "alt_text": "Infographie : deux cercles à la même échelle. Le Luxembourg (2 586 km²) n'est qu'un petit point à côté du Québec (1 667 712 km²), environ 645 fois plus grand.",
+      "publish_at": "2026-12-03T18:30:00+01:00"
+    },
+    {
+      "id": "012",
+      "pillar": "francophonie",
+      "series": "actu",
+      "status": "ready",
+      "verified": "01/12/2026",
+      "share_trigger": "Surprise géographique, débat France / Québec (à publier à la première neige)",
+      "sources": [
+        {
+          "label": "Météo-France, fiche climatologique Paris-Montsouris 1991-2020",
+          "url": "https://donneespubliques.meteofrance.fr/FichesClim/FICHECLIM_75114001.pdf"
+        },
+        {
+          "label": "Environnement et Changement climatique Canada, normales climatiques 1991-2020 (Montréal-Trudeau)",
+          "url": "https://climate.weather.gc.ca/climate_normals/index_f.html"
+        },
+        {
+          "label": "Seager et al., « Is the Gulf Stream responsible for Europe's mild winters? », Q. J. R. Meteorol. Soc. (2002)",
+          "url": "https://doi.org/10.1256/qj.01.128"
+        }
+      ],
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Montréal est *plus au sud* que Paris.",
+          "sub": "Alors pourquoi il y fait près de 15 °C de moins en janvier ?",
+          "image": {
+            "src": "assets/images/src/montreal-neige.jpg",
+            "top": 130,
+            "height": 500,
+            "credit": "Pixabay · alega2or · n° 2504383",
+            "fit": 330,
+            "dark": false,
+            "focus": [
+              0.35,
+              0.55
+            ]
+          }
+        },
+        {
+          "type": "map",
+          "title": "Sur la carte, Montréal est plus bas.",
+          "view": [
+            -82,
+            36,
+            12,
+            56
+          ],
+          "cell": 12,
+          "highlight": [
+            "Canada",
+            "France"
+          ],
+          "markers": [
+            {
+              "lon": -73.6,
+              "lat": 45.5,
+              "label": "Montréal · 45,5° N"
+            },
+            {
+              "lon": 2.35,
+              "lat": 48.86,
+              "label": "Paris · 48,9° N",
+              "side": "left"
+            }
+          ],
+          "note": "Montréal est plus proche de l'équateur que Paris d'environ 370 km.",
+          "legend": "Canada et France",
+          "legend_other": "autres pays"
+        },
+        {
+          "type": "versus",
+          "title": "Température moyenne en janvier",
+          "a": {
+            "label": "Paris",
+            "value": "+5,4",
+            "unit": "°C"
+          },
+          "b": {
+            "label": "Montréal",
+            "value": "≈ −9",
+            "unit": "°C"
+          },
+          "winner": "a",
+          "ratio": "Près de *15 °C* d'écart.",
+          "note": "Normales 1991-2020 : Météo-France (Paris-Montsouris) et Environnement Canada (Montréal-Trudeau)."
+        },
+        {
+          "type": "text",
+          "title": "La faute au *vent d'ouest*.",
+          "body": [
+            "En hiver, le vent vient surtout de l'ouest. À Paris, il arrive de l'Atlantique, qui garde la chaleur de l'été.",
+            "À Montréal, il a traversé tout un continent gelé. Le Gulf Stream aide l'Europe, mais ce n'est pas l'explication principale."
+          ]
+        },
+        {
+          "type": "cta",
+          "target": "qui a déjà passé *un hiver à Montréal*."
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "caption": "Montréal est plus au sud que Paris. Alors pourquoi il y fait près de 15 °C de moins en janvier ? ❄️\n\nMontréal est à 45,5° de latitude nord, Paris à 48,9°. Pourtant, en janvier, la moyenne est d'environ −9 °C à Montréal contre +5,4 °C à Paris.\n\nLa raison principale, selon des climatologues de Columbia : le vent d'ouest. À Paris, il arrive de l'Atlantique, qui reste doux en hiver. À Montréal, il a traversé un continent gelé. Le Gulf Stream joue, mais moins qu'on le croit.\n\n👉 Ton pire hiver, c'était où ?\n📩 Envoie ça à quelqu'un qui a déjà passé un hiver à Montréal.\n\nSources : Météo-France · Environnement Canada · Seager et al. (2002)\n\n#lesaviezvous #montreal #funfact #infographie #meteo",
+      "alt_text": "Carte de l'Atlantique Nord : Montréal (45,5° N) est plus au sud que Paris (48,9° N). Pourtant la température moyenne de janvier est d'environ −9 °C à Montréal contre +5,4 °C à Paris, à cause des vents d'ouest.",
+      "publish_at": "2026-12-16T18:00:00+01:00"
+    },
+    {
+      "id": "013",
+      "pillar": "temps",
+      "series": null,
+      "status": "ready",
+      "verified": "01/12/2026",
+      "share_trigger": "Cerveau retourné sur le temps",
+      "sources": [
+        {
+          "label": "University of Oxford, « Our history » (enseignement attesté en 1096)",
+          "url": "https://www.ox.ac.uk/about/organisation/history"
+        },
+        {
+          "label": "Encyclopædia Britannica, « Tenochtitlán » (fondée vers 1325)",
+          "url": "https://www.britannica.com/place/Tenochtitlan"
+        },
+        {
+          "label": "National Geographic Education, « Aztec Civilization » (Triple Alliance en 1428)",
+          "url": "https://education.nationalgeographic.org/resource/aztec-civilization/"
+        }
+      ],
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "L'université d'*Oxford* est plus ancienne que l'Empire aztèque.",
+          "sub": "Et pas de peu.",
+          "image": {
+            "src": "assets/images/src/oxford.jpg",
+            "top": 130,
+            "height": 500,
+            "credit": "Pixabay · alfcermed · n° 5114331",
+            "fit": 330,
+            "dark": false,
+            "channel": "B",
+            "focus": [
+              0.5,
+              0.55
+            ]
+          }
+        },
+        {
+          "type": "timeline",
+          "title": "À l'échelle.",
+          "events": [
+            {
+              "year": 1096,
+              "label": "On enseigne déjà à Oxford"
+            },
+            {
+              "year": 1325,
+              "label": "Fondation de Tenochtitlan, future capitale aztèque"
+            },
+            {
+              "year": 1428,
+              "label": "Naissance de l'Empire aztèque"
+            },
+            {
+              "year": 1521,
+              "label": "Chute de l'Empire aztèque"
+            }
+          ],
+          "note": "Distances proportionnelles aux années écoulées."
+        },
+        {
+          "type": "bignum",
+          "kicker": "Quand l'Empire aztèque tombe, en 1521, on enseigne à Oxford depuis au moins",
+          "number": "425 ans",
+          "label": "Et l'université existe toujours."
+        },
+        {
+          "type": "cta",
+          "target": "qui confond toujours *Moyen Âge* et Antiquité."
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "caption": "L'université d'Oxford est plus ancienne que l'Empire aztèque. 🏛️\n\nOn enseignait déjà à Oxford en 1096. Tenochtitlan, la capitale aztèque, n'a été fondée que vers 1325, et l'Empire aztèque est né en 1428 avant de tomber en 1521.\n\nAutrement dit : quand l'Empire aztèque s'effondre, Oxford enseigne depuis au moins 425 ans. Et l'université existe toujours.\n\n👉 Quel autre duo historique te retourne le cerveau ?\n📩 Envoie ça à quelqu'un qui confond toujours Moyen Âge et Antiquité.\n\nSources : University of Oxford · Britannica · National Geographic\n\n#lesaviezvous #histoire #funfact #infographie #oxford",
+      "alt_text": "Frise chronologique proportionnelle : enseignement à Oxford attesté en 1096, fondation de Tenochtitlan vers 1325, naissance de l'Empire aztèque en 1428, chute en 1521. Oxford enseignait depuis 425 ans à la chute de l'empire.",
+      "publish_at": "2026-12-14T19:00:00+01:00"
+    },
+    {
+      "id": "014",
+      "pillar": "mytho",
+      "series": "mytho",
+      "status": "ready",
+      "verified": "01/12/2026",
+      "share_trigger": "Jeu : voter en commentaire",
+      "sources": [
+        {
+          "label": "Arppe et al., « Thriving or surviving? The isotopic record of the Wrangel Island woolly mammoth population », Quaternary Science Reviews (2019)",
+          "url": "https://doi.org/10.1016/j.quascirev.2019.105884"
+        },
+        {
+          "label": "Université d'Helsinki, « The last mammoths died on a remote island » (2019)",
+          "url": "https://www.helsinki.fi/en/luomus/news/last-mammoths-died-remote-island"
+        },
+        {
+          "label": "Encyclopædia Britannica, « Pyramids of Giza » (Khéops, vers 2560 av. J.-C.)",
+          "url": "https://www.britannica.com/topic/Pyramids-of-Giza"
+        }
+      ],
+      "slides": [
+        {
+          "type": "mytho_q",
+          "statement": "Des mammouths vivaient encore quand la Grande Pyramide a été construite.",
+          "image": {
+            "src": "assets/images/src/mammouth.jpg",
+            "top": 130,
+            "height": 440,
+            "credit": "Pixabay · shirley810 · n° 57262",
+            "fit": 300,
+            "focus": [
+              0.45,
+              0.45
+            ]
+          }
+        },
+        {
+          "type": "mytho_a",
+          "verdict": "vrai",
+          "statement": "Des mammouths vivaient encore quand la Grande Pyramide a été construite.",
+          "title": "Sur une île perdue de l'Arctique.",
+          "body": [
+            "Les derniers mammouths laineux vivaient sur l'île Wrangel, au nord-est de la Sibérie. Ils ont disparu il y a environ 4 000 ans.",
+            "La Grande Pyramide de Khéops, elle, a été achevée vers 2560 av. J.-C., il y a environ 4 500 ans."
+          ]
+        },
+        {
+          "type": "bignum",
+          "kicker": "Mammouths et Grande Pyramide ont donc coexisté pendant environ",
+          "number": "500 ans",
+          "label": "Sans jamais se croiser.",
+          "note": "Pyramide achevée vers 2560 av. J.-C. · derniers mammouths vers 2000 av. J.-C."
+        },
+        {
+          "type": "cta",
+          "target": "qui pense que les mammouths ont croisé *les dinosaures*."
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "caption": "MYTHO OU PAS ? Des mammouths vivaient encore quand la Grande Pyramide a été construite. 🦣\n\nRéponse : VRAI. Les derniers mammouths laineux vivaient sur l'île Wrangel, au nord-est de la Sibérie, et ont disparu il y a environ 4 000 ans. La Grande Pyramide de Khéops était déjà achevée depuis environ 500 ans.\n\nBonus : les mammouths n'ont jamais croisé de dinosaures, séparés de plus de 60 millions d'années.\n\n👉 Tu avais voté quoi ?\n📩 Envoie ça à quelqu'un qui pense que les mammouths ont croisé les dinosaures.\n\nSources : Arppe et al. (2019) · Université d'Helsinki · Britannica\n\n#mythooupas #funfact #lesaviezvous #histoire #infographie",
+      "alt_text": "Question « Mytho ou pas ? » : des mammouths vivaient-ils encore quand la Grande Pyramide a été construite ? Réponse : vrai, les derniers ont disparu de l'île Wrangel il y a environ 4 000 ans, environ 500 ans après l'achèvement de la pyramide.",
+      "publish_at": "2026-12-15T19:00:00+01:00"
+    },
+    {
+      "id": "015",
+      "pillar": "echelle",
+      "series": null,
+      "status": "ready",
+      "verified": "01/12/2026",
+      "share_trigger": "Émerveillement, « tu savais ? »",
+      "sources": [
+        {
+          "label": "NASA Space Place, « All About Venus »",
+          "url": "https://spaceplace.nasa.gov/all-about-venus/"
+        },
+        {
+          "label": "NASA Science, « 10 Need-to-Know Things About Venus »",
+          "url": "https://solarsystem.nasa.gov/module/89"
+        }
+      ],
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Sur Vénus, un jour dure *plus longtemps* qu'une année.",
+          "sub": "Oui, vraiment.",
+          "image": {
+            "src": "assets/images/src/venus.jpg",
+            "top": 130,
+            "height": 500,
+            "credit": "NASA/JPL (Magellan), domaine public · via Pixabay n° 11022",
+            "fit": 330,
+            "dark": true,
+            "focus": [
+              0.5,
+              0.5
+            ],
+            "zoom": 1.0
+          }
+        },
+        {
+          "type": "versus",
+          "title": "Vénus, en jours terrestres",
+          "a": {
+            "label": "1 tour sur elle-même",
+            "value": "243",
+            "unit": "jours"
+          },
+          "b": {
+            "label": "1 tour du Soleil",
+            "value": "225",
+            "unit": "jours"
+          },
+          "winner": "a",
+          "ratio": "Le jour gagne de *18 jours*.",
+          "note": "Vénus tourne très lentement, et à l'envers."
+        },
+        {
+          "type": "text",
+          "title": "Petite nuance (on est *honnêtes*).",
+          "body": [
+            "Comme elle tourne à l'envers, le Soleil s'y lève tous les 117 jours terrestres environ.",
+            "D'un lever de Soleil au suivant, c'est donc plus court qu'une année. Mais un tour complet sur elle-même, lui, est bien plus long."
+          ]
+        },
+        {
+          "type": "cta",
+          "target": "qui trouve que *les lundis* durent une éternité."
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "caption": "Sur Vénus, un jour dure plus longtemps qu'une année. 🪐\n\nVénus met environ 243 jours terrestres à faire un tour sur elle-même, mais seulement 225 jours à faire le tour du Soleil (NASA).\n\nPetite nuance : comme elle tourne à l'envers, le Soleil s'y lève tous les 117 jours environ. D'un lever de Soleil au suivant, c'est donc plus court qu'une année.\n\n👉 Tu fêterais combien d'anniversaires par « jour » sur Vénus ?\n📩 Envoie ça à quelqu'un qui trouve que les lundis durent une éternité.\n\nSources : NASA Space Place · NASA Science\n\n#lesaviezvous #espace #funfact #infographie #venus",
+      "alt_text": "Infographie : sur Vénus, un tour sur elle-même dure 243 jours terrestres, plus qu'un tour du Soleil (225 jours). Comme elle tourne à l'envers, le Soleil s'y lève tous les 117 jours environ.",
+      "publish_at": "2026-12-06T20:30:00+01:00"
+    }
+  ]
+}

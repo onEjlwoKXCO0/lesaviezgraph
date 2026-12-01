@@ -1,0 +1,406 @@
+# CLAUDE.md — Le Saviez-Graph (@lesaviezgraph) · Fun facts vérifiés en infographie
+
+> Ce fichier est la mémoire du projet. Claude le lit avant chaque tâche dans ce repo.
+> Objectif : produire, publier et analyser des carrousels Instagram de fun facts **vérifiés** et **dessinés en infographie**, de façon automatisée et **100 % gratuite**, avec la viralité (partages en DM) comme métrique n°1.
+
+---
+
+## 1. Rôle de Claude dans ce projet
+
+Claude agit comme **stratège Instagram + designer d'infographies + fact-checker**. Concrètement :
+
+1. Trouver des faits surprenants dans les piliers (§4), les noter dans la **base éditoriale (Sheet)** au statut « Idée », puis les **vérifier** (§8) : 2 sources + liens + date → « Vérifié ».
+2. Écrire le post dans `content/posts.json` (slides + légende + sources + alt text + `verified`) à partir de la ligne de la Sheet → statut « Rédigé ».
+   Base éditoriale : https://claude.ai/artifact/9gbPQHErKEATuXcDxHDvJA (une ligne par post, source de vérité du contenu).
+3. Lancer `python scripts/render.py <id>`, **regarder chaque image** et corriger.
+4. Mettre le statut `verified`. **Seul l'humain passe un post en `ready`** (validation finale). Le robot prépare alors tout et notifie à l'heure prévue ; l'humain n'ajoute que la musique (§9).
+5. Lire `reports/latest.md` chaque semaine et ajuster le calendrier selon les règles du §11.
+
+Ne jamais : publier un fait non sourcé, inventer un chiffre, réutiliser un visuel/logo protégé, utiliser la photo d'une personne réelle.
+
+---
+
+## 2. Niche & positionnement
+
+### Le problème
+« Fun facts » tout court est saturé : comptes anglophones géants, faits recyclés, visuels stock + texte, beaucoup de mythes. Impossible de se différencier sur le contenu seul.
+
+### La niche retenue
+**« Des fun facts vérifiés, transformés en mini-infographies — pour les curieux de 25-35 ans, en français. »**
+
+Trois différenciateurs cumulés :
+
+| Levier | Ce que font les autres | Ce qu'on fait |
+|---|---|---|
+| **Forme** | Photo stock + texte | Infographie originale : barres, frises proportionnelles, grilles de points, waffles |
+| **Confiance** | Faits recyclés, mythes | Sources sur la dernière slide + tampon « ✓ FAIT VÉRIFIÉ » |
+| **Ton** | Encyclopédique ou putaclic | Complice, adulte, relatable (« envoie ça à quelqu'un qui… ») |
+
+Nom : **Le Saviez-Graph** (`@lesaviezgraph` sur Instagram, TikTok, Facebook), nom affiché « Le Saviez-Graph · Fun facts ». Série jeu : **« Mytho ou pas ? »**. Choix fondé sur 3 séries de tests (voir le doc de projet `claude/test-noms-v3.md`). Le nom et le handle sont dans `design/brand.json`.
+
+### Langue
+- **Par défaut : français** (FR/BE/CH/LU/QC). Moins de concurrence sur ce format, et on écrit mieux dans sa langue.
+- **Phase 2 (après ~3 mois)** : dupliquer les meilleurs posts en anglais sur un 2ᵉ compte, puisque le moteur de rendu est indépendant de la langue.
+
+### Persona cible
+**Léa / Karim, 25-35 ans**, actif·ve, urbain·e, scrolle le soir et à la pause déj. Aime avoir « le fait qui tue » à ressortir en soirée, partage en DM à ses amis/son couple/ses groupes. Sensible au design soigné, allergique au contenu infantilisant. Points d'accroche : son corps, son argent/travail, l'histoire « mindblowing », les biais du cerveau, l'échelle du monde.
+
+### Alternatives de niche (si on veut pivoter)
+| Niche | Potentiel viral | Difficulté | Note |
+|---|---|---|---|
+| Fun facts data-viz généralistes (**retenue**) | Élevé | Moyenne | Large, alimentable à l'infini |
+| « Ton corps en chiffres » uniquement | Élevé | Moyenne | Attention à la frontière santé/conseil médical |
+| Origines des objets/mots du quotidien | Moyen-élevé | Faible | Très bon pour les enregistrements |
+| Argent & travail en chiffres | Élevé chez 25-35 | Élevée | Sources éco solides requises, vite daté |
+| Biais cognitifs illustrés | Élevé | Moyenne | Très partageable (« c'est toi ça ») |
+
+---
+
+## 3. Ce que l'algorithme récompense (état fin 2026)
+
+- Les signaux les plus importants selon Adam Mosseri : **temps de visionnage, likes par portée, envois (DM) par portée**. Les envois pèsent le plus pour atteindre des non-abonnés.
+- **Carrousels = engagement, Reels = portée.** Les carrousels sont notre force (l'infographie) ; chaque bon carrousel est aussi décliné en Reel/TikTok avec `reel.py`.
+- **Hashtags : 5 maximum** par post depuis fin 2025 ; ils servent à classer, pas à exploser la portée.
+- Originalité valorisée : contenu recyclé/repost = pénalisé. D'où des visuels 100 % maison.
+- Le swipe allonge le temps passé sur le post → chaque slide doit donner envie de passer à la suivante.
+
+**Conséquence : chaque post doit être conçu pour être ENVOYÉ.** On optimise d'abord *envois/portée*, puis *enregistrements/portée*.
+
+---
+
+## 4. Les piliers éditoriaux et les séries
+
+| Clé (`pillar`) | Label sur l'image | Part | Exemples | Déclencheur de partage |
+|---|---|---|---|---|
+| `vie` | TA VIE EN CHIFFRES | 25 % | 90 000 h au travail, ton temps, ton argent | « c'est nous ça » (accroche n°1 des tests) |
+| `corps` | TON CORPS EN CHIFFRES | (dans `vie`) | cœur, cerveau, sommeil | « regarde ce que ton corps fait » |
+| `echelle` | LE MONDE À L'ÉCHELLE | 20 % | arbres vs étoiles, éclair vs Soleil | émerveillement, « tu savais ? » |
+| `francophonie` | FRANCOPHONIE EN CHIFFRES | 15 % | café par pays, Québec vs Luxembourg | fierté locale, débat entre pays (toujours inclure l'Afrique francophone) |
+| `temps` | LE TEMPS EST BIZARRE | 15 % | frises à l'échelle | cerveau retourné |
+| `cerveau` | TON CERVEAU TE MENT | 10 % | paradoxe des anniversaires, biais | « c'est exactement toi » (tag) |
+| `actu` | LE FAIT DERRIÈRE L'ACTU | 15 % | le chiffre qui explique un sujet du moment (< 48 h) | être le premier à comprendre |
+| `mytho` | MYTHO OU PAS ? | série | mythes démontés ou faits fous confirmés | jeu : on vote en commentaire |
+
+Séries récurrentes : **Mytho ou pas ?** (mardi), **X contre Y** (jeudi), **Ta vie en chiffres** (lundi), **Le fait derrière l'actu** (selon l'actu), quiz en story chaque jour. Jamais 2 posts du même pilier d'affilée.
+
+**Série en test : « Le classement » (dimanche 20 h 30, 3 épisodes : 20/12, 27/12, 03/01).** Un top 5 à 6 avec le gabarit `compare`, le nº1 révélé en dernier. Règle : **une seule source pour tout le classement** (même année, même méthode), sinon on ne publie pas. On la garde si son score viral moyen dépasse celui des autres posts sur la même période.
+
+---
+
+## 5. La formule d'un post viral
+
+### Recettes de carrousel (10 slides max : limite de l'API)
+- **Fait chiffré** (6) : `hook` → `versus` ou `dots` → `bignum` → `cta` → `sources`
+- **Mytho ou pas ?** (5) : `mytho_q` → `mytho_a` → `versus`, `scale` ou `text` → `cta` → `sources`
+- **X contre Y** (5) : `hook` → `versus` → `compare` ou `scale` → `cta` → `sources`
+- **Ta vie en chiffres** (5) : `hook` → `dots` ou `waffle` → `bignum` → `cta` → `sources`
+- **Le fait derrière l'actu** (5) : `hook` → `text` → `compare`, `timeline` ou `map` → `cta` → `sources`
+- **Francophonie / le monde** (5) : `hook` → `map` → `bignum` ou `text` → `cta` → `sources`
+
+**Ordre : accroche › développement › révélation › `cta` › `sources` (toujours en dernier).** Beaucoup lâchent juste après la révélation : le partage doit arriver à ce moment-là. Les sources restent en dernière slide pour ceux qui vérifient (la CTA affiche « sources → slide suivante »), + une ligne de source sous chaque slide de données + les sources dans la légende. La 1re slide sert aussi de miniature dans la grille.
+
+### Règles d'écriture du hook
+- ≤ 15 mots, une seule idée, chiffre concret si possible.
+- Formules qui marchent : « X est plus [adj] que Y », « Tu passes N ans de ta vie à… », « X existait déjà quand Y… », « N % de… ».
+- Le tutoiement, toujours. Pas de point d'exclamation, pas de « INCROYABLE ».
+- Le hook doit être **vrai tel quel**, sans la nuance (sinon on reformule).
+
+### CTA d'envoi (slide finale)
+Toujours ciblé sur une personne précise, drôle ou affectueux : « qui pense que l'Antiquité, c'est une seule époque », « qui dit avoir trop réfléchi aujourd'hui ». C'est le levier n°1 des envois en DM.
+
+**Devise (validée le 30/11/2026, pré-test simulé à 48 personas) : « La preuve en un graphique. »** Elle est affichée en grand sur la slide `cta` (dernier mot en orange) et dans la bande basse des Reels. Ne pas la reformuler. 2e choix gardé en réserve : « Vérifié. Dessiné. À toi de le ressortir. »
+
+### Template de légende
+```
+[Hook reformulé, ≤ 125 caractères visibles avant « plus ».] [1 emoji]
+
+[2-3 phrases : le fait + les chiffres + la source citée en clair.]
+
+[1 phrase de twist ou d'humour.]
+
+👉 [Question ouverte pour les commentaires]
+📩 Envoie ça à [personne précise].
+
+Sources : [courtes]
+
+#lesaviezvous #funfact #infographie #[pilier] #[sujet]   ← 5 max
+```
+Toujours remplir `alt_text` (accessibilité + compréhension du contenu par Instagram).
+
+---
+
+## 6. Formats & mix
+
+| Format | Rôle | Fréquence (démarrage) | Automatisé ? |
+|---|---|---|---|
+| Carrousel infographie **+ son tendance** | Cœur de la marque, envois + enregistrements. Avec musique, il devient éligible à l'onglet Reels (Mosseri) | 5 / semaine | ✅ rendu + dossier « à publier » + rappel ; publication à la main (2 min) pour ajouter la musique |
+| Reel vidéo | Portée vers non-abonnés | 2 / semaine (ven, sam 21 h) | ✅ `reel.py` → `reel-boucle.mp4` (accroche seule, 6 s) et `reel-revelation.mp4` (accroche › chiffre › partage, ≈ 8 s). **Uniquement pour le carrousel au meilleur ratio envois/portée à 48 h, et jamais le même jour : 2 à 4 jours après** (≈ 70 % des vues d'un post arrivent en 3 jours ; éviter que les deux versions se fassent concurrence). Trial Reel si le compte y a accès. Musique : auto possible via l'API Audio (voir §9) |
+| TikTok | Même fait | 2-5 / semaine | La vidéo « révélation » plutôt que le mode photo (la vidéo fait plus de vues et de partages selon Metricool et Fanpage Karma) ; fichier natif sans filigrane ; son ajouté à la main |
+| Stories | Repartage de chaque carrousel + quiz « vrai ou faux ? » le mercredi | 5-7 / semaine | Elles ne touchent que les abonnés (entretien, pas découverte). Repartage et stickers à la main |
+| Facebook | Version native du carrousel de la veille, le matin (8-9 h) | 5 / semaine | Publication native (meilleure portée que le partage auto depuis Instagram) ; automatisable via l'API Pages |
+| Trial Reels | Tester un hook auprès de non-abonnés seulement | à volonté | ❌ manuel |
+
+**Tests des 2 premières semaines (une variable à la fois, noter dans `share_trigger`) :** Reel « boucle » contre « révélation » (critère : % regardé jusqu'au bout) · TikTok photos contre vidéo (vues + partages) · style d'image grain fin contre trame de points (envois + enregistrements). On garde le gagnant, on met à jour ce tableau.
+
+**Musique :** la choisir dans la bibliothèque Instagram/TikTok au moment de publier (onglet Tendances), plutôt calme ou instrumentale puisqu'on lit pendant qu'elle joue. Compte Instagram **Créateur** et TikTok **personnel** obligatoires pour garder toute la bibliothèque (les comptes Entreprise sont limités aux musiques libres de droits). Changeable après coup : Modifier › Remplacer l'audio.
+
+---
+
+## 7. Design system (identité Le Saviez-Graph, validée le 30/11/2026)
+
+**Fichiers :** `design/brand.json` (nom, couleurs, piliers, règles) · `scripts/render.py` (gabarits) · `assets/fonts/` (polices OFL incluses).
+
+- **Format :** 1080 × 1350 px (4:5), JPEG. Marges de 72 px (la grille du profil recadre en 3:4).
+- **Couleurs :** crème `#F3EEE3` (fond), encre `#151515` (texte), gris `#6B655B`, lignes `#CFC7B8`, **orange `#FF4F1F` réservé à la donnée clé** (le chiffre, la réponse, le mot important). Fond encre uniquement pour `mytho_q`. Les couleurs de pilier ne servent qu'à la pastille de l'étiquette.
+- **Polices :** Archivo 800/900 (titres, chiffres) · Space Grotesk 500/700 (signature, étiquettes) · Inter 400/600 (texte, sources).
+- **Style « fait main » (validé au pré-test : choisi 66 % du temps, moins « fait par IA », plus d'envie d'envoyer) :** texture papier, photo transformée (`image`, via `scripts/halftone.py`) sur l'accroche et la question Mytho — **style par défaut : grain fin** (`image_style: dither` dans brand.json, choisi le 01/12/2026 pour le lancement ; alternatives `dots` trame de points et `duotone` bichromie, à comparer sur les vraies stats), pictogrammes (`icon`: `tree`, `star`), annotations manuscrites (`hand`, police Caveat + traits Rough.js). **Règle : 1 annotation manuscrite max par slide, jamais sur `versus`, pas de cercle autour du chiffre clé** (ça fait brouillon et baisse la crédibilité). Une annotation doit être vraie au pixel près (ce qu'elle montre est bien à l'écran).
+- **Signature :** « le saviez graph ●●●●● » (4 points + 1 orange) en haut à gauche, « Nº001 · 2/6 » en haut à droite, barre de progression + @lesaviezgraph en bas. Logo : la pastille claire (« le saviez graph » sur 3 lignes + ligne de points). Pas d'emoji, pas de dégradés dans les visuels.
+
+### Catalogue des gabarits (`type` dans posts.json)
+| type | Usage | Champs |
+|---|---|---|
+| `hook` | Slide 1 | `headline` (avec `*mot*`), `sub` |
+| `bignum` | Un chiffre géant | `kicker`, `number`, `label`, `note` |
+| `versus` | X contre Y, gagnant en noir + ratio | `title`, `a{label,value,unit}`, `b{…}`, `winner` (`a`/`b`), `ratio`, `note` |
+| `compare` | Barres hachurées façon presse (2 à 5 valeurs), valeur en grand | `title`, `ratio`, `bars[]{label,value,display,accent}`, `note` |
+| `dots` | Quantités énormes (1 pictogramme = X) | `title`, `legend`, `icon_size`, `groups[]{label,value,count,extra,accent,icon}`, `note` (`extra` = pictos vides = incertitude) |
+| `map` | Carte du monde en points (pays surlignés en orange) | `title`, `stat`, `highlight[]` (noms anglais Natural Earth ou ids ISO numériques), `view` (`world`, `fit` ou `[lon0,lat0,lon1,lat1]`), `cell`, `markers[]{lon,lat,label,side}`, `legend`, `note` |
+| `scale` | Échelle en cercles proportionnels (le plus grand peut déborder) | `title`, `mode` (`length` = diamètres, `area` = surfaces), `max`, `box`, `items[]{label,value,display,accent}`, `note` |
+| `waffle` | Pourcentages sur 100 points | `title`, `waffles[]{value,display,label,accent}`, `note` |
+| `timeline` | Frise **proportionnelle** (gère av. J.-C.) | `title`, `events[]{year,label,prefix}`, `note` |
+| `text` | Contexte / pourquoi | `title`, `body[]`, `glyph` (option) |
+| `mytho_q` | Question de la série (fond encre) | `statement`, `hint` (option) |
+| `mytho_a` | Réponse : tampon VRAI/MYTHO + explication | `verdict` (`mytho`/`vrai`), `statement`, `title`, `body[]` |
+| `cta` | Avant-dernière : « Envoie ça à quelqu'un… » + « Suis @lesaviezgraph » + devise en grand | `target`, `rhythm` (option) |
+| `sources` | Dernière : sources + tampon VÉRIFIÉ + « Tu es des nôtres → + suivre » | (lit `sources[]` et `verified` du post) |
+
+Champs communs à toutes les slides : `image{src,top,height,dark,style,channel,focus[x,y],zoom,fit,credit}` (photo transformée ; `channel: "B"` sépare un ciel bleu d'une pierre orangée ; `focus` + `zoom` recadrent sur le sujet ; `credit` = auteur + n° ou lien de la banque d'images), `hand[]{text,x,y,w,size,rot,halo,arrow[x1,y1,x2,y2],bend,underline[…],sw}`.
+
+Règles : 1 idée par slide · ~40 mots max par slide · toujours une unité · arrondis honnêtes (« ≈ », « environ ») · jamais de logo tiers, personnage ou photo de personne réelle. Nouveau graphique : ajouter `s_<type>` dans `render.py` et l'enregistrer dans `SLIDES`. Après chaque rendu, **regarder les images** (débordements, textes coupés).
+
+---
+
+### Photos (sources libres)
+- **Sources :** NASA, ESO / ESA Hubble (crédit obligatoire), Smithsonian et Met Museum Open Access (CC0), Unsplash, Pexels, Pixabay. Le robot GitHub peut les télécharger via l'URL dans `image.src` ; l'environnement de Claude, lui, ne peut pas (envoyer les fichiers).
+- **Bonne photo :** un sujet net qui se détache d'un fond simple (silhouette, éclair, objet seul). Les photos chargées se perdent dans le grain.
+- **Interdit :** personnes reconnaissables (et aucune personne sur les sujets santé), marques et logos, images générées par IA.
+
+## 8. Fact-checking (non négociable)
+
+1. **2 sources fiables minimum**, dont 1 primaire si possible : étude publiée (Nature, PNAS, PubMed…), agence officielle (NASA, NOAA, INSEE, Eurostat, OMS), Our World in Data, Britannica. Wikipédia = point de départ, jamais source finale.
+2. Le chiffre affiché = celui de la source, arrondi honnêtement (« ≈ », « environ »). Si les sources divergent → montrer la fourchette (cf. étoiles 100-400 milliards, points vides).
+3. Dates : attention à l'absence d'an 0 (le template `timeline` le gère).
+4. Santé : informatif uniquement, jamais de conseil (« tu devrais… »).
+5. Noter dans `sources[]` le titre lisible + l'URL. La slide `sources` (dernière) les affiche automatiquement.
+6. En cas de doute → on ne publie pas. Statut `idea` tant que ce n'est pas vérifié.
+
+**Liste noire des mythes à ne jamais publier :** on n'utilise que 10 % de son cerveau · mémoire du poisson rouge de 3 secondes · Grande Muraille visible depuis l'espace à l'œil nu · Napoléon était petit · les taureaux détestent le rouge · carte des goûts sur la langue · Einstein nul en maths · casques à cornes des Vikings · chauves-souris aveugles · chewing-gum avalé qui reste 7 ans. *(Exception : la série « Mytho ou pas ? », où le mythe est présenté puis démonté avec le tampon MYTHO, comme le post 005.)*
+
+---
+
+## 9. Le pipeline automatisé
+
+**Automatisation (01/12/2026) : le robot fait tout ce que les plateformes autorisent, l'humain n'ajoute que la musique.**
+
+| Plateforme | Le robot | L'humain |
+|---|---|---|
+| Instagram carrousel | `remind.py` à l'heure prévue : issue GitHub (notification) avec lien `a-publier.html#p<id>` ; bouton « 📲 Instagram » de la page = légende copiée + images envoyées à Instagram (Web Share, Chrome Android) ; `insights.py` retrouve la publication le lendemain | son tendance, coller, publier, « Ajouter à ta story » (≈ 1 min) |
+| Instagram Reel | `reels.py` (toutes les heures) : vers 12 h le jour du créneau, choisit le carrousel au meilleur ratio envois/portée parmi `content/reels.json`, récupère 3 musiques tendance (`GET /ig_audio`), ouvre une issue « choisis le son » ; à l'heure, publie avec `audio_configuration` (vidéo à 0, musique à 100) puis le Reel sur la Page | répondre `1`, `2` ou `3` (rien = 1, `0` = annuler) |
+| Facebook | `facebook.py` (3 passages le matin, 1 post chacun) : carrousel de la veille en post natif multi-photos, sans hashtags. Activé par la variable `FB_AUTO=1` (sinon : cocher « Partager sur Facebook » dans Instagram) | rien |
+| TikTok | `remind.py` → `tiktok.py` : vidéo « révélation » envoyée en brouillon dans la boîte TikTok (API Content Posting, mode upload ; une appli non auditée ne peut pas publier en public, et l'API ne choisit pas de son) | ouvrir la notification TikTok, son, légende, publier (≈ 30 s) |
+
+Connexion Meta = **Instagram API avec connexion Facebook** (`graph.facebook.com`, `GRAPH_VERSION` v25.0), seule à donner l'API Audio et la Page. Jeton recommandé : **utilisateur système** du Business Manager (n'expire pas) ; sinon jeton de 60 jours prolongé chaque lundi (`META_APP_ID`/`META_APP_SECRET`). Le jeton de Page est dérivé à la volée. Limites API Audio : catalogue « usage tiers » (peut différer de l'appli), morceau qui démarre à 0 s, pas de prévisualisation (d'où les 3 choix avec lien d'écoute). Points à confirmer au premier vrai test : API Audio disponible en France et sans App Review, brouillons TikTok acceptés pour une appli non auditée. Sans jetons, tout retombe en mode manuel (les issues disent quoi publier à la main).
+
+```
+ posts.json ─► package.py (render + Reels + page à publier) ─► status: ready (humain)
+                                                                 │
+   remind.py (15 min) ──► brouillon TikTok + issue « À publier » ─► l'humain : son + publier (IG, TikTok)
+   reels.py (1 h) ──────► issue « choisis le son » (12 h) ─► Reel publié à 21 h (IG + Page FB)
+   insights.py (6 h) ───► retrouve les posts publiés, stats → data/metrics.csv, reports/latest.md
+   facebook.py (matin) ─► carrousel de la veille sur la Page (si FB_AUTO=1)
+   refresh-token.yml (lundi) ─► garde les jetons Meta (60 j) et TikTok (180 j, change à chaque usage)
+```
+
+**Cycle de vie d'un post :** `idea` → `draft` → `verified` (Claude) → `ready` (humain) → rappel (`reminded_at`) → `published` (détecté par insights.py) → `fb_post_id`. Plan B 100 % automatique sans musique : `publish.yml` (manuel).
+
+### Commandes
+```bash
+pip install playwright && playwright install chromium   # une fois
+python scripts/render.py            # rend tous les posts → output/<id>/slide-XX.jpg
+python scripts/render.py 005        # un seul post
+python scripts/reel.py 005          # Reels 9:16 → output/005/reel-boucle.mp4 + reel-revelation.mp4 (ffmpeg)
+python scripts/package.py           # dossiers « à publier » des posts modifiés + output/a-publier.html
+DRY_RUN=1 python scripts/remind.py  # montre les rappels qui partiraient maintenant
+DRY_RUN=1 python scripts/reels.py   # montre ce que ferait le robot des Reels
+DRY_RUN=1 python scripts/facebook.py
+python scripts/tiktok.py --auth-url # 1re connexion TikTok (ou workflow « TikTok : 1re connexion »)
+python -m unittest tests/test_automation.py   # tests avec API simulées
+python scripts/calendar.py          # affiche le calendrier (+ content/calendar.md)
+python scripts/calendar.py --plan   # date les posts verified/ready sans publish_at
+DRY_RUN=1 PUBLIC_BASE_URL=... python scripts/publish.py   # test sans publier
+python scripts/insights.py --report # régénère le rapport depuis data/metrics.csv
+```
+
+### Workflows GitHub Actions (`.github/workflows/`)
+| Fichier | Déclencheur | Rôle |
+|---|---|---|
+| `render.yml` | push sur `content/posts.json` (ou design/scripts) | `package.py` : carrousels, Reels, dossiers et page « à publier » |
+| `remind.yml` | toutes les 15 min | à l'heure d'un post `ready` : brouillon TikTok + issue « À publier maintenant » |
+| `reels.yml` | toutes les heures | Reels : choix du son à 12 h, publication à 21 h (IG + Page) |
+| `facebook.yml` | 8 h 30, 11 h 30, 14 h 30 | carrousel de la veille sur la Page (si `FB_AUTO=1`) |
+| `insights.yml` | chaque matin | retrouve les posts publiés à la main, stats → `data/metrics.csv`, rapport → `reports/latest.md` |
+| `refresh-token.yml` | chaque lundi | prolonge les jetons Meta (si 60 jours) et TikTok |
+| `tiktok-auth.yml` | manuel, une fois | 1re connexion TikTok (lien puis code) |
+| `publish.yml` | manuel uniquement | carrousel par API sans musique (plan B) |
+
+---
+
+## 10. Calendrier éditorial
+
+- **Cadence (décidée le 01/12/2026 après recherche, rapport `claude/recherche-frequence-formats.md`) : 5 carrousels + 2 Reels / semaine sur Instagram** = 7 objets, palier « 6-9 posts/semaine » de l'étude Buffer (+18 % de portée par post contre 1-2/semaine, rendements décroissants, pas de cannibalisation observée). Carrousels : lun 19:00 · mar 19:00 · mer 18:00 · jeu 18:30 · dim 20:30 ; Reels : ven et sam 21:00 (heure de Paris ; 18 h 30 à Paris = 12 h 30 au Québec). **1 post par jour**, sauf le lancement (mer. 02/12 : 3 carrousels à 18 h, 19 h 30 et 21 h, choix de l'utilisateur ; pas de pénalité, Instagram étale seulement l'affichage dans le fil, Mosseri ne parle de gêne qu'autour de 9 posts/jour). La régularité compte plus que le volume. Créneaux dans `scripts/calendar.py` → `SLOTS`. Ajuster après 4-6 semaines avec les statistiques du compte (heures d'activité des abonnés). Crons GitHub en UTC ; écart Paris-Québec de 5 h du 14 au 28 mars 2027.
+- **Batching :** 1 session par semaine (dimanche) avec Claude → 5-7 posts écrits, vérifiés, rendus. 10 min de validation → `ready`.
+- **Thèmes mensuels** (pour donner du rythme) : décembre = « faits d'hiver & de fêtes », janvier = « ton corps / résolutions », février = « amour en chiffres », etc.
+- **Séries récurrentes** (fidélisation) : « Mytho ou pas ? » le mardi, « X contre Y » le jeudi, « Ta vie en chiffres » le lundi, quiz en story chaque jour.
+- Garder 2 semaines d'avance dans `posts.json`.
+
+---
+
+## 11. Tracking & boucle d'apprentissage
+
+**Données collectées par post** (API Instagram) : portée, vues, likes, commentaires, envois (`shares`), enregistrements (`saved`), interactions totales, follows, visites de profil. *(« impressions » n'existe plus : remplacé par « views ».)*
+
+**KPI, par ordre d'importance :**
+1. **Envois / portée** — LE KPI de viralité.
+2. Enregistrements / portée.
+3. Score viral = (3×envois + 2×enreg. + comm. + 0,5×likes) / portée × 100.
+4. Abonnés gagnés par post (`follows`) et croissance hebdo (`data/followers.csv`).
+
+Les seuils ci-dessous sont des **points de départ à recalibrer après 20 posts** (prendre la médiane du compte comme référence).
+
+**Rituel hebdo (dimanche, 20 min avec Claude) :** lire `reports/latest.md` puis appliquer :
+- Top 20 % → décliner le même angle/template sous 7 jours + version Reel.
+- Envois/portée sous la médiane du compte après 72 h → réécrire le hook (pas le fait) et retenter dans 6-8 semaines.
+- Pilier dernier 3 semaines de suite → fréquence divisée par 2.
+- Tester **une seule variable à la fois** (hook, type d'infographie, heure, nombre de slides) et noter le test dans le champ `share_trigger` ou une note du post.
+
+Visualisation gratuite : importer `data/metrics.csv` dans Google Sheets ou Looker Studio (gratuits) si besoin de graphiques.
+
+---
+
+## 12. Stack 100 % gratuite
+
+| Besoin | Outil | Coût | Limites à connaître |
+|---|---|---|---|
+| Idées, rédaction, vérification | Claude | inclus | — |
+| Design / rendu | HTML/CSS/SVG + Playwright (Chromium) | 0 € | — |
+| Polices | Archivo, Space Grotesk, Inter (licence OFL) | 0 € | — |
+| Hébergement des images | GitHub Pages (repo public) | 0 € | Les images sont publiques de toute façon une fois postées |
+| Automatisation (cron) | GitHub Actions | 0 € (repo public) | Le cron peut avoir quelques minutes de retard |
+| Publication | Carrousels : 1 geste depuis la page + son à la main ; Reels et Page Facebook : API Meta (connexion Facebook) ; TikTok : brouillon par API | 0 € | Aucune API ne met de musique sur un carrousel ; TikTok non audité = pas de publication publique par API |
+| Rappels | Issues GitHub + app GitHub (notifications) | 0 € | Activer les notifications push de l'app GitHub |
+| Tracking | Instagram Insights API + CSV + rapport Markdown | 0 € | Données disponibles avec jusqu'à 48 h de délai |
+| **Plan B sans code** | Meta Business Suite (planificateur) | 0 € | Programmation jusqu'à 75 jours ; upload manuel des JPEG |
+| Plan B bis | Buffer Free | 0 € | 3 canaux, 10 posts en file d'attente à la fois |
+
+Canva Free reste utile pour une story ponctuelle, mais **le rendu de marque passe par `render.py`** (cohérence, vitesse, zéro limite).
+
+---
+
+## 13. Mise en place (une seule fois)
+
+La liste à cocher est dans l'onglet **« Branchements »** de la base éditoriale. En résumé :
+
+1. **Comptes** : Instagram professionnel **Créateur** ; Page Facebook « Le Saviez-Graph » liée au compte Instagram ; TikTok **personnel**.
+2. **GitHub** : dépôt public, kit téléversé, Pages activé (branche `main`, racine), variable `PUBLIC_BASE_URL` = `https://<user>.github.io/<repo>`. App GitHub sur le téléphone avec notifications. Ouvrir `PUBLIC_BASE_URL/output/a-publier.html` dans **Chrome** et l'ajouter à l'écran d'accueil.
+3. **Meta** (developers.facebook.com, gratuit) : app de type Business avec « Instagram (connexion Facebook) » et Facebook Login for Business. Autorisations : `instagram_basic`, `instagram_content_publish`, `instagram_manage_insights`, `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `business_management` (liste à confirmer à l'écran). Jeton : utilisateur système (business.facebook.com › Paramètres › Utilisateurs système › générer un jeton sans expiration, avec la Page et le compte Instagram assignés). Noter `IG_USER_ID` (champ `instagram_business_account` de la Page) et `FB_PAGE_ID`.
+4. **Secrets GitHub** : `META_ACCESS_TOKEN`, `IG_USER_ID`, `FB_PAGE_ID`, `GH_PAT` (PAT fine-grained « Secrets: Read and write » sur ce dépôt), et si jeton de 60 jours `META_APP_ID`, `META_APP_SECRET`. Variables : `PUBLIC_BASE_URL`, `GRAPH_VERSION` (v25.0), `FB_AUTO` = `1` quand la Page est branchée.
+5. **TikTok** (developers.tiktok.com, gratuit) : app avec Login Kit + Content Posting API (portée `video.upload`), adresse de retour `PUBLIC_BASE_URL/tiktok/callback.html`. Secrets `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, puis workflow « TikTok : 1re connexion » (lien, puis code).
+6. **Tests** : Actions › « Rappel » et « Reels » › Run workflow ; un vrai Reel publié par le robot valide l'API Audio.
+7. Label IA : nos visuels sont dessinés par du code, pas générés par IA. Si un jour on utilise des images générées par IA, mettre `IG_AI_LABEL=1`.
+
+---
+
+## 14. Backlog d'idées (toutes **à vérifier** avant production)
+
+| Pilier | Idée de hook | Infographie |
+|---|---|---|
+| temps | L'université d'Oxford est plus ancienne que l'Empire aztèque | timeline |
+| temps | Les requins existaient avant les arbres | timeline (millions d'années) |
+| temps | Des mammouths vivaient encore quand les pyramides ont été construites | timeline |
+| temps | Le T-Rex est plus proche de nous que du Stégosaure | timeline |
+| temps | Nintendo a été fondée au XIXᵉ siècle (cartes à jouer) | timeline |
+| echelle | Un jour sur Vénus dure plus longtemps qu'une année sur Vénus | compare |
+| echelle | La lumière du Soleil que tu vois est partie il y a ~8 minutes | bignum |
+| echelle | Si l'histoire de la Terre tenait en 24 h, l'humain apparaît dans les dernières secondes | waffle / timeline |
+| echelle | La tour Eiffel grandit l'été (dilatation du métal) | compare |
+| corps | Ton cœur bat environ 100 000 fois par jour | bignum |
+| corps | Les pieuvres ont 3 cœurs (et le sang bleu) | text + bignum |
+| corps | Tu passes environ un tiers de ta vie à dormir | waffle |
+| quotidien | Le premier produit scanné avec un code-barres : un paquet de chewing-gums (1974) | bignum |
+| quotidien | « Wi-Fi » ne veut rien dire : c'est un nom marketing | text |
+| quotidien | Botaniquement, la banane est une baie… pas la fraise | compare |
+| cerveau | À 23 personnes, il y a plus d'1 chance sur 2 que deux aient le même anniversaire | compare / dots |
+| cerveau | L'effet IKEA : on surévalue ce qu'on a monté soi-même | text + compare |
+| cerveau | L'effet Baader-Meinhof : pourquoi tu vois partout la voiture que tu viens d'acheter | text |
+
+---
+
+## 15. Prompts réutilisables
+
+- **Idéation :** « Lis CLAUDE.md. Propose 15 hooks pour le pilier `<pilier>`, adaptés aux 25-35 ans, avec pour chacun : le type d'infographie, le déclencheur de partage, 2 sources primaires probables. Exclus la liste noire et les sujets déjà dans posts.json. »
+- **Production :** « Lis CLAUDE.md. Vérifie puis produis les posts `<idées>` dans content/posts.json (statut verified), rends-les, regarde chaque slide et corrige jusqu'à ce que ce soit propre. Donne-moi la planche contact. »
+- **Analyse :** « Lis CLAUDE.md et reports/latest.md. Applique les règles du §11 et propose le calendrier des 2 prochaines semaines. »
+- **Reel :** « Lance `python scripts/reel.py <id>` et vérifie les 2 vidéos (boucle 6 s, révélation ≈ 8 s, sans musique) — j'ajoute le son tendance dans l'app. »
+
+---
+
+## 16. Roadmap 90 jours
+
+| Période | Objectif | Actions |
+|---|---|---|
+| Semaines 1-2 | Lancer proprement | 9-12 carrousels publiés (la grille ne doit pas sembler vide), 1 par pilier minimum, setup API + Actions |
+| Semaines 3-6 | Trouver ce qui est envoyé | 5 posts/sem, 1 test A/B par semaine, stories « vrai ou faux », répondre à tous les commentaires dans l'heure |
+| Semaines 7-10 | Ajouter la portée | 2 Reels/sem dérivés des meilleurs carrousels, Trial Reels pour tester les hooks |
+| Semaines 11-13 | Doubler la mise | Séries récurrentes sur les 2 meilleurs piliers, collabs (posts Collab) avec comptes science/histoire FR, étude d'un compte EN |
+
+---
+
+## 17. Conventions du repo
+
+```
+CLAUDE.md                 ← ce fichier
+content/posts.json        ← version « machine » des posts rédigés (générée depuis la base éditoriale, qui reste la source de vérité du contenu)
+content/calendar.md       ← généré par calendar.py
+design/brand.json         ← nom, handle, couleurs, piliers
+assets/fonts/             ← polices OFL
+scripts/render.py         ← templates d'infographies → JPEG
+scripts/halftone.py       ← images en trame de points
+scripts/reel.py           ← carrousel → Reels 9:16 « boucle » et « révélation » (ffmpeg)
+scripts/package.py        ← dossier « à publier » par post + page output/a-publier.html
+scripts/remind.py         ← rappel « à publier maintenant » (issue GitHub) + brouillon TikTok
+scripts/reels.py          ← Reels automatiques avec musique tendance (content/reels.json)
+scripts/facebook.py       ← Page Facebook native
+scripts/tiktok.py         ← brouillons TikTok + connexion
+scripts/gh.py             ← issues GitHub (notifications)
+scripts/ig_api.py         ← client Meta (connexion Facebook : Instagram, Page, Audio)
+tiktok/callback.html      ← page de retour de la connexion TikTok
+tests/test_automation.py  ← tests avec API simulées
+content/exemples-gabarits.json ← exemples des gabarits map et scale (démo, non publiables)
+assets/js/ · assets/map/  ← Rough.js, d3-geo, carte Natural Earth (licences libres incluses)
+scripts/publish.py        ← publication carrousel via API (plan B, sans musique)
+scripts/insights.py       ← stats + rapport
+scripts/calendar.py       ← planification
+scripts/refresh_token.py  ← prolongation du token
+output/<id>/slide-XX.jpg  ← images publiées (servies par GitHub Pages)
+build/                    ← HTML intermédiaires (debug, ignorés par git)
+data/ · reports/          ← métriques et rapports
+```
+- IDs à 3 chiffres, séquentiels, jamais réutilisés.
+- Les commits du bot se terminent par `[skip ci]`.
+- Heures toujours en ISO 8601 avec fuseau (`2026-12-01T19:00:00+01:00`).
+
+## 18. La base éditoriale (Sheet « Le Saviez-Graph — Base éditoriale »)
+
+- **À venir** : une ligne par créneau (date, heure, ID, série, pilier, sujet, statut, photo, lien photo, ce qui manque, sources 1-3 en liens cliquables, gabarits, déclencheur, notes). Les créneaux libres et les idées y sont aussi. L'utilisateur colle un lien de photo dans « Lien photo » ou envoie la photo dans la conversation (une Sheet ne contient pas d'images).
+- **Publiés** : une ligne par post publié (date, ID, sujet, format, lien, portée, likes, commentaires, envois, enregistrements, abonnés gagnés), score viral et rang calculés. Les stats viennent de l'appli Instagram (à 72 h) ou de `insights.py` quand l'API Meta est branchée.
+- Quand un post est publié, sa ligne passe de « À venir » à « Publiés ». `content/posts.json` reste la source pour le rendu ; la Sheet est la vue de pilotage. Garder les deux alignés.

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revue des designs</title>
+<style>
+/* VOICE: outil de revue calme, l'image est la vedette
+   IDEA: une planche de contrôle d'imprimeur posée à côté d'un téléphone
+   PICTURE: la grille du profil et les carrousels en taille téléphone
+   COLOUR and TYPE: neutre clair/sombre, accent = couleur du pilier ; Inter
+   LAYOUT: grille en haut, puis un post par bande : téléphone à gauche, checklist à droite */
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#121212);--card:light-dark(#fff,#1d1d1d);--ink:light-dark(#141414,#f0f0f0);
+--mut:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#e2e2df,#2e2e2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+header,.band{padding:clamp(20px,4vw,48px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+h2{font-size:22px;margin:0 0 14px}
+.sub{color:var(--mut);margin:0;max-width:62ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #2B50FF;outline-offset:2px}
+.prof{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;max-width:430px}
+.ph{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.av{width:56px;height:56px;border-radius:50%;background:conic-gradient(#FF4F1F,#E09A00,#12A06B,#2B50FF,#9B51E0,#FF4F1F);padding:3px;flex:none}
+.av span{display:block;width:100%;height:100%;border-radius:50%;background:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.grid a{display:block;position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--line)}
+.grid.full a{aspect-ratio:4/5}
+.grid img{width:100%;height:100%;object-fit:cover;display:block}
+.grid b{position:absolute;left:6px;bottom:6px;font-size:11px;background:rgba(0,0,0,.65);color:#fff;padding:2px 6px;border-radius:4px;font-weight:600}
+.post{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;border-top:1px solid var(--line)}
+.phone{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.top{display:flex;align-items:center;gap:10px;padding:10px 12px;font-size:14px;font-weight:600}
+.top i{width:30px;height:30px;border-radius:50%;flex:none}
+.top small{margin-left:auto;color:var(--mut);font-weight:400}
+.wrap{position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%;width:100%;aspect-ratio:4/5;scroll-snap-align:start;display:block;object-fit:cover}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;padding:0;border-radius:50%;background:rgba(255,255,255,.88);color:#141414;border:0;font-size:20px}
+.nav.p{left:8px}.nav.n{right:8px}
+.dots{display:flex;justify-content:center;gap:5px;padding:10px 0 4px}
+.dots span{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.dots span.on{background:#2B50FF}
+.cap{padding:4px 12px 14px;font-size:14px;white-space:pre-line}
+.cap b{font-weight:600}
+.more{border:0;background:none;color:var(--mut);padding:0;min-height:0;font-size:14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid var(--line)}
+.chip.c{color:#fff;border:0}
+.checks{list-style:none;padding:0;margin:0 0 14px}
+.checks label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.checks input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:#12A06B}
+textarea{width:100%;min-height:96px;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
+.alt{font-size:13px;color:var(--mut);margin-top:12px}
+.foot{position:sticky;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.foot .band{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-block:12px}
+#out{display:none;width:100%;margin-top:8px}
+.note{font-size:13px;color:var(--mut)}
+@media(max-width:760px){.post{grid-template-columns:minmax(0,1fr)}.prof{max-width:none}}
+@media(prefers-reduced-motion:reduce){.track{scroll-behavior:auto}}
+</style></head><body>
+<header>
+<h1>Revue des designs</h1>
+<p class="sub">Les posts comme ils apparaîtront : la grille du profil recadrée en 3:4, puis chaque carrousel en taille téléphone. Coche ce qui est bon, note le reste, puis copie tes retours et colle-les à Claude.</p>
+</header>
+<section class="band" aria-label="Grille du profil">
+<h2>Grille du profil</h2>
+<div class="prof"><div class="ph"><div class="av"><span></span></div><div><strong id="handle"></strong><div class="note">Le plus récent en haut à gauche, comme sur le profil</div></div></div>
+<div class="grid" id="grid"></div></div>
+<div class="bar"><button id="g34" aria-pressed="true">Recadrage grille 3:4</button><button id="g45" aria-pressed="false">Image entière 4:5</button></div>
+</section>
+<div id="posts"></div>
+<div class="foot"><div class="band"><button id="copy" aria-pressed="false">Copier mes retours</button><span class="note" id="msg">Tes coches et notes restent dans ce navigateur.</span><textarea id="out" readonly aria-label="Retours à copier"></textarea></div></div>
+<script>
+{
+const POSTS = [{"id": "001", "pillar": "LE MONDE À L'ÉCHELLE", "accent": "#2B50FF", "status": "draft", "when": "2026-12-07T18:30:00+01:00", "caption": "Il y a plus d'arbres sur Terre que d'étoiles dans la Voie lactée. 🌳✨\n\nUne étude publiée dans Nature (2015) estime qu'il y a environ 3 040 milliards d'arbres sur Terre. Notre galaxie compterait entre 100 et 400 milliards d'étoiles. Même avec l'estimation la plus haute, les arbres gagnent par 7,6.\n\nÇa fait environ 370 arbres par humain.\n\n👉 Tu aurais parié sur quoi ? Réponds en commentaire.\n📩 Envoie ça à quelqu'un qui adore regarder les étoiles.\n\nSources : Crowther et al., Nature (2015) · NASA Goddard · ONU (2024)\n\n#funfact #lesaviezvous #infographie #science #culturegenerale", "alt": "Infographie : environ 3 040 milliards d'arbres sur Terre contre 100 à 400 milliards d'étoiles dans la Voie lactée, soit 7,6 fois plus d'arbres même au plus haut, et environ 370 arbres par humain.", "slides": ["output/001/slide-01.jpg", "output/001/slide-02.jpg", "output/001/slide-03.jpg", "output/001/slide-04.jpg", "output/001/slide-05.jpg", "output/001/slide-06.jpg"]}, {"id": "002", "pillar": "LE TEMPS EST BIZARRE", "accent": "#E09A00", "status": "draft", "when": "2026-12-03T19:00:00+01:00", "caption": "Cléopâtre a vécu plus près de l'alunissage d'Apollo 11 que de la construction de la Grande Pyramide. 🤯\n\nLa pyramide de Khéops a été achevée vers 2560 av. J.-C. Cléopâtre naît en 69 av. J.-C. : environ 2 490 ans plus tard. Entre sa naissance et les premiers pas sur la Lune (1969) : environ 2 040 ans.\n\nPour Cléopâtre, les pyramides étaient déjà des monuments antiques.\n\n👉 Quel autre fait sur le temps te retourne le cerveau ?\n📩 Envoie ça à ton ami fan d'histoire.\n\nSources : Britannica · NASA\n\n#lesaviezvous #histoire #funfact #infographie #egypte", "alt": "Frise chronologique proportionnelle : Grande Pyramide vers 2560 av. J.-C., naissance de Cléopâtre en 69 av. J.-C., Apollo 11 en 1969. L'écart pyramide-Cléopâtre (≈ 2 490 ans) est plus long que l'écart Cléopâtre-Apollo 11 (≈ 2 040 ans).", "slides": ["output/002/slide-01.jpg", "output/002/slide-02.jpg", "output/002/slide-03.jpg", "output/002/slide-04.jpg"]}, {"id": "003", "pillar": "LE MONDE À L'ÉCHELLE", "accent": "#2B50FF", "status": "draft", "when": "2026-12-05T11:30:00+01:00", "caption": "Un éclair chauffe l'air jusqu'à environ 27 700 °C (50 000 °F) : 5 fois plus que la surface du Soleil. ⚡\n\nSelon la NOAA, la surface du Soleil tourne autour de 5 500 °C. Mais l'éclair ne garde cette chaleur qu'un instant, dans un canal de quelques centimètres. Cette expansion brutale de l'air crée le tonnerre.\n\n👉 Tu comptes les secondes entre l'éclair et le tonnerre, toi ?\n📩 Envoie ça à quelqu'un qui a peur de l'orage.\n\nSources : NOAA (weather.gov, SciJinks, NSSL)\n\n#lesaviezvous #science #funfact #infographie #meteo", "alt": "Graphique en barres : eau bouillante 100 °C, surface du Soleil environ 5 500 °C, air autour d'un éclair environ 27 700 °C, soit 5 fois plus.", "slides": ["output/003/slide-01.jpg", "output/003/slide-02.jpg", "output/003/slide-03.jpg", "output/003/slide-04.jpg"]}, {"id": "004", "pillar": "TON CORPS EN CHIFFRES", "accent": "#FF4F1F", "status": "draft", "when": "2026-12-07T19:00:00+01:00", "caption": "Ton cerveau pèse environ 2 % de ton corps, mais il consomme environ 20 % de ton énergie. 🧠\n\nEt il la consomme même au repos : selon le neuroscientifique Marcus Raichle, une tâche exigeante n'ajoute souvent que moins de 5 % à cette dépense de base.\n\nDonc non, réfléchir très fort ne remplace pas la salle de sport. 😅\n\n👉 Tu l'aurais estimé à combien ?\n📩 Envoie ça à quelqu'un qui dit avoir trop réfléchi aujourd'hui.\n\nSources : Raichle & Gusnard, PNAS (2002) · Raichle, J. Neurosci. (2009)\n\n#lesaviezvous #cerveau #funfact #infographie #science", "alt": "Deux grilles de 100 cases : 2 cases colorées pour le poids du cerveau (2 % du corps), 20 cases pour sa consommation d'énergie (20 %).", "slides": ["output/004/slide-01.jpg", "output/004/slide-02.jpg", "output/004/slide-03.jpg", "output/004/slide-04.jpg"]}, {"id": "005", "pillar": "MYTHO OU PAS ?", "accent": "#FF4F1F", "status": "draft", "when": "2026-12-08T18:30:00+01:00", "caption": "MYTHO OU PAS ? La Grande Muraille de Chine se voit depuis l'espace à l'œil nu. 🤔\n\nRéponse : MYTHO. Elle ne fait que quelques mètres de large et a la même couleur que le sol autour. Le premier astronaute chinois, Yang Liwei, a dit en 2003 ne pas l'avoir vue. On la repère seulement au zoom ou au radar.\n\n👉 Tu y croyais ? Dis-le en commentaire (on ne juge pas).\n📩 Envoie ça à quelqu'un qui t'a toujours juré l'inverse.\n\nSources : NASA (2005) · Scientific American (2008)\n\n#mythooupas #funfact #lesaviezvous #espace #culturegenerale", "alt": "Question « Mytho ou pas ? » : la Grande Muraille de Chine se voit-elle depuis l'espace à l'œil nu ? Réponse : mytho, elle est trop étroite et se confond avec le paysage.", "slides": ["output/005/slide-01.jpg", "output/005/slide-02.jpg", "output/005/slide-03.jpg", "output/005/slide-04.jpg", "output/005/slide-05.jpg"]}];
+const CHECKS = ["Le hook se lit en 1 seconde sur la miniature", "Le mot en couleur est le bon", "L'infographie se comprend sans lire la note", "Les chiffres sont identiques aux sources", "Rien d'important n'est coupé dans la grille 3:4", "La dernière slide donne envie d'envoyer", "Les 125 premiers caractères de la légende accrochent"];
+const HANDLE = "@lesaviezgraph";
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load = id => { try { return JSON.parse(localStorage.getItem('revue-' + id)) || {c: [], n: ''}; } catch (e) { return {c: [], n: ''}; } };
+const save = (id, v) => { try { localStorage.setItem('revue-' + id, JSON.stringify(v)); } catch (e) {} };
+const fmt = w => { if (!w) return 'non planifié'; const d = new Date(w); return d.toLocaleDateString('fr-FR', {weekday: 'short', day: 'numeric', month: 'short'}) + ' · ' + d.toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'}); };
+$('#handle').textContent = HANDLE;
+
+const byNewest = [...POSTS].sort((a, b) => (b.when || '').localeCompare(a.when || ''));
+$('#grid').innerHTML = byNewest.map(p => `<a href="#p${esc(p.id)}"><img src="${esc(p.slides[0])}" alt="Miniature du post ${esc(p.id)}" loading="lazy"><b>${esc(p.id)}</b></a>`).join('');
+const setGrid = full => { $('#grid').classList.toggle('full', full); $('#g34').setAttribute('aria-pressed', !full); $('#g45').setAttribute('aria-pressed', full); };
+$('#g34').addEventListener('click', () => setGrid(false));
+$('#g45').addEventListener('click', () => setGrid(true));
+
+const ordered = [...POSTS].sort((a, b) => (a.when || '').localeCompare(b.when || ''));
+$('#posts').innerHTML = ordered.map(p => {
+  const st = load(p.id);
+  const short = p.caption.length > 125;
+  return `<section class="band post" id="p${esc(p.id)}">
+  <div class="phone">
+    <div class="top"><i style="background:${esc(p.accent)}"></i>${esc(HANDLE.replace('@', ''))}<small>${esc(fmt(p.when))}</small></div>
+    <div class="wrap"><div class="track" tabindex="0" aria-label="Carrousel du post ${esc(p.id)}">${p.slides.map((s, i) => `<img src="${esc(s)}" alt="Slide ${i + 1} du post ${esc(p.id)}" loading="lazy">`).join('')}</div>
+      <button class="nav p" aria-label="Slide précédente">‹</button><button class="nav n" aria-label="Slide suivante">›</button>
+      </div>
+    <div class="dots">${p.slides.map((_, i) => `<span class="${i ? '' : 'on'}"></span>`).join('')}</div>
+    <div class="cap"><b>${esc(HANDLE.replace('@', ''))}</b> <span class="txt">${esc(short ? p.caption.slice(0, 125) : p.caption)}</span>${short ? '<button class="more">… plus</button>' : ''}</div>
+  </div>
+  <div>
+    <h2>Post ${esc(p.id)}</h2>
+    <div class="meta"><span class="chip c" style="background:${esc(p.accent)}">${esc(p.pillar)}</span><span class="chip">${esc(p.status)}</span><span class="chip">${p.slides.length} slides</span></div>
+    <ul class="checks">${CHECKS.map((c, i) => `<li><label><input type="checkbox" data-i="${i}" ${st.c.includes(i) ? 'checked' : ''}><span>${esc(c)}</span></label></li>`).join('')}</ul>
+    <textarea placeholder="Ce que tu changerais (couleur, texte, slide en trop, chiffre…)" aria-label="Notes sur le post ${esc(p.id)}">${esc(st.n)}</textarea>
+    <p class="alt"><strong>Texte alternatif :</strong> ${esc(p.alt || '—')}</p>
+  </div></section>`;
+}).join('');
+
+document.querySelectorAll('.post').forEach((el, k) => {
+  const p = ordered[k], track = $('.track', el), dots = el.querySelectorAll('.dots span');
+  const idx = () => Math.round(track.scrollLeft / track.clientWidth);
+  const go = d => track.scrollTo({left: (idx() + d) * track.clientWidth, behavior: 'smooth'});
+  $('.nav.p', el).addEventListener('click', () => go(-1));
+  $('.nav.n', el).addEventListener('click', () => go(1));
+  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+  track.addEventListener('scroll', () => { const i = idx(); dots.forEach((d, j) => d.classList.toggle('on', j === i)); }, {passive: true});
+  const more = $('.more', el);
+  if (more) more.addEventListener('click', () => { $('.txt', el).textContent = p.caption; more.remove(); });
+  const persist = () => save(p.id, {c: [...el.querySelectorAll('.checks input:checked')].map(i => +i.dataset.i), n: $('textarea', el).value});
+  el.querySelectorAll('.checks input').forEach(i => i.addEventListener('change', persist));
+  $('textarea', el).addEventListener('input', persist);
+});
+
+$('#copy').addEventListener('click', async () => {
+  const lines = ['Retours sur les designs :'];
+  ordered.forEach(p => {
+    const st = load(p.id), ko = CHECKS.filter((_, i) => !st.c.includes(i));
+    lines.push('', `Post ${p.id} :`);
+    if (!ko.length && !st.n) lines.push('- OK, rien à changer');
+    ko.forEach(c => lines.push(`- Pas encore validé : ${c}`));
+    if (st.n) lines.push(`- Note : ${st.n}`);
+  });
+  const text = lines.join('\n'), out = $('#out');
+  out.value = text;
+  try { await navigator.clipboard.writeText(text); $('#msg').textContent = 'Copié. Colle-le dans la conversation avec Claude.'; out.style.display = 'none'; }
+  catch (e) { out.style.display = 'block'; out.select(); $('#msg').textContent = 'Copie bloquée : sélectionne le texte ci-dessous et copie-le.'; }
+});
+}
+</script></body></html>
