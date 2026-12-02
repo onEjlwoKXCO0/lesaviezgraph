@@ -45,11 +45,12 @@ def body_for(p: dict, base: str) -> str:
     return "\n".join([
         f"{gh.mention()}**C'est l'heure du post {pid}** 📲",
         "",
-        f"👉 **{link}**",
+        "👉 **Ouvre la page « À publier » depuis l'icône de ton écran d'accueil** (Chrome).",
+        f"Le lien ci-dessous s'ouvre dans GitHub, où le partage d'images ne marche pas : si tu le touches, menu ⋮ › « Ouvrir dans Chrome ». {link}",
         "",
         "**Instagram (1 min)**",
-        "1. Sur la page, touche **« Instagram »** : la légende est copiée et les images partent dans Instagram (choisis « Publication »).",
-        "2. Ajoute un **son tendance** (calme ou instrumental).",
+        "1. Sur la page, touche **« 📲 Instagram »** (une 2e fois si les images chargent) : la légende est copiée, les images partent dans Instagram (choisis « Fil »).",
+        "2. **Ratio › 4:5** (sinon Instagram coupe le haut et le bas), puis ajoute un **son tendance** (calme ou instrumental).",
         "3. Colle la légende. Paramètres avancés › Texte alternatif : bouton « Copier le texte alt » de la page.",
         ("4. **Ne coche pas « Partager sur Facebook »** : le robot publie la version Facebook native demain matin."
          if os.environ.get("FB_AUTO") == "1" else "4. Coche « Partager aussi sur Facebook »."),

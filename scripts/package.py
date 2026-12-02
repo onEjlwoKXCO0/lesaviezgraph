@@ -134,7 +134,8 @@ def index_page(posts: list[dict], hosted: bool = False) -> Path:
 <a class="btn ghost" href="{vid}">Reel révélation</a></div>
 <p class="st" aria-live="polite"></p>
 <textarea id="c{pid}" readonly>{html.escape(p.get('caption', ''))}</textarea>
-<textarea id="a{pid}" readonly class="alt">{html.escape(alt_of(p))}</textarea></section>"""
+<textarea id="a{pid}" readonly class="alt">{html.escape(alt_of(p))}</textarea>
+<details class="src" open><summary>Sources à vérifier ({len(p.get('sources', []))})</summary><ol>{src_list(p)}</ol></details></section>"""
     page = f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>À publier · {html.escape(BRAND['name'])}</title><style>
 body{{margin:0;background:{BRAND['colors']['paper']};color:{BRAND['colors']['ink']};font:16px/1.4 system-ui,sans-serif}}
@@ -147,11 +148,13 @@ h2{{font-size:17px;margin:0 0 10px}} .b{{font-size:12px;padding:2px 8px;border-r
 .btn{{border:2px solid {BRAND['colors']['ink']};background:{BRAND['colors']['ink']};color:{BRAND['colors']['paper']};padding:9px 12px;border-radius:6px;font:600 14px system-ui;text-decoration:none}}
 .btn.ghost{{background:none;color:{BRAND['colors']['ink']}}}
 textarea.alt{{height:60px;margin-top:6px}} .btn.big{{font-size:17px;padding:14px 18px;min-height:48px}} .share{{display:none}} .can .share{{display:flex}} .st{{margin:4px 0;color:{BRAND['colors']['muted']};font-size:14px;min-height:1em}} ol{{margin:8px 0 0;padding-left:20px;color:{BRAND['colors']['muted']}}}
+details.src{{margin:10px 0 0}} details.src summary{{font-weight:600;cursor:pointer}} details.src a{{color:{BRAND['colors']['ink']};word-break:break-word}}
 textarea{{width:100%;box-sizing:border-box;height:120px;font:13px/1.4 system-ui;border:1px solid {BRAND['colors']['line']};border-radius:6px;padding:8px}}
 </style></head><body><header><h1>À publier</h1>
-<p class="how-share">Touche <b>📲 Instagram</b> : la légende est copiée et les images partent dans Instagram (choisis « Publication »). Ajoute un son, colle la légende, publie.</p>
+<p class="how-share">Ouvre cette page depuis l'icône de ton écran d'accueil (dans Chrome). Touche <b>📲 Instagram</b> (2 fois si les images chargent) : la légende est copiée et les images partent dans Instagram (choisis « Fil »). Ajoute un son, colle la légende, publie.</p>
 <p class="how-hold">Appuie longuement sur chaque image pour l'enregistrer{'' if hosted else ", ou télécharge le .zip"}, puis publie depuis Instagram.</p>
-<ol><li>Ajoute un son tendance, colle la légende, et le texte alt (Paramètres avancés).</li>
+<ol><li><b>Ratio › 4:5</b> (Instagram propose du carré 1:1, qui coupe le haut et le bas des images).</li>
+<li>Ajoute un son tendance, colle la légende, et le texte alt (Paramètres avancés).</li>
 <li>{html.escape(FB_LINE)}.</li>
 <li>Après publication : « Ajouter à ta story ». Les Reels du vendredi et du samedi partent tout seuls.</li></ol></header>
 {cards or '<section><p>Rien à publier pour le moment.</p></section>'}
@@ -210,6 +213,18 @@ function cp(id,b){{const t=document.getElementById(id),o=b.textContent,ok=()=>{{
     out.write_text(page, encoding="utf-8")
     print(f"✓ {out.relative_to(ROOT)} ({len(todo)} posts)")
     return out
+
+
+def src_list(p: dict) -> str:
+    out = ""
+    for x in p.get("sources", []):
+        if isinstance(x, str):
+            x = {"label": x, "url": x if x.startswith("http") else ""}
+        label = html.escape(x.get("label") or x.get("title") or x.get("url", ""))
+        url = x.get("url", "")
+        out += (f'<li><a href="{html.escape(url)}" target="_blank" rel="noopener">{label}</a></li>' if url
+                else f"<li>{label}</li>")
+    return out or "<li>Aucune source renseignée : ne pas publier.</li>"
 
 
 def alt_of(p: dict) -> str:
