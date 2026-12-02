@@ -220,6 +220,12 @@ class TestRemindTikTok(Base):
         tt = FakeTT()
         tiktok._send = tt
         tiktok.NEW_REFRESH = self.tmp / ".tiktok_refresh"
+        data = json.loads(self.posts.read_text())
+        for p in data["posts"]:          # état propre, quel que soit le posts.json du dépôt
+            p.pop("reminded_at", None)
+            if p["id"] == "003":
+                p["publish_at"] = "2026-12-02T18:00:00+01:00"
+        self.posts.write_text(json.dumps(data))
         remind.POSTS = self.posts
         os.environ["FAKE_NOW"] = "2026-12-02T18:01:00+01:00"
         remind.main()
