@@ -6,8 +6,10 @@ Usage :
     python scripts/reel.py 001 --format complet     # toutes les slides (sauf sources) -> reel-complet.mp4
 
 Formats testés au lancement (on garde celui qui est le plus regardé jusqu'au bout) :
-    boucle      l'accroche seule, 6 s, qui tourne en boucle pendant la lecture
-    revelation  accroche › chiffre clé › partage, ≈ 8 s
+    boucle      l'accroche seule, 6 s minimum, qui tourne en boucle pendant la lecture
+    revelation  accroche › chiffre clé › partage ; chaque slide reste le temps de la lire
+                (1,5 s + 1 s par 3,5 mots, +1 s pour un graphique, entre 3 et 10 s : retour du 02/12,
+                les anciennes durées fixes de 2-3 s étaient trop courtes pour lire)
 Le champ optionnel "reel": {"reveal": 3} d'un post force la slide « révélation » (numéro 1-based).
 
 Pourquoi : Reels et TikTok poussent la vidéo plus loin que les carrousels. On ajoute la musique
@@ -74,21 +76,51 @@ def encode(frames: list[Path], durs: list[float], out: Path, fade: float = 0.35)
     subprocess.run(cmd, check=True)
 
 
+TEXT_KEYS = {"headline", "sub", "kicker", "number", "label", "note", "title", "statement", "hint", "body",
+             "legend", "stat", "display", "target", "rhythm", "unit", "text"}
+CHART_TYPES = {"versus", "compare", "dots", "map", "scale", "waffle", "timeline"}
+FIXED_WORDS = {"cta": 14, "mytho_a": 2, "mytho_q": 4, "sources": 0}   # textes ajoutés par le gabarit (« Envoie ça à… », tampon…)
+WPS = 3.5          # mots lus par seconde sur un téléphone (adulte moyen ≈ 4 en lecture silencieuse)
+
+
+def words(node, key: str = "") -> int:
+    """Nombre de mots affichés par une slide (champs de texte du gabarit, récursivement)."""
+    if isinstance(node, str):
+        if key not in TEXT_KEYS:
+            return 0
+        return sum(1 for w in node.replace("*", " ").split() if any(c.isalnum() for c in w))
+    if isinstance(node, (int, float)) and not isinstance(node, bool):
+        return 1 if key in TEXT_KEYS else 0
+    if isinstance(node, list):
+        return sum(words(x, key) for x in node)
+    if isinstance(node, dict):
+        return sum(words(v, k) for k, v in node.items() if k not in ("image", "type"))
+    return 0
+
+
+def read_time(slide: dict) -> float:
+    """Durée d'affichage : 1,5 s pour se repérer + le temps de lire, +1 s pour décoder un graphique."""
+    n = words(slide) + FIXED_WORDS.get(slide.get("type", ""), 0)
+    t = 1.5 + n / WPS + (1.0 if slide.get("type") in CHART_TYPES else 0.0)
+    return round(min(max(t, 3.0), 10.0), 1)
+
+
 def pick(post: dict, slides: list[Path], fmt: str) -> tuple[list[int], list[float]]:
     """Indices (0-based) des slides et durées selon le format.
     boucle      : l'accroche seule, 6 s (la vidéo tourne en boucle pendant qu'on lit)
     revelation  : accroche › slide « révélation » › partage, ≈ 8 s
     complet     : toutes les slides sauf les sources"""
     types = [s["type"] for s in post["slides"]]
+    rt = [read_time(s) for s in post["slides"]]
     if fmt == "boucle":
-        return [0], [6.0]
+        return [0], [max(6.0, rt[0])]
     if fmt == "revelation":
         r = (post.get("reel") or {}).get("reveal")
         idx = (r - 1) if r else next((i for i, t in enumerate(types) if i > 0 and t in REVEAL_TYPES), 1)
         cta = types.index("cta") if "cta" in types else len(slides) - 1
-        return [0, idx, cta], [3.2, 3.0, 2.2]
+        return [0, idx, cta], [rt[0], rt[idx], rt[cta]]
     ids = [i for i, t in enumerate(types) if t != "sources"]
-    return ids, [3.2] + [2.6] * (len(ids) - 1)
+    return ids, [rt[i] for i in ids]
 
 
 def make_reels(post_id: str, formats: list[str], render: bool = True) -> list[Path]:
