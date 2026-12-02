@@ -339,22 +339,36 @@ async function files(sec, kind) {
   const key = sec.id + kind;
   if (!cache.has(key)) {
     const urls = kind === 'ig' ? JSON.parse(sec.dataset.imgs) : [sec.dataset.vid];
-    cache.set(key, Promise.all(urls.map(async (u, i) => {
+    const pr = Promise.all(urls.map(async (u, i) => {
       const b = await (await fetch(u)).blob();
       return new File([b], u.split('/').pop(), {type: b.type || (kind === 'ig' ? 'image/jpeg' : 'video/mp4')});
-    })));
+    }));
+    pr.then(() => ready.add(key), () => cache.delete(key));
+    cache.set(key, pr);
   }
   return cache.get(key);
 }
+const ready = new Set();
 if (can) {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { files(e.target, 'ig'); io.unobserve(e.target); } }), {rootMargin: '400px'});
   document.querySelectorAll('section[data-imgs]').forEach(s => io.observe(s));
   document.querySelectorAll('[data-share]').forEach(btn => btn.addEventListener('click', async () => {
     const sec = btn.closest('section'), st = sec.querySelector('.st'), kind = btn.dataset.share;
     const cap = sec.querySelector('textarea').value;
+    if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+    if (!ready.has(sec.id + kind)) {
+      // Android n'ouvre le partage que juste après un appui : si les fichiers ne sont pas encore
+      // téléchargés, on les charge puis on demande un 2e appui (instantané).
+      try { await navigator.clipboard.writeText(cap); } catch (e) {}
+      btn.textContent = '⏳ Chargement…'; st.textContent = 'Légende copiée ✓. Téléchargement des fichiers…';
+      try { await files(sec, kind); } catch (e) { btn.textContent = btn.dataset.label; st.textContent = 'Téléchargement impossible (' + e.message + '). Réessaie.'; return; }
+      btn.textContent = '👉 Touche encore'; st.textContent = 'Prêt : touche encore le bouton pour envoyer.';
+      return;
+    }
     try { await navigator.clipboard.writeText(cap); } catch (e) {}
     try {
       const fs = await files(sec, kind);
+      btn.textContent = btn.dataset.label;
       if (!navigator.canShare({files: fs})) throw new Error('partage de fichiers non pris en charge ici');
       await navigator.share({files: fs});
       st.textContent = 'Légende copiée ✓ : colle-la dans ' + (kind === 'ig' ? 'Instagram' : 'TikTok') + '.';
