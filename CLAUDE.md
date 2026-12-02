@@ -135,7 +135,7 @@ Toujours remplir `alt_text` (accessibilité + compréhension du contenu par Inst
 | Format | Rôle | Fréquence (démarrage) | Automatisé ? |
 |---|---|---|---|
 | Carrousel infographie **+ son tendance** | Cœur de la marque, envois + enregistrements. Avec musique, il devient éligible à l'onglet Reels (Mosseri) | 5 / semaine | ✅ rendu + dossier « à publier » + rappel ; publication à la main (2 min) pour ajouter la musique |
-| Reel vidéo | Portée vers non-abonnés | 2 / semaine (ven, sam 21 h) | ✅ `reel.py` → `reel-boucle.mp4` (accroche seule, 6 s) et `reel-revelation.mp4` (accroche › chiffre › partage, ≈ 8 s). **Uniquement pour le carrousel au meilleur ratio envois/portée à 48 h, et jamais le même jour : 2 à 4 jours après** (≈ 70 % des vues d'un post arrivent en 3 jours ; éviter que les deux versions se fassent concurrence). Trial Reel si le compte y a accès. Musique : auto possible via l'API Audio (voir §9) |
+| Reel vidéo | Portée vers non-abonnés | 2 / semaine (ven, sam 21 h) | ✅ `reel.py` → `reel-boucle.mp4` (accroche seule, 6 s) et `reel-revelation.mp4` (accroche › chiffre › partage, ≈ 20-26 s : chaque slide reste le temps de la lire, voir `read_time` dans reel.py — retour utilisateur du 02/12). **Uniquement pour le carrousel au meilleur ratio envois/portée à 48 h, et jamais le même jour : 2 à 4 jours après** (≈ 70 % des vues d'un post arrivent en 3 jours ; éviter que les deux versions se fassent concurrence). Trial Reel si le compte y a accès. Musique : auto possible via l'API Audio (voir §9) |
 | TikTok | Même fait | 2-5 / semaine | La vidéo « révélation » plutôt que le mode photo (la vidéo fait plus de vues et de partages selon Metricool et Fanpage Karma) ; fichier natif sans filigrane ; son ajouté à la main |
 | Stories | Repartage de chaque carrousel + quiz « vrai ou faux ? » le mercredi | 5-7 / semaine | Elles ne touchent que les abonnés (entretien, pas découverte). Repartage et stickers à la main |
 | Facebook | Version native du carrousel de la veille, le matin (8-9 h) | 5 / semaine | Publication native (meilleure portée que le partage auto depuis Instagram) ; automatisable via l'API Pages |
@@ -351,7 +351,7 @@ La liste à cocher est dans l'onglet **« Branchements »** de la base éditoria
 - **Idéation :** « Lis CLAUDE.md. Propose 15 hooks pour le pilier `<pilier>`, adaptés aux 25-35 ans, avec pour chacun : le type d'infographie, le déclencheur de partage, 2 sources primaires probables. Exclus la liste noire et les sujets déjà dans posts.json. »
 - **Production :** « Lis CLAUDE.md. Vérifie puis produis les posts `<idées>` dans content/posts.json (statut verified), rends-les, regarde chaque slide et corrige jusqu'à ce que ce soit propre. Donne-moi la planche contact. »
 - **Analyse :** « Lis CLAUDE.md et reports/latest.md. Applique les règles du §11 et propose le calendrier des 2 prochaines semaines. »
-- **Reel :** « Lance `python scripts/reel.py <id>` et vérifie les 2 vidéos (boucle 6 s, révélation ≈ 8 s, sans musique) — j'ajoute le son tendance dans l'app. »
+- **Reel :** « Lance `python scripts/reel.py <id>` et vérifie les 2 vidéos (boucle 6 s min, révélation ≈ 20-26 s, sans musique) — j'ajoute le son tendance dans l'app. »
 
 ---
 
