@@ -1,7 +1,7 @@
 name: Rappel « à publier » (+ brouillon TikTok)
 on:
   schedule:
-    - cron: "*/15 * * * *"   # toutes les 15 min (GitHub peut retarder de quelques minutes)
+    - cron: "*/15 * * * *"   # toutes les 15 min (GitHub peut retarder ; un commit sur main resynchronise les crons)
   workflow_dispatch:
 permissions:
   contents: write
