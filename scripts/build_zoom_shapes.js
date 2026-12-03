@@ -16,7 +16,9 @@ let fra=get('France');
 const inMetro=poly=>{const [x,y]=d3.geoCentroid({type:'Polygon',coordinates:poly});return x>-6&&x<10&&y>41&&y<52;};
 fra={type:'Feature',properties:{},geometry:{type:'MultiPolygon',coordinates:fra.geometry.coordinates.filter(inMetro)}};
 const round=g=>JSON.parse(JSON.stringify(g,(k,v)=>typeof v==='number'?Math.round(v*1e4)/1e4:v));
-const out={lux:get('Luxembourg'),bel:get('Belgium'),che:get('Switzerland'),fra,qc:{type:'Feature',properties:{},geometry:qc.geometry},can:get('Canada')};
+const prov=adm.features.filter(f=>f.properties.admin==='Canada');
+const canprov={type:'Feature',properties:{},geometry:{type:'MultiPolygon',coordinates:prov.flatMap(f=>f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates)}};
+const out={lux:get('Luxembourg'),bel:get('Belgium'),che:get('Switzerland'),fra,qc:{type:'Feature',properties:{},geometry:qc.geometry},can:get('Canada'),canprov};
 for (const k in out){ const f=out[k]; out[k]={type:'Feature',properties:{},geometry:round(f.geometry)};
   console.log(k, Math.round(d3.geoArea(out[k])*6371.0088**2), 'km² (dessin)', d3.geoCentroid(out[k]).map(v=>v.toFixed(2)).join(','));}
 fs.writeFileSync(R+'assets/map/zoom-shapes.js','window.SHAPES='+JSON.stringify(out)+';\n');

@@ -932,94 +932,95 @@
       "alt_text": "Infographie : deux cercles à la même échelle. Le Luxembourg (2 586 km²) n'est qu'un petit point à côté du Québec (1 667 712 km²), environ 645 fois plus grand.",
       "publish_at": "2026-12-03T18:30:00+01:00",
       "anim": {
-        "duration": 20.5,
+        "duration": 21.5,
         "visual": {
-          "type": "zoom",
-          "unit": "Luxembourg",
-          "steps": [
-            {
-              "t": 0,
-              "shape": "lux",
-              "name": "Luxembourg",
-              "area": "2 586 km²",
-              "value": 1
-            },
-            {
-              "t": 1.9,
-              "shape": "bel",
-              "name": "Belgique",
-              "area": "30 690 km²",
-              "value": 12
-            },
-            {
-              "t": 4.1,
-              "shape": "che",
-              "name": "Suisse",
-              "area": "41 291 km²",
-              "value": 16
-            },
-            {
-              "t": 6.3,
-              "shape": "fra",
-              "name": "France métropolitaine",
-              "area": "543 940 km²",
-              "value": 210
-            },
-            {
-              "t": 8.6,
-              "shape": "qc",
-              "name": "Québec",
-              "area": "1 667 712 km²",
-              "value": 645,
-              "tr": 1.4,
-              "note": "Soit environ *3 fois la France*."
-            },
-            {
-              "t": 12.4,
-              "shape": "can",
-              "name": "Canada",
-              "area": "9 984 670 km²",
-              "value": 3861,
-              "tr": 1.3,
-              "note": "Le Québec ≈ *1/6 du Canada*."
-            }
-          ]
+          "type": "fill",
+          "n_fr": 3.07,
+          "n_be": 54,
+          "times": {
+            "bands": [
+              2.3,
+              1.0
+            ],
+            "bel": [
+              6.5,
+              7.4,
+              9.8
+            ],
+            "zoom": [
+              10.6,
+              1.3
+            ],
+            "can": 13.8
+          }
         },
         "captions": [
           {
             "t": 0,
-            "text": "Combien de *Luxembourg* dans le Québec ?"
+            "text": "Combien de *France* et de *Belgique* dans le Québec ?"
           },
           {
-            "t": 12.4,
-            "text": "Et dans tout le *Canada* ?"
+            "t": 2.2,
+            "text": "Le Québec ≈ *{n} France*",
+            "count": {
+              "t0": 3.0,
+              "step": 1.0,
+              "from": 1,
+              "to": 3
+            }
+          },
+          {
+            "t": 6.3,
+            "text": "Le Québec ≈ *{n} Belgique*",
+            "count": {
+              "t0": 7.4,
+              "t1": 9.8,
+              "from": 1,
+              "to": 54
+            }
+          },
+          {
+            "t": 10.6,
+            "text": "Et c'est la plus grande *province* du Canada."
+          },
+          {
+            "t": 13.8,
+            "text": "Le Canada ≈ *{n} France*",
+            "sub": "Et ≈ 325 Belgique.",
+            "count": {
+              "t0": 14.0,
+              "t1": 15.2,
+              "from": 1,
+              "to": 18
+            }
           }
         ],
         "cta": {
-          "t": 15.5,
-          "target": "qui habite au Québec… ou au *Luxembourg*."
+          "t": 17.6,
+          "text": "Envoie ça à un *Belge*… ou à quelqu'un qui rêve du *Canada*.",
+          "step": 0.14
         },
-        "sources": "STATEC · Statbel · OFS · Insee · Gouv. du Québec · Statistique Canada",
+        "sources": "Insee · Statbel · Gouv. du Québec · Statistique Canada",
         "source_links": [
-          {
-            "label": "Vidéo · Statbel, superficie de la Belgique 2025 (30 690 km²)",
-            "url": "https://statbel.fgov.be/en/themes/housing/land-use-according-land-register"
-          },
-          {
-            "label": "Vidéo · OFS, Statistique suisse de la superficie (41 291 km²)",
-            "url": "https://www.atlas.bfs.admin.ch/core/projects/13/xshared/pdf/25450_132.pdf"
-          },
           {
             "label": "Vidéo · Insee via Observatoire des territoires, France métropolitaine (543 940 km²)",
             "url": "https://www.observatoire-des-territoires.gouv.fr/index.php/superficie-cadastrale"
           },
           {
+            "label": "Vidéo · Statbel, superficie de la Belgique 2025 (30 690 km²)",
+            "url": "https://statbel.fgov.be/en/themes/housing/land-use-according-land-register"
+          },
+          {
             "label": "Vidéo · Statistique Canada, superficie totale du Canada (9 984 670 km²)",
             "url": "https://www150.statcan.gc.ca/n1/pub/11-402-x/2012000/chap/geo/geo-fra.htm"
+          },
+          {
+            "label": "Vidéo · Statistique Canada / RNCan, superficie par province (Québec, la plus grande province)",
+            "url": "https://www150.statcan.gc.ca/n1/pub/11-402-x/2012000/chap/geo/tbl/tbl06-eng.htm"
           }
         ]
       },
-      "caption_tiktok": "Combien de Luxembourg tiennent dans le Québec ? 🗺️ Géographie et culture générale, à la même échelle.\n\nBelgique ≈ 12 Luxembourg · Suisse ≈ 16 · France métropolitaine ≈ 210 · Québec ≈ 645 · Canada ≈ 3 861.\n\n👉 Tu l'aurais estimé à combien ?\n\nSources : STATEC · Statbel · OFS · Insee · Gouvernement du Québec · Statistique Canada\n\n#culturegenerale #apprendresurtiktok #geographie #quebec #luxembourg #belgique #suisse"
+      "caption_tiktok": "Combien de France et de Belgique tiennent dans le Québec ? 🗺️ Géographie et culture générale, à la même échelle.\n\nLe Québec ≈ 3 France ≈ 54 Belgique. C'est la plus grande province du Canada. Et le Canada ≈ 18 France ≈ 325 Belgique.\n\n👉 Tu l'aurais estimé à combien ?\n\nSources : Insee · Statbel · Gouvernement du Québec · Statistique Canada\n\n#culturegenerale #apprendresurtiktok #geographie #quebec #canada #belgique #france"
     },
     {
       "id": "012",

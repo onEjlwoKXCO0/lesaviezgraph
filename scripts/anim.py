@@ -184,6 +184,140 @@ function zoomSeek(t) {
 """
 
 
+FILL_CSS = """
+body.z h1{font-size:72px}
+body.z .sub{font-family:Archivo;font-weight:900;font-size:46px;color:#151515;letter-spacing:-.02em}
+.band-n{font-family:Archivo;font-weight:900;fill:#F3EEE3}
+.band-l{font-family:Grotesk;font-weight:700;fill:#F3EEE3;letter-spacing:.06em}
+#mark,#hand{display:none}
+#fhand{font-family:Hand;font-weight:700;font-size:46px;fill:#FF4F1F;paint-order:stroke;stroke:#F3EEE3;stroke-width:9px;stroke-linejoin:round}
+"""
+
+FILL_JS = r"""
+// Visuel « fill » : le Québec rempli de France (bandes de même surface) puis de Belgique (carrés de même
+// surface), puis zoom arrière sur le Canada. Surfaces dessinées à la même échelle (projection équivalente).
+const FV = D.visual, T = FV.times, NS = 'http://www.w3.org/2000/svg';
+const BOX = {x: 540, y: 1120, w: 900, h: 880};
+const R = 6371.0088, qcC = d3.geoCentroid(SHAPES.qc);
+const pQ = d3.geoAzimuthalEqualArea().rotate([-qcC[0], -qcC[1]]).scale(R).translate([0, 0]);
+const gQ = d3.geoPath(pQ);
+const own = f => { const c = d3.geoCentroid(f); return d3.geoPath(d3.geoAzimuthalEqualArea().rotate([-c[0], -c[1]]).scale(R).translate([0, 0])); };
+const qcD = gQ(SHAPES.qc), qcB = gQ.bounds(SHAPES.qc), canB = gQ.bounds(SHAPES.can);
+const provD = gQ(SHAPES.canprov);
+const frP = own(SHAPES.fra), frD = frP(SHAPES.fra), frC = frP.centroid(SHAPES.fra), frB = frP.bounds(SHAPES.fra);
+const beP = own(SHAPES.bel), beD = beP(SHAPES.bel), beC = beP.centroid(SHAPES.bel), beB = beP.bounds(SHAPES.bel);
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); (parent || world).appendChild(e); return e; };
+const world = document.getElementById('world');
+const svg = document.getElementById('map');
+const defs = svg.querySelector('defs');
+el('clipPath', {id: 'qcclip'}, defs).appendChild(Object.assign(document.createElementNS(NS, 'path'), {})).setAttribute('d', qcD);
+// --- rasterisation du Québec pour couper des bandes / une grille de même surface
+const RES = 2;   // km par pixel
+const W0 = Math.ceil((qcB[1][0] - qcB[0][0]) / RES), H0 = Math.ceil((qcB[1][1] - qcB[0][1]) / RES);
+const cv = document.createElement('canvas'); cv.width = W0; cv.height = H0;
+const cx = cv.getContext('2d'); cx.setTransform(1 / RES, 0, 0, 1 / RES, -qcB[0][0] / RES, -qcB[0][1] / RES);
+cx.fill(new Path2D(qcD)); const px = cx.getImageData(0, 0, W0, H0).data;
+const inside = (x, y) => { const i = Math.floor((y - qcB[0][1]) / RES), j = Math.floor((x - qcB[0][0]) / RES);
+  return i >= 0 && j >= 0 && i < H0 && j < W0 && px[(i * W0 + j) * 4 + 3] > 127; };
+const rows = []; let tot = 0;
+for (let i = 0; i < H0; i++) { let n = 0, sx = 0; for (let j = 0; j < W0; j++) if (px[(i * W0 + j) * 4 + 3] > 127) { n++; sx += j; } rows.push([n, sx]); tot += n; }
+// bandes : chacune = surface d'une France (ratio officiel FV.n_fr), du nord vers le sud
+const cuts = [qcB[0][1]]; const bandX = [];
+{ let acc = 0, k = 1, sx = 0, sn = 0;
+  for (let i = 0; i < H0 && k <= Math.floor(FV.n_fr); i++) { acc += rows[i][0]; sx += rows[i][1]; sn += rows[i][0];
+    if (acc >= tot * k / FV.n_fr) { cuts.push(qcB[0][1] + (i + 1) * RES); bandX.push(qcB[0][0] + (sx / Math.max(1, sn)) * RES); sx = 0; sn = 0; k++; } } }
+const bands = [];
+for (let k = 0; k + 1 < cuts.length; k++) {
+  const y0 = cuts[k], y1 = cuts[k + 1];
+  const g = el('g', {'clip-path': 'url(#qcclip)'});
+  const r = el('rect', {x: qcB[0][0] - 10, y: y0, width: qcB[1][0] - qcB[0][0] + 20, height: 0, fill: '#FF4F1F'}, g);
+  const ln = el('line', {x1: qcB[0][0] - 10, x2: qcB[1][0] + 10, y1: y1, y2: y1, stroke: '#F3EEE3', 'stroke-width': 5, 'vector-effect': 'non-scaling-stroke', opacity: 0}, g);
+  bands.push({y0, y1, r, ln, x: bandX[k], k});
+}
+// grille de carrés : N carrés (FV.n_be) dont le centre tombe dans le Québec → 1 carré = 1 Belgique en surface
+let qcells = [];
+{ let lo = 40, hi = 400;
+  for (let it = 0; it < 40; it++) { const s = (lo + hi) / 2; const c = [];
+    for (let y = qcB[0][1] + s / 2; y < qcB[1][1]; y += s) for (let x = qcB[0][0] + s / 2; x < qcB[1][0]; x += s) if (inside(x, y)) c.push([x, y, s]);
+    if (c.length > FV.n_be) lo = s; else hi = s; if (c.length === FV.n_be) { qcells = c; break; } qcells = c; } }
+qcells.sort((a, b) => a[1] - b[1] || a[0] - b[0]);
+const beW = beB[1][0] - beB[0][0], beH = beB[1][1] - beB[0][1];
+const cellEls = qcells.map(([x, y, s]) => {
+  const g = el('g', {transform: `translate(${x},${y})`, opacity: 0});
+  el('rect', {x: -s / 2 + s * 0.04, y: -s / 2 + s * 0.04, width: s * 0.92, height: s * 0.92, rx: s * 0.1, fill: '#FF4F1F'}, g);
+  const k = (s * 0.7) / Math.max(beW, beH);
+  el('path', {d: beD, transform: `scale(${k}) translate(${-beC[0]},${-beC[1]})`, fill: '#F3EEE3'}, g);
+  return g; });
+// formes
+const prov = el('path', {d: provD, fill: '#DDD5C7', stroke: '#F3EEE3', 'stroke-width': 2.5, 'vector-effect': 'non-scaling-stroke', opacity: 0});
+world.insertBefore(prov, world.firstChild);
+const qcFill = el('path', {d: qcD, fill: '#FF4F1F', opacity: 0});
+const qcLine = el('path', {d: qcD, fill: 'none', stroke: '#151515', 'stroke-width': 4, 'stroke-linejoin': 'round', 'vector-effect': 'non-scaling-stroke'});
+world.insertBefore(qcFill, qcLine);
+const qcMid = [(qcB[0][0] + qcB[1][0]) / 2, (qcB[0][1] + qcB[1][1]) / 2];
+// France posée dans la 1re bande, Belgique au centre, France sur le Canada (vraie échelle)
+const frIn = el('path', {d: frD, transform: `translate(${qcMid[0] + 90 - frC[0]},${qcMid[1] + 60 - frC[1]})`, fill: '#FF4F1F', stroke: '#151515', 'stroke-width': 3, 'vector-effect': 'non-scaling-stroke'});
+const beIn = el('path', {d: beD, transform: `translate(${qcMid[0] - beC[0]},${qcMid[1] - beC[1]})`, fill: '#FF4F1F', opacity: 0});
+const canMid = [(canB[0][0] + canB[1][0]) / 2, (canB[0][1] + canB[1][1]) / 2 + 250];
+const frCan = el('path', {d: frD, transform: `translate(${canMid[0] - frC[0]},${canMid[1] - frC[1]})`, fill: '#FF4F1F', stroke: '#151515', 'stroke-width': 3, 'vector-effect': 'non-scaling-stroke', opacity: 0});
+// étiquettes écran (hors du groupe zoomé)
+const lab = document.getElementById('labels');
+const bandTxt = bands.map(b => { const g = el('g', {opacity: 0}, lab);
+  el('text', {class: 'band-n', 'text-anchor': 'middle', 'font-size': 86}, g).textContent = String(b.k + 1);
+  el('text', {class: 'band-l', 'text-anchor': 'middle', 'font-size': 26, dy: 40}, g).textContent = 'FRANCE';
+  return g; });
+const fh = el('text', {id: 'fhand', 'text-anchor': 'start'}, lab);
+const fitQ = (() => { const w = qcB[1][0] - qcB[0][0], h = qcB[1][1] - qcB[0][1]; return {z: 0.96 * Math.min(BOX.w / w, BOX.h / h), x: qcMid[0], y: qcMid[1]}; })();
+const fitC = (() => { const w = canB[1][0] - canB[0][0], h = canB[1][1] - canB[0][1]; return {z: 0.98 * Math.min(1000 / w, BOX.h / h), x: (canB[0][0] + canB[1][0]) / 2, y: (canB[0][1] + canB[1][1]) / 2}; })();
+const inout = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+function fillSeek(t) {
+  // caméra : léger recul continu sur le Québec, puis zoom arrière vers le Canada
+  const [zt, zd] = T.zoom;
+  const zA = fitQ.z * (1.07 - 0.07 * clamp(t / zt));
+  const p = inout((t - zt) / zd);
+  const zB = fitC.z * (1 - 0.03 * clamp((t - zt - zd) / 6));
+  const z = Math.exp(Math.log(zA) + (Math.log(zB) - Math.log(zA)) * p);
+  const X = fitQ.x + (fitC.x - fitQ.x) * p, Y = fitQ.y + (fitC.y - fitQ.y) * p;
+  const tx = BOX.x - z * X, ty = BOX.y - z * Y;
+  world.setAttribute('transform', `translate(${tx},${ty}) scale(${z})`);
+  const S = (x, y) => [tx + z * x, ty + z * y];
+  // fond de points
+  const L = Math.log2(z * 40), f = L - Math.floor(L), sp = 40 * Math.pow(2, f);
+  [['pd0', sp, 1 - f], ['pd1', sp * 2, f]].forEach(([id, spc, o], i) => { const pt = document.getElementById(id);
+    pt.setAttribute('width', spc); pt.setAttribute('height', spc); pt.setAttribute('x', ((tx % spc) + spc) % spc); pt.setAttribute('y', ((ty % spc) + spc) % spc);
+    document.getElementById('bg' + i).setAttribute('opacity', (0.9 * o).toFixed(3)); });
+  // 1) France dans le Québec : 3 bandes de même surface que la France
+  const [b0, bstep] = T.bands, bOut = clamp((t - T.bel[0]) / 0.4);
+  frIn.style.opacity = (1 - clamp((t - b0) / 0.5)) * 1;
+  bands.forEach((b, k) => { const q = inout((t - b0 - k * bstep) / 0.7);
+    b.r.setAttribute('height', (b.y1 - b.y0) * q); b.r.style.opacity = 1 - bOut; b.ln.setAttribute('opacity', (q >= 1 ? 1 : 0) * (1 - bOut));
+    const [sx, sy] = S(b.x, (b.y0 + b.y1) / 2); bandTxt[k].setAttribute('transform', `translate(${sx},${sy + 10})`);
+    bandTxt[k].style.opacity = clamp((t - b0 - k * bstep - 0.4) / 0.3) * (1 - bOut); });
+  // 2) Belgique : la vraie Belgique, puis N carrés de même surface
+  const [be0, c0, c1] = T.bel;
+  const beO = clamp((t - be0) / 0.3) * (1 - clamp((t - c0) / 0.4));
+  beIn.style.opacity = beO;
+  const [bx, by] = S(qcMid[0] + (beB[1][0] - beB[0][0]) / 2, qcMid[1]);
+  const shown = (t - c0) / (c1 - c0) * cellEls.length, cOut = clamp((t - zt) / 0.5);
+  cellEls.forEach((g, k) => { const o = clamp(shown - k); g.style.opacity = o * (1 - cOut); });
+  // 3) zoom arrière : le Québec en orange parmi les provinces
+  prov.style.opacity = clamp((t - zt) / 0.6);
+  qcFill.style.opacity = clamp((t - zt - 0.2) / 0.5) * (1 - 0.65 * clamp((t - T.can) / 0.4));
+  qcLine.style.opacity = 1 - clamp((t - zt - zd) / 0.4) * 0.6;
+  // 4) la France à la vraie échelle sur le Canada
+  frCan.style.opacity = clamp((t - T.can - 0.2) / 0.4);
+  // annotation manuscrite (une seule à la fois)
+  let ht = '', hx = 0, hy = 0;
+  if (beO > 0.05) { ht = '← 1 Belgique'; [hx, hy] = [bx + 16, by + 14]; fh.style.opacity = beO; }
+  else if (t >= c0 && t < zt) { ht = '1 carré = 1 Belgique'; [hx, hy] = [BOX.x - 330, 1652]; fh.style.opacity = clamp((t - c0) / 0.3) * (1 - cOut); }
+  else if (t >= T.can) { const [fx, fy] = S(canMid[0] + (frB[1][0] - frB[0][0]) / 2, canMid[1]); ht = '← la France'; [hx, hy] = [fx + 12, fy + 14]; fh.style.opacity = clamp((t - T.can - 0.4) / 0.3); }
+  else fh.style.opacity = 0;
+  fh.textContent = ht; fh.setAttribute('x', hx); fh.setAttribute('y', hy);
+  document.getElementById('vis').style.opacity = 1 - 0.85 * clamp((t - ctaT) / 0.4);
+}
+"""
+
+
 def words(text: str) -> list[str]:
     """Découpe en mots HTML ; *x* → orange ; garde « 2 586 », « ? », « : » collés au mot précédent."""
     out, em = [], False
@@ -211,7 +345,7 @@ def words(text: str) -> list[str]:
 
 
 def caption_html(i: int, cap: dict) -> str:
-    ws = "".join(f'<span class="w">{w}</span> ' for w in words(cap["text"]))
+    ws = "".join(f'<span class="w">{w}</span> ' for w in words(cap["text"])).replace("{n}", '<span class="cnt">1</span>')
     sub = f'<p class="sub">{html.escape(cap["sub"])}</p>' if cap.get("sub") else ""
     return f'<div class="cap" id="cap{i}"><h1>{ws}</h1>{sub}</div>'
 
@@ -222,7 +356,7 @@ def build_html(post: dict) -> str:
     f = (ROOT / "assets/fonts").as_uri()
     caps = "".join(caption_html(i, c) for i, c in enumerate(a["captions"]))
     cta = a.get("cta")
-    cta_words = "".join(f'<span class="w">{w}</span> ' for w in words("Envoie ça à quelqu'un " + cta["target"])) if cta else ""
+    cta_words = "".join(f'<span class="w">{w}</span> ' for w in words(cta.get("text") or ("Envoie ça à quelqu'un " + cta["target"]))) if cta else ""
     devise = "La preuve en un <em>graphique</em>."
     # Sources courtes (la légende garde les liens) : champ anim.sources, sinon début de chaque label
     srcs = a.get("sources") or " · ".join(x["label"].split(",")[0].split(" (")[0] for x in post.get("sources", []))
@@ -235,7 +369,7 @@ def build_html(post: dict) -> str:
         cells = "".join(f'<i style="left:{(k % cols) * cell}px;top:{(k // cols) * cell}px;width:{sq}px;height:{sq}px"></i>' for k in range(n))
         rows = -(-n // cols)
         visual = f'<div id="grid" style="width:{cols * cell}px;height:{rows * cell}px">{cells}</div>'
-    zoom = v.get("type") == "zoom"
+    zoom = v.get("type") in ("zoom", "fill")
     if zoom:
         visual = '<svg id="map" width="1080" height="1920"><defs>' + "".join(
             f'<pattern id="pd{k}" patternUnits="userSpaceOnUse" width="40" height="40"><circle cx="3" cy="3" r="2.8" fill="{C["line"]}"/></pattern>'
@@ -252,7 +386,9 @@ def build_html(post: dict) -> str:
     libs = (f'<script src="{js}/d3-array.min.js"></script><script src="{js}/d3-geo.min.js"></script>'
             f'<script src="{(ROOT / "assets/map/zoom-shapes.js").as_uri()}"></script>') if zoom else ""
     zcss = ZOOM_CSS if zoom else ""
-    zlabel = ('<div id="zl"><p class="k" id="zk"></p><p class="v"><span class="n" id="zn"></span>'
+    if v.get("type") == "fill":
+        zcss += FILL_CSS
+    zlabel = "" if v.get("type") == "fill" else ('<div id="zl"><p class="k" id="zk"></p><p class="v"><span class="n" id="zn"></span>'
               f'<span class="u">{html.escape(v.get("unit", ""))}</span></p><p class="nt" id="znt"></p></div>') if zoom else ""
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{{font-family:Archivo;src:url({f}/archivo-latin-900-normal.woff2);font-weight:900}}
@@ -305,15 +441,16 @@ const ease = x => 1 - Math.pow(1 - clamp(x), 3);
 const fmt = n => String(Math.round(n)).replace(/\\B(?=(\\d{{3}})+(?!\\d))/g, '\\u202f');
 const caps = [...document.querySelectorAll('.cap')], cells = [...document.querySelectorAll('#grid i')];
 const ctaT = D.cta ? D.cta.t : 1e9;
-function reveal(el, t0, t, instant) {{
+function reveal(el, t0, t, instant, step) {{
+  step = step || D.step;
   el.querySelectorAll('.w').forEach((w, k) => {{
-    const o = instant ? 1 : ease((t - t0 - k * D.step) / 0.18);
+    const o = instant ? 1 : ease((t - t0 - k * step) / 0.18);
     w.style.opacity = o; w.style.transform = `translateY(${{(1 - o) * 14}}px)`;
   }});
   const sub = el.querySelector('.sub');
-  if (sub) sub.style.opacity = instant ? 1 : ease((t - t0 - el.querySelectorAll('.w').length * D.step) / 0.25);
+  if (sub) sub.style.opacity = instant ? 1 : ease((t - t0 - el.querySelectorAll('.w').length * step) / 0.25);
 }}
-{ZOOM_JS if zoom else ''}
+{(FILL_JS if v.get("type") == "fill" else ZOOM_JS) if zoom else ''}
 window.seek = function (t) {{
   // légendes : chacune visible de son t jusqu'au t de la suivante (fondu de 0,2 s)
   caps.forEach((el, i) => {{
@@ -329,6 +466,12 @@ window.seek = function (t) {{
   if (v.type !== 'zoom') vis.style.transform = `scale(${{1 + 0.02 * clamp(t / D.duration)}})`;
   document.getElementById('legend').style.opacity = 1 - out;
   if (v.type === 'zoom') {{ zoomSeek(t); const zl = document.getElementById('zl'); zl.style.opacity = 1 - out; }}
+  if (v.type === 'fill') fillSeek(t);
+  // compteurs dans les titres (« {{n}} »)
+  caps.forEach((el, i) => {{ const c = D.captions[i].count, n = el.querySelector('.cnt'); if (!c || !n) return;
+    let val = c.step ? Math.min(c.to, c.from + Math.floor(Math.max(0, t - c.t0) / c.step))
+                     : c.from + (c.to - c.from) * ease((t - c.t0) / (c.t1 - c.t0));
+    n.textContent = fmt(Math.max(c.from, val)); }});
   if (v.type === 'grid') {{
     const [f0, f1] = v.fill, p = clamp((t - f0) / (f1 - f0));
     const shown = Math.max(1, p * v.n);
@@ -343,10 +486,10 @@ window.seek = function (t) {{
   }}
   // appel à l'envoi
   const cta = document.getElementById('cta');
-  if (D.cta) {{ cta.style.opacity = clamp((t - ctaT) / 0.25); reveal(cta, ctaT, t, false);
-    cta.querySelector('.dev').style.opacity = ease((t - ctaT - cta.querySelectorAll('.w').length * D.step) / 0.3);
-    cta.querySelector('.fol').style.opacity = ease((t - ctaT - cta.querySelectorAll('.w').length * D.step - 0.3) / 0.3);
-    cta.querySelector('.srcl').style.opacity = ease((t - ctaT - cta.querySelectorAll('.w').length * D.step - 0.5) / 0.3); }}
+  if (D.cta) {{ cta.style.opacity = clamp((t - ctaT) / 0.25); const cs = D.cta.step || D.step; reveal(cta, ctaT, t, false, cs);
+    cta.querySelector('.dev').style.opacity = ease((t - ctaT - cta.querySelectorAll('.w').length * cs) / 0.3);
+    cta.querySelector('.fol').style.opacity = ease((t - ctaT - cta.querySelectorAll('.w').length * cs - 0.3) / 0.3);
+    cta.querySelector('.srcl').style.opacity = ease((t - ctaT - cta.querySelectorAll('.w').length * cs - 0.5) / 0.3); }}
 }};
 seek(0);
 </script></body></html>"""
