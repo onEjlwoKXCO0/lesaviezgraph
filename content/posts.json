@@ -930,7 +930,41 @@
       ],
       "caption": "Le Québec, c'est environ 645 fois le Luxembourg. 🗺️\n\nLe Québec s'étend sur 1 667 712 km² (eaux intérieures comprises), le Grand-Duché sur 2 586 km². Il faudrait donc environ 645 Luxembourg pour couvrir le Québec.\n\nEt pourtant, les deux parlent français.\n\n👉 Tu es plutôt team Québec ou team Luxembourg ?\n📩 Envoie ça à quelqu'un qui habite au Québec… ou au Luxembourg.\n\nSources : Gouvernement du Québec · STATEC\n\n#lesaviezvous #francophonie #funfact #infographie #quebec",
       "alt_text": "Infographie : deux cercles à la même échelle. Le Luxembourg (2 586 km²) n'est qu'un petit point à côté du Québec (1 667 712 km²), environ 645 fois plus grand.",
-      "publish_at": "2026-12-03T18:30:00+01:00"
+      "publish_at": "2026-12-03T18:30:00+01:00",
+      "anim": {
+        "duration": 14.5,
+        "visual": {
+          "type": "grid",
+          "n": 645,
+          "cols": 36,
+          "fill": [
+            0,
+            2.6
+          ],
+          "counter_suffix": "Luxembourg",
+          "legend": "1 carré = 1 Luxembourg (2 586 km²)"
+        },
+        "captions": [
+          {
+            "t": 0,
+            "text": "Le Québec, c'est combien de *Luxembourg* ?"
+          },
+          {
+            "t": 3.0,
+            "text": "*645 Luxembourg* tiennent dans le Québec.",
+            "sub": "En superficie, eaux intérieures comprises."
+          },
+          {
+            "t": 6.6,
+            "text": "Et pourtant, les deux parlent *français*."
+          }
+        ],
+        "cta": {
+          "t": 9.4,
+          "target": "qui habite au Québec… ou au *Luxembourg*."
+        }
+      },
+      "caption_tiktok": "Le Québec, c'est combien de Luxembourg ? 🗺️ Géographie et culture générale en graphique.\n\nLe Québec : 1 667 712 km². Le Luxembourg : 2 586 km². Soit environ 645 Luxembourg.\n\n👉 Team Québec ou team Luxembourg ?\n\nSources : Gouvernement du Québec · STATEC\n\n#culturegenerale #geographie #quebec #luxembourg #francophonie"
     },
     {
       "id": "012",

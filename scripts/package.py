@@ -49,7 +49,7 @@ def when(p: dict) -> str:
 
 def fingerprint(p: dict) -> str:
     blob = json.dumps({"post": p, "brand": BRAND}, sort_keys=True, ensure_ascii=False)
-    for f in ("scripts/render.py", "scripts/halftone.py", "scripts/reel.py"):
+    for f in ("scripts/render.py", "scripts/halftone.py", "scripts/reel.py", "scripts/anim.py"):
         blob += (ROOT / f).read_text(encoding="utf-8")
     return hashlib.sha256(blob.encode()).hexdigest()[:16]
 
@@ -89,13 +89,15 @@ def package(p: dict, force: bool = False) -> bool:
         return False
     subprocess.run([sys.executable, str(ROOT / "scripts/render.py"), pid], check=True, stdout=subprocess.DEVNULL)
     make_reels(pid, ["boucle", "revelation"])
+    if p.get("anim"):   # format TikTok animé (recherche du 03/12) : output/<id>/tiktok.mp4
+        subprocess.run([sys.executable, str(ROOT / "scripts/anim.py"), pid], check=True)
     if dest.exists():
         shutil.rmtree(dest)
     dest.mkdir(parents=True)
     slides = sorted((OUT / pid).glob("slide-*.jpg"))
     for i, s in enumerate(slides, 1):
         shutil.copy(s, dest / f"{i:02d}.jpg")
-    for r in ("reel-boucle.mp4", "reel-revelation.mp4"):
+    for r in ("reel-boucle.mp4", "reel-revelation.mp4", "tiktok.mp4"):
         if (OUT / pid / r).exists():
             shutil.copy(OUT / pid / r, dest / r)
     (dest / "legende.txt").write_text(p.get("caption", ""), encoding="utf-8")
@@ -123,8 +125,9 @@ def index_page(posts: list[dict], hosted: bool = False) -> Path:
                        for f in sorted((OUT / pid / "a-publier").glob("*.jpg")))
         badge = {"ready": "prêt", "verified": "à valider"}.get(p["status"], "brouillon")
         jpgs = [f"{pid}/a-publier/{f.name}" for f in sorted((OUT / pid / "a-publier").glob("*.jpg"))]
-        vid = f"{pid}/a-publier/reel-revelation.mp4"
-        cards += f"""<section id="p{pid}" data-imgs='{json.dumps(jpgs)}' data-vid="{vid}"><h2>Nº{pid} · {html.escape(when(p))} <span class="b {p['status']}">{badge}</span></h2>
+        vid = f"{pid}/a-publier/" + ("tiktok.mp4" if (OUT / pid / "a-publier" / "tiktok.mp4").exists() else "reel-revelation.mp4")
+        ttcap = html.escape(p.get("caption_tiktok", ""), quote=True)
+        cards += f"""<section id="p{pid}" data-imgs='{json.dumps(jpgs)}' data-vid="{vid}" data-ttcap="{ttcap}"><h2>Nº{pid} · {html.escape(when(p))} <span class="b {p['status']}">{badge}</span></h2>
 <div class="strip">{imgs}</div>
 <div class="act share"><button class="btn big" data-share="ig">📲 Instagram</button><button class="btn big ghost" data-share="tt">🎵 TikTok</button></div>
 <div class="act">{'' if hosted else f'<a class="btn ghost" href="{pid}/{pid}-a-publier.zip" download>.zip</a>'}
@@ -183,7 +186,7 @@ if (can) {{
   document.querySelectorAll('section[data-imgs]').forEach(s => io.observe(s));
   document.querySelectorAll('[data-share]').forEach(btn => btn.addEventListener('click', async () => {{
     const sec = btn.closest('section'), st = sec.querySelector('.st'), kind = btn.dataset.share;
-    const cap = sec.querySelector('textarea').value;
+    const cap = (kind === 'tt' && sec.dataset.ttcap) ? sec.dataset.ttcap : sec.querySelector('textarea').value;
     if (!btn.dataset.label) btn.dataset.label = btn.textContent;
     if (!ready.has(sec.id + kind)) {{
       // Android n'ouvre le partage que juste après un appui : si les fichiers ne sont pas encore
