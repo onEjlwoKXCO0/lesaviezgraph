@@ -1,0 +1,2 @@
+zoom-shapes.js : Natural Earth 1:50m (pays via world-atlas, provinces admin-1), domaine public.
+https://www.naturalearthdata.com/about/terms-of-use/

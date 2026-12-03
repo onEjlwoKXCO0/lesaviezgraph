@@ -220,7 +220,7 @@ function cp(id,b){{const t=document.getElementById(id),o=b.textContent,ok=()=>{{
 
 def src_list(p: dict) -> str:
     out = ""
-    for x in p.get("sources", []):
+    for x in p.get("sources", []) + (p.get("anim") or {}).get("source_links", []):
         if isinstance(x, str):
             x = {"label": x, "url": x if x.startswith("http") else ""}
         label = html.escape(x.get("label") or x.get("title") or x.get("url", ""))
