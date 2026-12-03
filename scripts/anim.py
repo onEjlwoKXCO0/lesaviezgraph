@@ -83,6 +83,9 @@ def build_html(post: dict) -> str:
     cta = a.get("cta")
     cta_words = "".join(f'<span class="w">{w}</span> ' for w in words("Envoie ça à quelqu'un " + cta["target"])) if cta else ""
     devise = "La preuve en un <em>graphique</em>."
+    # Sources courtes (la légende garde les liens) : champ anim.sources, sinon début de chaque label
+    srcs = a.get("sources") or " · ".join(x["label"].split(",")[0].split(" (")[0] for x in post.get("sources", []))
+    dots = "".join(f'<i style="background:{C["accent"] if k == 4 else C["ink"]}"></i>' for k in range(5))
     visual = ""
     if v.get("type") == "grid":
         n, cols = v["n"], v.get("cols", 36)
@@ -121,14 +124,22 @@ h1{{font-family:Archivo;font-weight:900;font-size:78px;line-height:1.04;letter-s
 #cta{{position:absolute;left:{SAFE['x0']}px;width:{SAFE['x1'] - SAFE['x0']}px;top:{SAFE['y0'] + 110}px;opacity:0}}
 #cta h1{{font-size:74px}}
 #cta .dev{{margin-top:70px;padding-top:34px;border-top:4px solid {C['ink']};font-family:Archivo;font-weight:900;font-size:64px;line-height:1.05;letter-spacing:-.03em}}
-#cta .fol{{margin-top:34px;font-family:Grotesk;font-weight:700;font-size:34px}}
+#cta .fol{{margin-top:40px;display:flex;align-items:center;gap:26px}}
+.av{{width:124px;height:124px;flex:none;border-radius:50%;background:{C['paper']};box-shadow:inset 0 0 0 3px {C['line']};display:flex;align-items:center;justify-content:center}}
+.av div{{font-family:Grotesk;font-weight:700;font-size:25px;line-height:.92;letter-spacing:-.03em}}
+.av .d{{display:flex;gap:4px;margin-top:6px}} .av .d i{{width:7px;height:7px;border-radius:50%;display:block}}
+.fol .t{{font-family:Archivo;font-weight:900;font-size:40px;line-height:1.1;letter-spacing:-.02em}}
+.fol .t span{{display:block;font-family:Grotesk;font-weight:700;font-size:24px;color:{C['muted']};margin-top:6px;letter-spacing:0}}
+#cta .srcl{{margin-top:30px;font-size:23px;line-height:1.35;color:{C['muted']};font-weight:600}}
+#cta .srcl b{{color:{C['ink']};font-weight:600}}
 </style></head><body>
 <svg class="grain" width="100%" height="100%"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
 <div class="top"><div class="sig">le saviez graph <b><i></i><i></i><i></i><i></i><i></i></b></div><div class="ok">✓ FAIT VÉRIFIÉ</div></div>
 {caps}
 <div id="vis">{visual}</div><p class="legend" id="legend">{legend}</p>
 <div class="counter" id="counter"><span class="n" id="cn">0</span><span class="u">{html.escape(v.get('counter_suffix', ''))}</span></div>
-<div id="cta"><h1>{cta_words}</h1><p class="dev">{devise}</p><p class="fol">Suis @{BRAND.get('handle', 'lesaviezgraph').lstrip('@')}</p></div>
+<div id="cta"><h1>{cta_words}</h1><p class="dev">{devise}</p><div class="fol"><div class="av"><div>le<br>saviez<br>graph<div class="d">{dots}</div></div></div><div class="t">Suis @{BRAND.get('handle', 'lesaviezgraph').lstrip('@')}<span>Un fait vérifié par jour</span></div></div>
+<p class="srcl">{'<b>✓ Sources :</b> ' + html.escape(srcs) if srcs else ''}</p></div>
 <script>
 const D = {data};
 const clamp = (x, a=0, b=1) => Math.max(a, Math.min(b, x));
@@ -173,7 +184,8 @@ window.seek = function (t) {{
   const cta = document.getElementById('cta');
   if (D.cta) {{ cta.style.opacity = clamp((t - ctaT) / 0.25); reveal(cta, ctaT, t, false);
     cta.querySelector('.dev').style.opacity = ease((t - ctaT - cta.querySelectorAll('.w').length * D.step) / 0.3);
-    cta.querySelector('.fol').style.opacity = ease((t - ctaT - cta.querySelectorAll('.w').length * D.step - 0.6) / 0.3); }}
+    cta.querySelector('.fol').style.opacity = ease((t - ctaT - cta.querySelectorAll('.w').length * D.step - 0.3) / 0.3);
+    cta.querySelector('.srcl').style.opacity = ease((t - ctaT - cta.querySelectorAll('.w').length * D.step - 0.5) / 0.3); }}
 }};
 seek(0);
 </script></body></html>"""
