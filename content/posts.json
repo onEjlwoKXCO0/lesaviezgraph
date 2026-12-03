@@ -875,61 +875,94 @@
       "series": "versus",
       "status": "ready",
       "verified": "01/12/2026",
-      "share_trigger": "Fierté locale Québec / Luxembourg",
+      "share_trigger": "Fierté FR/BE + rêve de Canada (même angle que le TikTok)",
       "sources": [
         {
-          "label": "Gouvernement du Québec, « À propos du Québec » (1 667 712 km²)",
+          "label": "Gouvernement du Québec : Québec, 1 667 712 km²",
           "url": "https://www.quebec.ca/gouvernement/portrait-quebec/a-propos-du-quebec"
         },
         {
-          "label": "STATEC, « Le Luxembourg en chiffres 2025 » (2 586 km²)",
-          "url": "https://luxembourg.public.lu/dam-assets/publications/le-luxembourg-en-chiffres/2025/luxembourg-en-chiffres-2025.pdf"
+          "label": "Insee : France métropolitaine, 543 940 km²",
+          "url": "https://www.observatoire-des-territoires.gouv.fr/index.php/superficie-cadastrale"
+        },
+        {
+          "label": "Statbel : Belgique, 30 690 km²",
+          "url": "https://statbel.fgov.be/en/themes/housing/land-use-according-land-register"
+        },
+        {
+          "label": "Statistique Canada : Canada, 9 984 670 km² et provinces",
+          "url": "https://www150.statcan.gc.ca/n1/pub/11-402-x/2012000/chap/geo/tbl/tbl06-eng.htm"
+        },
+        {
+          "label": "ISQ et Statbel : habitants au 1er janvier 2026",
+          "url": "https://statistique.quebec.ca/fr/produit/publication/evolution-mouvement-structure-age-population-bilan-demographique"
         }
       ],
       "slides": [
         {
           "type": "hook",
-          "headline": "Le Québec, c'est environ *645 fois* le Luxembourg.",
-          "sub": "En superficie. Pas en nombre de banques."
+          "headline": "Le Québec, c'est environ *3 France*… et *54 Belgique*.",
+          "sub": "En superficie. Et ce n'est qu'une province."
         },
         {
-          "type": "scale",
-          "title": "À la même échelle.",
-          "mode": "area",
-          "max": 1500,
-          "box": 760,
-          "items": [
+          "type": "compare",
+          "title": "Les superficies, à la même échelle.",
+          "bars": [
             {
-              "label": "le Luxembourg",
-              "value": 2586,
-              "display": "2 586 km²",
-              "accent": true
+              "label": "la Belgique",
+              "value": 30690,
+              "display": "30 690 km²"
+            },
+            {
+              "label": "la France métropolitaine",
+              "value": 543940,
+              "display": "543 940 km²"
             },
             {
               "label": "le Québec",
               "value": 1667712,
-              "display": "1 667 712 km²"
+              "display": "1 667 712 km²",
+              "accent": true
             }
           ],
-          "note": "Surfaces des cercles proportionnelles aux superficies (eaux intérieures comprises)."
+          "note": "Longueur des barres proportionnelle à la superficie. Québec : eaux intérieures comprises."
+        },
+        {
+          "type": "compare",
+          "title": "Et le Québec n'est qu'une province du Canada.",
+          "ratio": "1/6",
+          "bars": [
+            {
+              "label": "le Québec",
+              "value": 1667712,
+              "display": "1 667 712 km²",
+              "accent": true
+            },
+            {
+              "label": "le Canada",
+              "value": 9984670,
+              "display": "9 984 670 km²"
+            }
+          ],
+          "note": "C'est la plus grande province du Canada : environ 1/6 de sa superficie."
         },
         {
           "type": "bignum",
-          "kicker": "Il faudrait donc",
-          "number": "645",
-          "label": "Luxembourg pour couvrir le Québec.",
-          "note": "1 667 712 km² ÷ 2 586 km² ≈ 645."
+          "kicker": "Le Canada, c'est donc environ",
+          "number": "18 France",
+          "label": "ou 325 Belgique.",
+          "note": "9 984 670 km² ÷ 543 940 km² ≈ 18,4 · ÷ 30 690 km² ≈ 325."
         },
         {
           "type": "cta",
-          "target": "qui habite au Québec… ou au *Luxembourg*."
+          "target": "qui rêve de partir au *Canada*."
         },
         {
           "type": "sources"
         }
       ],
-      "caption": "Le Québec, c'est environ 645 fois le Luxembourg. 🗺️\n\nLe Québec s'étend sur 1 667 712 km² (eaux intérieures comprises), le Grand-Duché sur 2 586 km². Il faudrait donc environ 645 Luxembourg pour couvrir le Québec.\n\nPour te faire une idée : le Québec, c'est aussi environ 3 fois la France métropolitaine.\n\n👉 Tu es plutôt team Québec ou team Luxembourg ?\n📩 Envoie ça à quelqu'un qui habite au Québec… ou au Luxembourg.\n\nSources : Gouvernement du Québec · STATEC · Insee\n\n#lesaviezvous #francophonie #funfact #infographie #quebec",
-      "alt_text": "Infographie : deux cercles à la même échelle. Le Luxembourg (2 586 km²) n'est qu'un petit point à côté du Québec (1 667 712 km²), environ 645 fois plus grand.",
+      "caption": "Le Québec, c'est environ 3 France… et 54 Belgique. 🗺️\n\nLe Québec s'étend sur 1 667 712 km² (eaux intérieures comprises), la France métropolitaine sur 543 940 km² et la Belgique sur 30 690 km². C'est la plus grande province du Canada, qui fait lui-même environ 18 France, ou 325 Belgique.\n\nEt pourtant, le Québec compte moins d'habitants que la Belgique : environ 9 millions, contre 11,9 millions.\n\n👉 Tu l'aurais estimé à combien ?\n📩 Envoie ça à quelqu'un qui rêve de partir au Canada.\n\nSources : Gouvernement du Québec · Insee · Statbel · Statistique Canada · ISQ\n\n#lesaviezvous #francophonie #infographie #quebec #belgique",
+      "alt_text": "Infographie en cercles à la même échelle : la Belgique (30 690 km²) est un petit cercle, la France (543 940 km²) un cercle moyen, le Québec (1 667 712 km²) un grand cercle orange, environ 3 France ou 54 Belgique. Puis le Québec à côté du Canada (9 984 670 km²), environ 18 France ou 325 Belgique.",
       "publish_at": "2026-12-03T18:30:00+01:00",
       "anim": {
         "duration": 21.5,
@@ -1017,6 +1050,10 @@
           {
             "label": "Vidéo · Statistique Canada / RNCan, superficie par province (Québec, la plus grande province)",
             "url": "https://www150.statcan.gc.ca/n1/pub/11-402-x/2012000/chap/geo/tbl/tbl06-eng.htm"
+          },
+          {
+            "label": "Légende · Statbel, population de la Belgique au 1er janvier 2026 (11 867 634)",
+            "url": "https://statbel.fgov.be/fr/themes/population/structure-de-la-population"
           }
         ]
       },

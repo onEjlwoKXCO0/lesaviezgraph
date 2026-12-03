@@ -59,7 +59,7 @@ ICONS = {"tree": TREE, "star": STAR}
 def md(text: str) -> str:
     """Échappe le HTML, typo française, *x* -> <em>x</em> (orange), \n -> <br>."""
     t = html.escape(text or "")
-    t = re.sub(r"(\d) (?=\d)", "\\1\u202f", t)          # 2 500 -> insécable fine
+    t = re.sub(r"(\d) (?=\d)", "\\1<span class=\"ths\">\u00a0</span>", t)   # 2 500 -> espace insécable (la fine U+202F est quasi invisible en Archivo)
     t = re.sub(r" ([%?!:;»])", "\u202f\\1", t)           # espace fine avant ponctuation haute
     t = re.sub(r"\*(.+?)\*", r"<em>\1</em>", t)
     return t.replace("\n", "<br>")
@@ -95,6 +95,7 @@ body.dark{{--bg:{C['ink']};--bg2:#24221F;--fg:{C['paper']};--muted:#A8A29A;--lin
 html,body{{width:{W}px;height:{H}px}}
 body{{background:var(--bg);color:var(--fg);font-family:Inter,sans-serif;position:relative;overflow:hidden;-webkit-font-smoothing:antialiased}}
 em{{font-style:normal;color:var(--acc)}}
+.ths{{letter-spacing:0;word-spacing:-.08em}}
 .frame{{position:absolute;inset:0;padding:60px 72px 56px;display:flex;flex-direction:column}}
 .grain{{position:absolute;inset:0;pointer-events:none;z-index:40;opacity:.09;mix-blend-mode:multiply}}
 body.dark .grain{{opacity:.10;mix-blend-mode:screen}}
