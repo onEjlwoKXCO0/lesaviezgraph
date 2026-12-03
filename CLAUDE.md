@@ -136,7 +136,7 @@ Toujours remplir `alt_text` (accessibilité + compréhension du contenu par Inst
 |---|---|---|---|
 | Carrousel infographie **+ son tendance** | Cœur de la marque, envois + enregistrements. Avec musique, il devient éligible à l'onglet Reels (Mosseri) | 5 / semaine | ✅ rendu + dossier « à publier » + rappel ; publication à la main (2 min) pour ajouter la musique |
 | Reel vidéo | Portée vers non-abonnés | 2 / semaine (ven, sam 21 h) | ✅ `reel.py` → `reel-boucle.mp4` (accroche seule, 6 s) et `reel-revelation.mp4` (accroche › chiffre › partage, ≈ 20-26 s : chaque slide reste le temps de la lire, voir `read_time` dans reel.py — retour utilisateur du 02/12). **Uniquement pour le carrousel au meilleur ratio envois/portée à 48 h, et jamais le même jour : 2 à 4 jours après** (≈ 70 % des vues d'un post arrivent en 3 jours ; éviter que les deux versions se fassent concurrence). Trial Reel si le compte y a accès. Musique : auto possible via l'API Audio (voir §9) |
-| TikTok | Même fait | 2-5 / semaine | La vidéo « révélation » plutôt que le mode photo (la vidéo fait plus de vues et de partages selon Metricool et Fanpage Karma) ; fichier natif sans filigrane ; son ajouté à la main |
+| TikTok | Même fait | 1 / jour pendant les tests (04→17/12) | **Format animé 9:16 (`anim.py`, champ `anim` du post) depuis le 03/12** : graphique qui bouge dès l'image 0, accroche 6-8 mots, chiffre clé avant 3 s, texte révélé mot à mot, 10-15 s, tout dans la zone sûre x 120-900 / y 270-1248 (recherche `claude/recherche-format-tiktok.md` : les diaporamas fixes perdaient tout le monde à 0:01). Légende TikTok séparée (`caption_tiktok`) avec mots-clés de sujet. Sans `anim` : vidéo « révélation ». Son ajouté à la main |
 | Stories | Repartage de chaque carrousel + quiz « vrai ou faux ? » le mercredi | 5-7 / semaine | Elles ne touchent que les abonnés (entretien, pas découverte). Repartage et stickers à la main |
 | Facebook | Version native du carrousel de la veille, le matin (8-9 h) | 5 / semaine | Publication native (meilleure portée que le partage auto depuis Instagram) ; automatisable via l'API Pages |
 | Trial Reels | Tester un hook auprès de non-abonnés seulement | à volonté | ❌ manuel |
@@ -377,6 +377,7 @@ assets/fonts/             ← polices OFL
 scripts/render.py         ← templates d'infographies → JPEG
 scripts/halftone.py       ← images en trame de points
 scripts/reel.py           ← carrousel → Reels 9:16 « boucle » et « révélation » (ffmpeg)
+scripts/anim.py           ← vidéo TikTok/Reels animée 1080×1920 depuis le champ `anim` (capture image par image + ffmpeg)
 scripts/package.py        ← dossier « à publier » par post + page output/a-publier.html
 scripts/remind.py         ← rappel « à publier maintenant » (issue GitHub) + brouillon TikTok
 scripts/reels.py          ← Reels automatiques avec musique tendance (content/reels.json)
