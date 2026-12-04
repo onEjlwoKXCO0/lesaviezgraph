@@ -464,7 +464,7 @@ def build_html(post: dict) -> str:
             '<text id="hand" font-family="Hand" font-size="46" font-weight="700"></text></svg>'
     legend = html.escape(v.get("legend", ""))
     data = json.dumps({"captions": a["captions"], "cta": cta, "visual": v, "duration": a["duration"],
-                       "step": WORD_STEP}, ensure_ascii=False)
+                       "step": a.get("word_step", WORD_STEP)}, ensure_ascii=False)
     js = (ROOT / "assets/js").as_uri()
     libs = (f'<script src="{js}/d3-array.min.js"></script><script src="{js}/d3-geo.min.js"></script>'
             f'<script src="{(ROOT / "assets/map/zoom-shapes.js").as_uri()}"></script>') if zoom else ""
