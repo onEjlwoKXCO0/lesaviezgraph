@@ -318,10 +318,82 @@ function fillSeek(t) {
 """
 
 
+RACE_CSS = """
+body.z h1{font-size:76px}
+body.z .cap{top:352px}
+body.z .counter,body.z .legend{display:none}
+body.z #vis{left:0;top:0;width:1080px;height:1920px}
+#race{position:absolute;inset:0}
+#planet{position:absolute;left:290px;top:600px;width:500px;height:500px}
+#planet img{width:500px;height:500px;display:block}
+#rarr{position:absolute;left:-50px;top:-50px;width:600px;height:600px;overflow:visible}
+#sky{position:absolute;left:120px;top:600px;width:780px;height:500px;opacity:0;overflow:hidden}
+#sky .hz{position:absolute;left:0;right:0;top:400px;height:100px;background:#151515}
+#sky .sun{position:absolute;left:60px;width:150px;height:150px;border-radius:50%;background:#FF4F1F}
+#sky span{position:absolute;top:420px;font-family:Grotesk;font-weight:700;font-size:34px;letter-spacing:.08em;color:#F3EEE3}
+#sky .ow{left:30px} #sky .oe{right:30px}
+#bars{position:absolute;left:120px;width:780px;top:1150px;display:flex;flex-direction:column;gap:46px}
+.rh{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.rl{font-family:Grotesk;font-weight:700;font-size:34px}
+.rv{font-family:Archivo;font-weight:900;font-size:46px;letter-spacing:-.02em;white-space:nowrap}
+.rv b{font-weight:900;font-variant-numeric:tabular-nums}
+.rt{position:relative;height:70px;margin-top:12px;box-shadow:inset 0 0 0 4px #151515}
+.rf{position:absolute;left:0;top:0;bottom:0;width:0;background:repeating-linear-gradient(-45deg,#151515 0 5px,transparent 5px 15px)}
+.rrow.acc .rf{background:#FF4F1F}
+.rrow.acc .rv{color:#FF4F1F}
+.rv .ok{font-style:normal;opacity:0;font-family:Inter;font-weight:600;font-size:40px}
+#gap{position:absolute;left:120px;width:780px;top:1460px;font-family:Archivo;font-weight:900;font-size:120px;letter-spacing:-.04em;color:#FF4F1F;text-align:right;opacity:0}
+"""
+
+RACE_JS = r"""
+// Visuel « race » : deux barres qui avancent avec le même compteur de jours ; chacune se remplit
+// quand son tour est fini (ex. Vénus : 1 an = 225 jours, 1 jour = 243 jours).
+const RV = D.visual, RT = RV.times;
+const rows = RV.rows.map((r, i) => Object.assign({el: document.getElementById('rr' + i)}, r));
+const maxV = Math.max(...rows.map(r => r.value)), minV = Math.min(...rows.map(r => r.value));
+// compteur : linéaire jusqu'au 1er arrivé, puis plus lent jusqu'au 2e (même horloge pour les deux barres)
+function days(t) {
+  const [t0, t1, t2] = RT.run;
+  if (t <= t0) return 0;
+  if (t <= t1) return minV * (t - t0) / (t1 - t0);
+  return minV + (maxV - minV) * ease((t - t1) / (t2 - t1));
+}
+function raceSeek(t) {
+  const d = days(t);
+  rows.forEach(r => {
+    const p = Math.min(1, d / r.value);
+    r.el.querySelector('.rf').style.width = (p * 100).toFixed(2) + '%';
+    r.el.querySelector('.rn').textContent = fmt(Math.min(d, r.value));
+    r.el.querySelector('.ok').style.opacity = p >= 1 ? 1 : 0;
+    r.el.classList.toggle('acc', p >= 1 && r.value === maxV);
+  });
+  const gap = document.getElementById('gap'), tw0 = RT.twist;
+  gap.textContent = '+' + (maxV - minV) + ' jours';
+  gap.style.opacity = clamp((t - RT.run[2] - 0.1) / 0.3) * (1 - 0.75 * clamp((t - tw0 - 0.9) / 0.4));
+  gap.style.transform = `scale(${1 + 0.08 * Math.sin(Math.PI * clamp((t - RT.run[2] - 0.1) / 0.4))})`;
+  // planète : rotation lente, puis à l'envers (le sens est montré par la flèche)
+  const tw = RT.twist, rev = clamp((t - tw) / 0.5);
+  const ang = (t < tw ? -14 * t : -14 * tw + 18 * (t - tw));
+  const pl = document.getElementById('planet');
+  pl.querySelector('img').style.transform = `rotate(${ang}deg)`;
+  document.getElementById('rarr').style.transform = `scaleX(${1 - 2 * rev})`;
+  pl.style.opacity = 1 - clamp((t - tw - 0.9) / 0.4);
+  const sky = document.getElementById('sky');
+  sky.style.opacity = clamp((t - tw - 0.9) / 0.4);
+  const sp = ease((t - tw - 1.1) / 1.2);
+  sky.querySelector('.sun').style.top = (400 - 260 * sp) + 'px';
+  document.getElementById('bars').style.opacity = 1 - 0.75 * clamp((t - tw - 0.9) / 0.4);
+}
+"""
+
+
 def words(text: str) -> list[str]:
     """Découpe en mots HTML ; *x* → orange ; garde « 2 586 », « ? », « : » collés au mot précédent."""
     out, em = [], False
     for tok in (text or "").split():
+        if tok == "|":           # « | » = retour à la ligne voulu
+            out.append("<br>")
+            continue
         tokens = []
         while tok:
             if tok.startswith("*"):
@@ -337,7 +409,7 @@ def words(text: str) -> list[str]:
             continue
         piece = "".join(f'<em>{html.escape(p)}</em>' if e else html.escape(p) for p, e in tokens)
         raw = "".join(p for p, _ in tokens)
-        if out and (re.fullmatch(r"[?!:;»%]+", raw) or (re.fullmatch(r"\d+[\d,.]*", raw) and re.search(r"\d</?\w*>?$|\d$", out[-1]))):
+        if out and out[-1] != "<br>" and (re.fullmatch(r"[?!:;»%]+", raw) or (re.fullmatch(r"\d+[\d,.]*", raw) and re.search(r"\d</?\w*>?$|\d$", out[-1]))):
             out[-1] += " " + piece
         else:
             out.append(piece)
@@ -345,7 +417,7 @@ def words(text: str) -> list[str]:
 
 
 def caption_html(i: int, cap: dict) -> str:
-    ws = "".join(f'<span class="w">{w}</span> ' for w in words(cap["text"])).replace("{n}", '<span class="cnt">1</span>')
+    ws = "".join(w if w == "<br>" else f'<span class="w">{w}</span> ' for w in words(cap["text"])).replace("{n}", '<span class="cnt">1</span>')
     sub = f'<p class="sub">{html.escape(cap["sub"])}</p>' if cap.get("sub") else ""
     return f'<div class="cap" id="cap{i}"><h1>{ws}</h1>{sub}</div>'
 
@@ -369,6 +441,17 @@ def build_html(post: dict) -> str:
         cells = "".join(f'<i style="left:{(k % cols) * cell}px;top:{(k // cols) * cell}px;width:{sq}px;height:{sq}px"></i>' for k in range(n))
         rows = -(-n // cols)
         visual = f'<div id="grid" style="width:{cols * cell}px;height:{rows * cell}px">{cells}</div>'
+    if v.get("type") == "race":
+        img = (ROOT / v.get("image", "assets/images/anim/venus-disc.png")).as_uri()
+        bars = "".join(
+            f'<div class="rrow" id="rr{i}"><div class="rh"><span class="rl">{html.escape(r["label"])}</span>'
+            f'<span class="rv"><b class="rn">0</b> jours<i class="ok"> ✓</i></span></div><div class="rt"><div class="rf"></div>'
+            f'</div></div>' for i, r in enumerate(v["rows"]))
+        visual = (f'<div id="race"><div id="planet"><img src="{img}"><svg id="rarr" viewBox="-300 -300 600 600">'
+                  '<path d="M -170 -205 A 266 266 0 0 1 170 -205" fill="none" stroke="#FF4F1F" stroke-width="10" stroke-linecap="round"/>'
+                  '<path id="ahead" d="M 150 -232 L 196 -196 L 140 -176 Z" fill="#FF4F1F"/></svg></div>'
+                  '<div id="sky"><div class="sun"></div><div class="hz"></div><span class="ow">OUEST</span><span class="oe">EST</span></div>'
+                  f'<div id="bars">{bars}</div><div id="gap"></div></div>')
     zoom = v.get("type") in ("zoom", "fill")
     if zoom:
         visual = '<svg id="map" width="1080" height="1920"><defs>' + "".join(
@@ -388,6 +471,8 @@ def build_html(post: dict) -> str:
     zcss = ZOOM_CSS if zoom else ""
     if v.get("type") == "fill":
         zcss += FILL_CSS
+    if v.get("type") == "race":
+        zcss = RACE_CSS
     zlabel = "" if v.get("type") == "fill" else ('<div id="zl"><p class="k" id="zk"></p><p class="v"><span class="n" id="zn"></span>'
               f'<span class="u">{html.escape(v.get("unit", ""))}</span></p><p class="nt" id="znt"></p></div>') if zoom else ""
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>
@@ -426,7 +511,7 @@ h1{{font-family:Archivo;font-weight:900;font-size:78px;line-height:1.04;letter-s
 .fol .t span{{display:block;font-family:Grotesk;font-weight:700;font-size:24px;color:{C['muted']};margin-top:6px;letter-spacing:0}}
 #cta .srcl{{margin-top:30px;font-size:23px;line-height:1.35;color:{C['muted']};font-weight:600}}
 #cta .srcl b{{color:{C['ink']};font-weight:600}}
-{zcss}</style>{libs}</head><body class="{'z' if zoom else ''}">
+{zcss}</style>{libs}</head><body class="{'z' if zoom or v.get('type') == 'race' else ''}">
 <svg class="grain" width="100%" height="100%"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
 <div class="top"><div class="sig">le saviez graph <b><i></i><i></i><i></i><i></i><i></i></b></div><div class="ok">✓ FAIT VÉRIFIÉ</div></div>
 {caps}
@@ -450,7 +535,7 @@ function reveal(el, t0, t, instant, step) {{
   const sub = el.querySelector('.sub');
   if (sub) sub.style.opacity = instant ? 1 : ease((t - t0 - el.querySelectorAll('.w').length * step) / 0.25);
 }}
-{(FILL_JS if v.get("type") == "fill" else ZOOM_JS) if zoom else ''}
+{(FILL_JS if v.get("type") == "fill" else ZOOM_JS) if zoom else (RACE_JS if v.get("type") == "race" else '')}
 window.seek = function (t) {{
   // légendes : chacune visible de son t jusqu'au t de la suivante (fondu de 0,2 s)
   caps.forEach((el, i) => {{
@@ -467,6 +552,7 @@ window.seek = function (t) {{
   document.getElementById('legend').style.opacity = 1 - out;
   if (v.type === 'zoom') {{ zoomSeek(t); const zl = document.getElementById('zl'); zl.style.opacity = 1 - out; }}
   if (v.type === 'fill') fillSeek(t);
+  if (v.type === 'race') raceSeek(t);
   // compteurs dans les titres (« {{n}} »)
   caps.forEach((el, i) => {{ const c = D.captions[i].count, n = el.querySelector('.cnt'); if (!c || !n) return;
     let val = c.step ? Math.min(c.to, c.from + Math.floor(Math.max(0, t - c.t0) / c.step))

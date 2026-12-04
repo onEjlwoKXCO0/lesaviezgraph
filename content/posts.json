@@ -1385,7 +1385,60 @@
       ],
       "caption": "Sur Vénus, un jour dure plus longtemps qu'une année. 🪐\n\nVénus met environ 243 jours terrestres à faire un tour sur elle-même, mais seulement 225 jours à faire le tour du Soleil (NASA).\n\nPetite nuance : comme elle tourne à l'envers, le Soleil s'y lève tous les 117 jours environ. D'un lever de Soleil au suivant, c'est donc plus court qu'une année.\n\n👉 Tu fêterais combien d'anniversaires par « jour » sur Vénus ?\n📩 Envoie ça à quelqu'un qui trouve que les lundis durent une éternité.\n\nSources : NASA Space Place · NASA Science\n\n#lesaviezvous #espace #funfact #infographie #venus",
       "alt_text": "Infographie : sur Vénus, un tour sur elle-même dure 243 jours terrestres, plus qu'un tour du Soleil (225 jours). Comme elle tourne à l'envers, le Soleil s'y lève tous les 117 jours environ.",
-      "publish_at": "2026-12-06T20:30:00+01:00"
+      "publish_at": "2026-12-04T19:00:00+01:00",
+      "anim": {
+        "duration": 17.4,
+        "visual": {
+          "type": "race",
+          "rows": [
+            {
+              "label": "1 tour du Soleil (1 an)",
+              "value": 225
+            },
+            {
+              "label": "1 tour sur elle-même (1 jour)",
+              "value": 243
+            }
+          ],
+          "times": {
+            "run": [
+              0.3,
+              6.0,
+              7.8
+            ],
+            "twist": 10.0
+          }
+        },
+        "captions": [
+          {
+            "t": 0,
+            "text": "Sur Vénus, | *1 jour > 1 an*"
+          },
+          {
+            "t": 1.6,
+            "text": "La course : le jour contre l'année"
+          },
+          {
+            "t": 6.0,
+            "text": "L'année a fini : *225 jours*"
+          },
+          {
+            "t": 7.6,
+            "text": "Le jour, lui, dure *243 jours*"
+          },
+          {
+            "t": 10.0,
+            "text": "Elle tourne à l'envers : | le Soleil se lève à l'*ouest*"
+          }
+        ],
+        "cta": {
+          "t": 14.2,
+          "text": "Envoie ça à quelqu'un qui trouve que les *lundis* durent une éternité.",
+          "step": 0.14
+        },
+        "sources": "NASA Space Place · NASA Science"
+      },
+      "caption_tiktok": "Sur Vénus, un jour dure plus longtemps qu'une année 🪐 Astronomie et culture générale en graphique.\n\nUn tour sur elle-même : environ 243 jours terrestres. Un tour du Soleil : 225 jours. Et comme elle tourne à l'envers, le Soleil s'y lève à l'ouest… et seulement tous les 117 jours environ.\n\n👉 Tu fêterais combien d'anniversaires en un seul jour sur Vénus ?\n\nSources : NASA Space Place · NASA Science\n\n#culturegenerale #apprendresurtiktok #espace #astronomie #venus #science"
     }
   ]
 }
