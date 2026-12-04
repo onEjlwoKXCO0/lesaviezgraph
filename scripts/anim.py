@@ -342,7 +342,7 @@ body.z #vis{left:0;top:0;width:1080px;height:1920px}
 .rrow.acc .rf{background:#FF4F1F}
 .rrow.acc .rv{color:#FF4F1F}
 .rv .ok{font-style:normal;opacity:0;font-family:Inter;font-weight:600;font-size:40px}
-#gap{position:absolute;left:120px;width:780px;top:1460px;font-family:Archivo;font-weight:900;font-size:120px;letter-spacing:-.04em;color:#FF4F1F;text-align:right;opacity:0}
+#gap{position:absolute;left:120px;width:780px;top:1470px;font-family:Archivo;font-weight:900;font-size:96px;letter-spacing:-.04em;color:#FF4F1F;text-align:right;opacity:0}
 """
 
 RACE_JS = r"""
@@ -368,7 +368,7 @@ function raceSeek(t) {
     r.el.classList.toggle('acc', p >= 1 && r.value === maxV);
   });
   const gap = document.getElementById('gap'), tw0 = RT.twist;
-  gap.textContent = '+' + (maxV - minV) + ' jours';
+  gap.textContent = (maxV - minV) + ' jours de plus';
   gap.style.opacity = clamp((t - RT.run[2] - 0.1) / 0.3) * (1 - 0.75 * clamp((t - tw0 - 0.9) / 0.4));
   gap.style.transform = `scale(${1 + 0.08 * Math.sin(Math.PI * clamp((t - RT.run[2] - 0.1) / 0.4))})`;
   // planète : rotation lente, puis à l'envers (le sens est montré par la flèche)
