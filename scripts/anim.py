@@ -20,7 +20,8 @@ Champ `anim` (exemple : post 011) :
                  {"t": 3.0, "text": "*645 Luxembourg* tiennent dans le Québec.", "sub": "En superficie."}],
     "cta": {"t": 9.4, "target": "qui habite au Québec… ou au *Luxembourg*."}
   }
-Types de visuel : "grid" (1 carré = 1 unité, se remplit), "count" (un grand compteur seul),
+Types de visuel : "grid" (1 carré = 1 unité, se remplit ; option "path": [[t, carrés], …] pour remplir par étapes
+au lieu de "fill", et "counter_mult" pour afficher carrés × N au compteur, ex. 006 : 1 carré = 1 an = 1 607 h), "count" (un grand compteur seul),
 "zoom" (zoom arrière sur des cartes à la même échelle, emboîtées, avec un compteur dans l'unité choisie) :
     "visual": {"type": "zoom", "unit": "Luxembourg",
                "steps": [{"t": 0, "shape": "lux", "name": "Luxembourg", "area": "2 586 km²", "value": 1},
@@ -469,6 +470,8 @@ def build_html(post: dict) -> str:
     libs = (f'<script src="{js}/d3-array.min.js"></script><script src="{js}/d3-geo.min.js"></script>'
             f'<script src="{(ROOT / "assets/map/zoom-shapes.js").as_uri()}"></script>') if zoom else ""
     zcss = ZOOM_CSS if zoom else ""
+    if v.get("top"):   # position verticale du visuel (grid/count), si les titres sont longs
+        zcss += f"#vis{{top:{int(v['top'])}px}}"
     if v.get("type") == "fill":
         zcss += FILL_CSS
     if v.get("type") == "race":
@@ -559,13 +562,17 @@ window.seek = function (t) {{
                      : c.from + (c.to - c.from) * ease((t - c.t0) / (c.t1 - c.t0));
     n.textContent = fmt(Math.max(c.from, val)); }});
   if (v.type === 'grid') {{
-    const [f0, f1] = v.fill, p = clamp((t - f0) / (f1 - f0));
-    const shown = Math.max(1, p * v.n);
+    let shown;
+    if (v.path) {{ // [[t, carrés], …] : remplissage par étapes (ex. 006 : 1 an, puis 42 ans)
+      const P = v.path; shown = P[P.length - 1][1];
+      for (let k = 1; k < P.length; k++) if (t < P[k][0]) {{
+        shown = P[k - 1][1] + (P[k][1] - P[k - 1][1]) * clamp((t - P[k - 1][0]) / (P[k][0] - P[k - 1][0])); break; }}
+    }} else {{ const [f0, f1] = v.fill, p = clamp((t - f0) / (f1 - f0)); shown = Math.max(1, p * v.n); }}
     cells.forEach((c, k) => {{
       const o = clamp(shown - k, 0, 1);
       c.style.opacity = o; c.style.transform = `scale(${{0.2 + 0.8 * o}})`;
     }});
-    document.getElementById('cn').textContent = fmt(Math.min(v.n, Math.ceil(shown)));
+    document.getElementById('cn').textContent = v.counter_mult ? fmt(Math.min(v.n, shown) * v.counter_mult) : fmt(Math.min(v.n, Math.ceil(shown)));
   }} else if (v.type === 'count') {{
     const [f0, f1] = v.fill, p = ease((t - f0) / (f1 - f0));
     document.getElementById('cn').textContent = fmt(v.n * p);

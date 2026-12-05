@@ -504,7 +504,7 @@
       "series": "vie",
       "status": "ready",
       "verified": "01/12/2026",
-      "share_trigger": "Identification : envoyer à un collègue",
+      "share_trigger": "Identification (collègue). TEST 05/12 : accroche en question « recherchable » (variable unique vs 011/015 animés). Objectifs 72 h TikTok : ≥ 300 vues, temps moyen ≥ 7 s, ≥ 8 % jusqu'au bout, ≥ 1 partage, ≥ 1 abonné. IG Reel : ≥ 100 vues.",
       "sources": [
         {
           "label": "INSEE, « Durée légale du travail » (1 607 h par an)",
@@ -518,8 +518,8 @@
       "slides": [
         {
           "type": "hook",
-          "headline": "Tu passeras environ *67 500 heures* de ta vie au travail.",
-          "sub": "Soit 7 ans et 8 mois sans dormir ni t'arrêter.",
+          "headline": "42 ans de travail, ça fait combien d'*heures* ?",
+          "sub": "Réponse : 7 ans et 8 mois, jour et nuit.",
           "image": {
             "src": "assets/images/src/bureaux-nuit.jpg",
             "top": 130,
@@ -562,9 +562,70 @@
           "type": "sources"
         }
       ],
-      "caption": "Tu passeras environ 67 500 heures de ta vie au travail. ⏳\n\nLe calcul : 1 607 heures par an (la durée légale d'un temps plein en France) × 42 ans de carrière. Mis bout à bout, ça fait 7 ans et 8 mois sans dormir ni t'arrêter, et environ 28 % de tes heures éveillées.\n\nLe chiffre de 90 000 heures qui circule ? Il vient des États-Unis, où on compte 40 h par semaine.\n\n👉 Tu en es à combien d'heures, toi ?\n📩 Envoie ça à un collègue qui compte déjà les jours jusqu'aux vacances.\n\nSources : INSEE · Vie publique\n\n#lesaviezvous #travail #funfact #infographie #tavieenchiffres",
+      "caption": "42 ans de travail, ça fait combien d'heures ? ⏳\n\nLe calcul : 1 607 heures par an (la durée légale d'un temps plein en France, INSEE) × 42 ans de carrière = 67 494 heures. Mis bout à bout, ça fait 7 ans et 8 mois, jour et nuit, sans pause.\n\nLe chiffre de 90 000 heures qui circule ? Il vient des États-Unis, où on compte 40 h par semaine.\n\n👉 Tu en es à combien d'années, toi ?\n📩 Envoie ça à un collègue qui compte déjà les jours jusqu'aux vacances.\n\nSources : INSEE · Vie publique\n\n#lesaviezvous #travail #funfact #infographie #tavieenchiffres",
       "alt_text": "Infographie : 1 607 heures par an pendant 42 ans font environ 67 500 heures au travail, soit 18 % de toutes les heures de la période et 28 % des heures éveillées.",
-      "publish_at": "2026-12-07T19:00:00+01:00"
+      "publish_at": "2026-12-05T20:30:00+01:00",
+      "anim": {
+        "duration": 28.5,
+        "word_step": 0.34,
+        "visual": {
+          "type": "grid",
+          "n": 42,
+          "cols": 12,
+          "top": 770,
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              3.0,
+              1
+            ],
+            [
+              8.6,
+              1
+            ],
+            [
+              12.6,
+              42
+            ]
+          ],
+          "counter_mult": 1607,
+          "counter_suffix": "heures",
+          "legend": "1 carré = 1 an à temps plein (1 607 h)"
+        },
+        "captions": [
+          {
+            "t": 0,
+            "text": "42 ans de travail, ça fait combien d'*heures* ?"
+          },
+          {
+            "t": 3.0,
+            "text": "Un an à temps plein en France : *1 607 heures*.",
+            "sub": "La durée légale (INSEE)."
+          },
+          {
+            "t": 8.6,
+            "text": "Et sur 42 ans de carrière ?"
+          },
+          {
+            "t": 13.0,
+            "text": "*67 494 heures* de ta vie."
+          },
+          {
+            "t": 16.8,
+            "text": "Soit *7 ans et 8 mois*, jour et nuit, sans pause."
+          }
+        ],
+        "cta": {
+          "t": 22.4,
+          "target": "qui compte déjà les jours jusqu'aux *vacances*.",
+          "step": 0.18
+        },
+        "sources": "INSEE · Vie publique"
+      },
+      "caption_tiktok": "42 ans de travail = combien d'heures dans une vie ? ⏳ 1 607 h par an (durée légale d'un temps plein en France, INSEE) × 42 ans = 67 494 heures, soit 7 ans et 8 mois non-stop. Tu en es à combien d'années ? 👇 Sources : INSEE, Vie publique\n#heuresdetravail #travail #culturegenerale #lesaviezvous #funfacts #france"
     },
     {
       "id": "007",
