@@ -345,8 +345,8 @@
       "id": "004",
       "pillar": "corps",
       "status": "ready",
-      "publish_at": "2026-12-17T18:30:00+01:00",
-      "share_trigger": "Relatable + taquiner un ami ('t'as trop réfléchi ?')",
+      "publish_at": "2026-12-08T19:00:00+01:00",
+      "share_trigger": "TEST voix off (1/3) : voix de l'utilisateur lisant le texte à l'écran. Objectifs 72 h : TikTok moyen ≥ 9 s (+2 s vs sans voix), vues ≥ 1,3× la médiane des 3 vidéos question ; IG Reel ≥ 150 ; FB Reel ≥ 100.",
       "sources": [
         {
           "label": "Raichle & Gusnard, « Appraising the brain's energy budget », PNAS (2002)",
@@ -397,8 +397,69 @@
           "type": "sources"
         }
       ],
-      "caption": "Ton cerveau pèse environ 2 % de ton corps, mais il consomme environ 20 % de ton énergie. 🧠\n\nEt il la consomme même au repos : selon le neuroscientifique Marcus Raichle, une tâche exigeante n'ajoute souvent que moins de 5 % à cette dépense de base.\n\nDonc non, réfléchir très fort ne remplace pas la salle de sport. 😅\n\n👉 Tu l'aurais estimé à combien ?\n📩 Envoie ça à quelqu'un qui dit avoir trop réfléchi aujourd'hui.\n\nSources : Raichle & Gusnard, PNAS (2002) · Raichle, J. Neurosci. (2009)\n\n#lesaviezvous #cerveau #funfact #infographie #science",
-      "alt_text": "Deux grilles de 100 cases : 2 cases colorées pour le poids du cerveau (2 % du corps), 20 cases pour sa consommation d'énergie (20 %)."
+      "caption": "Combien d'énergie ton cerveau consomme-t-il ? 🧠 Environ 20 %, pour 2 % du poids de ton corps.\n\nEt il la consomme même au repos : selon le neuroscientifique Marcus Raichle, une tâche exigeante n'ajoute souvent que moins de 5 % à cette dépense de base.\n\nDonc non, réfléchir très fort ne remplace pas la salle de sport. 😅\n\n👉 Tu l'aurais estimé à combien ?\n📩 Envoie ça à quelqu'un qui dit avoir trop réfléchi aujourd'hui.\n\nSources : Raichle & Gusnard, PNAS (2002) · Raichle, J. Neurosci. (2009)\n\n#lesaviezvous #cerveau #funfact #infographie #science",
+      "alt_text": "Deux grilles de 100 cases : 2 cases colorées pour le poids du cerveau (2 % du corps), 20 cases pour sa consommation d'énergie (20 %).",
+      "anim": {
+        "duration": 26.5,
+        "word_step": 0.34,
+        "visual": {
+          "type": "grid",
+          "n": 100,
+          "cols": 20,
+          "top": 780,
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              3.0,
+              2
+            ],
+            [
+              8.8,
+              2
+            ],
+            [
+              11.2,
+              20
+            ]
+          ],
+          "counter_suffix": "%",
+          "legend": "1 carré = 1 % (sur 100)",
+          "ghost": true
+        },
+        "captions": [
+          {
+            "t": 0,
+            "text": "Combien d'énergie ton cerveau consomme-t-il ?"
+          },
+          {
+            "t": 3.0,
+            "text": "Il pèse environ *2 %* de ton corps."
+          },
+          {
+            "t": 7.4,
+            "text": "Mais il consomme environ *20 %* de ton énergie."
+          },
+          {
+            "t": 12.4,
+            "text": "*10 fois plus* que son poids."
+          },
+          {
+            "t": 16.2,
+            "text": "Et ça, *même au repos*.",
+            "sub": "Une tâche difficile n'ajoute souvent que quelques pourcents."
+          }
+        ],
+        "cta": {
+          "t": 20.4,
+          "step": 0.18,
+          "target": "qui dit avoir *trop réfléchi* aujourd'hui."
+        },
+        "sources": "Raichle & Gusnard, PNAS · Raichle, J. Neurosci."
+      },
+      "caption_tiktok": "Combien d'énergie ton cerveau consomme-t-il ? 🧠 Environ 20 % de ton énergie, pour 2 % de ton poids. Et même au repos : réfléchir fort n'ajoute que quelques pourcents. Tu l'aurais estimé à combien ? 👇 Sources : Raichle & Gusnard (PNAS), Raichle (J. Neurosci.)\n#cerveau #corpshumain #science #culturegenerale #lesaviezvous #funfacts"
     },
     {
       "id": "005",
@@ -707,7 +768,7 @@
       "series": "vie",
       "status": "ready",
       "verified": "01/12/2026",
-      "share_trigger": "Émerveillement sur soi",
+      "share_trigger": "TEST accroche-question (2/3). Objectifs 72 h TikTok : ≥ 300 vues, moyen ≥ 7 s, ≥ 8 % au bout, ≥ 1 partage, ≥ 1 abonné ; IG Reel ≥ 100 vues ; FB Reel ≥ 80.",
       "sources": [
         {
           "label": "Cleveland Clinic, « 25 Amazing Facts About Your Heart »",
@@ -774,9 +835,82 @@
           "type": "sources"
         }
       ],
-      "caption": "Ton cœur bat environ 100 000 fois par jour. ❤️\n\nAu repos, le cœur d'un adulte bat entre 60 et 100 fois par minute (American Heart Association). À 70 battements par minute, ça fait environ 100 000 battements par jour, et près de 37 millions par an, sans une seule pause.\n\nEt chez les personnes très sportives, il peut descendre autour de 40 au repos.\n\n👉 Tu viens de vérifier ton pouls, avoue.\n📩 Envoie ça à quelqu'un dont le cœur s'emballe dès qu'il te voit.\n\nSources : Cleveland Clinic · American Heart Association\n\n#lesaviezvous #corpshumain #funfact #infographie #coeur",
+      "caption": "Combien de fois ton cœur bat-il par jour ? ❤️ Environ 100 000.\n\nAu repos, le cœur d'un adulte bat entre 60 et 100 fois par minute (American Heart Association). À 70 battements par minute, ça fait environ 100 000 battements par jour, et près de 37 millions par an, sans une seule pause.\n\nEt chez les personnes très sportives, il peut descendre autour de 40 au repos.\n\n👉 Tu viens de vérifier ton pouls, avoue.\n📩 Envoie ça à quelqu'un dont le cœur s'emballe dès qu'il te voit.\n\nSources : Cleveland Clinic · American Heart Association\n\n#lesaviezvous #corpshumain #funfact #infographie #coeur",
       "alt_text": "Infographie : le cœur bat environ 100 000 fois par jour (à 70 battements par minute), soit environ 37 millions de fois par an. Entre 60 et 100 battements par minute, cela va de 86 400 à 144 000 battements par jour.",
-      "publish_at": "2026-12-10T18:30:00+01:00"
+      "publish_at": "2026-12-06T19:00:00+01:00",
+      "anim": {
+        "duration": 28.5,
+        "word_step": 0.34,
+        "visual": {
+          "type": "grid",
+          "n": 101,
+          "cols": 16,
+          "top": 700,
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              3.4,
+              0.07
+            ],
+            [
+              8.0,
+              0.07
+            ],
+            [
+              9.6,
+              4.2
+            ],
+            [
+              11.2,
+              4.2
+            ],
+            [
+              15.0,
+              100.8
+            ]
+          ],
+          "counter_mult": 1000,
+          "counter_suffix": "battements",
+          "legend": "1 carré = 1 000 battements"
+        },
+        "captions": [
+          {
+            "t": 0,
+            "text": "Combien de fois ton cœur bat-il par *jour* ?"
+          },
+          {
+            "t": 3.4,
+            "text": "Au repos : environ *70 battements* par minute.",
+            "sub": "Entre 60 et 100, c'est normal (American Heart Association)."
+          },
+          {
+            "t": 8.0,
+            "text": "En une heure ? *4 200*."
+          },
+          {
+            "t": 11.2,
+            "text": "En une journée ?"
+          },
+          {
+            "t": 15.2,
+            "text": "Environ *100 000 battements*, sans une seule pause."
+          },
+          {
+            "t": 19.4,
+            "text": "Et en un an : *37 millions*."
+          }
+        ],
+        "cta": {
+          "t": 23.0,
+          "step": 0.18,
+          "target": "dont le cœur s'emballe dès qu'il *te voit*."
+        },
+        "sources": "American Heart Association · Cleveland Clinic"
+      },
+      "caption_tiktok": "Combien de fois ton cœur bat-il par jour ? ❤️ Au repos, 60 à 100 battements par minute (American Heart Association). À 70, ça fait environ 100 000 par jour et 37 millions par an. Tu viens de prendre ton pouls, avoue 👇 Sources : AHA, Cleveland Clinic\n#coeur #corpshumain #culturegenerale #lesaviezvous #funfacts #science"
     },
     {
       "id": "009",
@@ -844,7 +978,7 @@
       ],
       "caption": "MYTHO OU PAS ? Les bananes sont radioactives. 🍌\n\nRéponse : VRAI. Elles contiennent du potassium, dont une infime partie (0,012 %) est radioactive. Mais une banane ne délivre qu'environ 0,1 microsievert, et ton corps élimine l'excédent de potassium : rien ne s'accumule.\n\nPour égaler la radioactivité que tu reçois en moyenne chaque jour en France, il faudrait en manger environ 120.\n\n👉 Tu avais voté quoi ? Dis-le en commentaire.\n📩 Envoie ça à quelqu'un qui mange 3 bananes par jour.\n\nSources : EPA · McGill OSS · IRSN\n\n#mythooupas #funfact #lesaviezvous #science #infographie",
       "alt_text": "Question « Mytho ou pas ? » : les bananes sont-elles radioactives ? Réponse : vrai, légèrement, à cause du potassium 40, mais sans danger. Il faudrait environ 120 bananes pour égaler la dose moyenne reçue chaque jour en France.",
-      "publish_at": "2026-12-08T19:00:00+01:00"
+      "publish_at": "2026-12-18T19:00:00+01:00"
     },
     {
       "id": "010",
@@ -852,7 +986,7 @@
       "series": null,
       "status": "ready",
       "verified": "01/12/2026",
-      "share_trigger": "Défi : tester dans son groupe WhatsApp",
+      "share_trigger": "TEST accroche-question (3/3). Objectifs 72 h : TikTok ≥ 300 vues, moyen ≥ 7 s, ≥ 8 % au bout, ≥ 2 commentaires ; IG Reel ≥ 100 ; FB Reel ≥ 80.",
       "sources": [
         {
           "label": "Australia's Chief Scientist, « The birthday problem »",
@@ -926,9 +1060,73 @@
           "type": "sources"
         }
       ],
-      "caption": "À 23 personnes, il y a plus d'une chance sur deux que deux aient le même anniversaire. 🎂\n\nC'est le « paradoxe des anniversaires » : 50,7 % à 23 personnes, 89 % à 40, 99,9 % à 70. Ça paraît faux parce qu'on pense « quelqu'un né le même jour que moi », alors qu'on compare toutes les paires : à 23, il y en a déjà 253.\n\nPetit défi : vérifiez dans votre groupe.\n\n👉 Il y a deux anniversaires identiques dans ta classe, ton équipe, ta famille ?\n📩 Envoie ça dans un groupe de plus de 23 personnes.\n\nSources : Australia's Chief Scientist · Harvey Mudd College\n\n#lesaviezvous #maths #funfact #infographie #paradoxe",
+      "caption": "Deux anniversaires le même jour : il faut combien de personnes ? 🎂 Réponse : 23 pour une chance sur deux.\n\nC'est le « paradoxe des anniversaires » : 50,7 % à 23 personnes, 89 % à 40, 99,9 % à 70. Ça paraît faux parce qu'on pense « quelqu'un né le même jour que moi », alors qu'on compare toutes les paires : à 23, il y en a déjà 253.\n\nPetit défi : vérifiez dans votre groupe.\n\n👉 Il y a deux anniversaires identiques dans ta classe, ton équipe, ta famille ?\n📩 Envoie ça dans un groupe de plus de 23 personnes.\n\nSources : Australia's Chief Scientist · Harvey Mudd College\n\n#lesaviezvous #maths #funfact #infographie #paradoxe",
       "alt_text": "Graphique : probabilité qu'au moins deux personnes aient le même anniversaire, 12 % à 10 personnes, 50,7 % à 23, 89 % à 40 et 99,9 % à 70. À 23 personnes, il y a 253 paires possibles.",
-      "publish_at": "2026-12-13T20:30:00+01:00"
+      "publish_at": "2026-12-07T19:00:00+01:00",
+      "anim": {
+        "duration": 28.5,
+        "word_step": 0.34,
+        "visual": {
+          "type": "grid",
+          "n": 23,
+          "cols": 8,
+          "top": 730,
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              3.6,
+              4
+            ],
+            [
+              11.4,
+              4
+            ],
+            [
+              14.2,
+              23
+            ]
+          ],
+          "counter_suffix": "personnes",
+          "legend": "1 carré = 1 personne"
+        },
+        "captions": [
+          {
+            "t": 0,
+            "text": "Deux anniversaires le même jour : il faut *combien* de personnes ?"
+          },
+          {
+            "t": 5.4,
+            "text": "Pour avoir *une chance sur deux*…"
+          },
+          {
+            "t": 8.6,
+            "text": "On pense souvent *183*. La moitié de 365."
+          },
+          {
+            "t": 11.4,
+            "text": "La réponse : *23 personnes*.",
+            "sub": "50,7 % de chances."
+          },
+          {
+            "t": 16.2,
+            "text": "À 23, il y a déjà *253 paires* à comparer."
+          },
+          {
+            "t": 21.0,
+            "text": "Et à 70 : *99,9 %*."
+          }
+        ],
+        "cta": {
+          "t": 24.0,
+          "step": 0.18,
+          "text": "Envoie ça dans un groupe de plus de *23 personnes*."
+        },
+        "sources": "Australia's Chief Scientist · Harvey Mudd College"
+      },
+      "caption_tiktok": "Il faut combien de personnes pour que deux aient le même anniversaire ? 🎂 23 suffisent pour une chance sur deux (50,7 %), et 70 pour 99,9 %. Le paradoxe des anniversaires : à 23, il y a déjà 253 paires. Vérifie dans ton groupe 👇 Sources : Australia's Chief Scientist, Harvey Mudd College\n#paradoxedesanniversaires #maths #culturegenerale #lesaviezvous #funfacts #probabilites"
     },
     {
       "id": "011",

@@ -21,7 +21,7 @@ Champ `anim` (exemple : post 011) :
     "cta": {"t": 9.4, "target": "qui habite au Québec… ou au *Luxembourg*."}
   }
 Types de visuel : "grid" (1 carré = 1 unité, se remplit ; option "path": [[t, carrés], …] pour remplir par étapes
-au lieu de "fill", et "counter_mult" pour afficher carrés × N au compteur, ex. 006 : 1 carré = 1 an = 1 607 h), "count" (un grand compteur seul),
+au lieu de "fill", "ghost": true pour afficher les carrés vides, et "counter_mult" pour afficher carrés × N au compteur, ex. 006 : 1 carré = 1 an = 1 607 h), "count" (un grand compteur seul),
 "zoom" (zoom arrière sur des cartes à la même échelle, emboîtées, avec un compteur dans l'unité choisie) :
     "visual": {"type": "zoom", "unit": "Luxembourg",
                "steps": [{"t": 0, "shape": "lux", "name": "Luxembourg", "area": "2 586 km²", "value": 1},
@@ -441,6 +441,8 @@ def build_html(post: dict) -> str:
         sq = cell - 3
         cells = "".join(f'<i style="left:{(k % cols) * cell}px;top:{(k // cols) * cell}px;width:{sq}px;height:{sq}px"></i>' for k in range(n))
         rows = -(-n // cols)
+        if v.get("ghost"):   # carrés vides en fond (ex. « sur 100 ») : l'unité de comparaison reste visible
+            cells = "".join(f'<i class="g" style="left:{(k % cols) * cell}px;top:{(k // cols) * cell}px;width:{sq}px;height:{sq}px"></i>' for k in range(n)) + cells
         visual = f'<div id="grid" style="width:{cols * cell}px;height:{rows * cell}px">{cells}</div>'
     if v.get("type") == "race":
         img = (ROOT / v.get("image", "assets/images/anim/venus-disc.png")).as_uri()
@@ -498,7 +500,7 @@ h1{{font-family:Archivo;font-weight:900;font-size:78px;line-height:1.04;letter-s
 .w{{opacity:0;display:inline-block}}
 .sub{{margin-top:22px;font-size:34px;line-height:1.3;color:{C['muted']};font-weight:600}}
 #vis{{position:absolute;left:{SAFE['x0']}px;top:680px;width:{SAFE['x1'] - SAFE['x0']}px;transform-origin:50% 50%}}
-#grid{{position:relative}} #grid i{{position:absolute;background:{C['accent']};border-radius:3px;opacity:0;transform:scale(.2)}}
+#grid{{position:relative}} #grid i{{position:absolute;background:{C['accent']};border-radius:3px;opacity:0;transform:scale(.2)}} #grid i.g{{background:{C['line']};opacity:.55;transform:none}}
 .legend{{position:absolute;left:{SAFE['x0']}px;top:1074px;font-size:24px;color:{C['muted']};font-weight:600}}
 .counter{{position:absolute;left:{SAFE['x0']}px;top:1128px;display:flex;align-items:baseline;gap:18px}}
 .counter .n{{font-family:Archivo;font-weight:900;font-size:104px;line-height:1;color:{C['accent']};letter-spacing:-.03em;font-variant-numeric:tabular-nums}}
@@ -527,7 +529,7 @@ const D = {data};
 const clamp = (x, a=0, b=1) => Math.max(a, Math.min(b, x));
 const ease = x => 1 - Math.pow(1 - clamp(x), 3);
 const fmt = n => String(Math.round(n)).replace(/\\B(?=(\\d{{3}})+(?!\\d))/g, '\\u202f');
-const caps = [...document.querySelectorAll('.cap')], cells = [...document.querySelectorAll('#grid i')];
+const caps = [...document.querySelectorAll('.cap')], cells = [...document.querySelectorAll('#grid i:not(.g)')];
 const ctaT = D.cta ? D.cta.t : 1e9;
 function reveal(el, t0, t, instant, step) {{
   step = step || D.step;
