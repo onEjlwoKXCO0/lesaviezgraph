@@ -52,7 +52,7 @@ Prioriser les sons qui montent et qui collent à la niche. **Vérifier disponibi
 - Y a-t-il une raison naturelle de partager ou de commenter ?
 
 Proposer plusieurs variantes d'accroche. **Pas de putaclic trompeur**, ni de promesse que le contenu ne tient pas. Règles déjà validées par l'utilisateur (journal) :
-- scénario écrit validé **avant** toute vidéo ;
+- scénario écrit **avant** toute vidéo, avec sa stratégie (ce qu'on teste, pourquoi) et des **objectifs chiffrés à 72 h** ; depuis le 05/12, **Claude tranche lui-même** (format, scénario, plateforme) selon ce qui est le mieux pour la chaîne, sans attendre de validation, mais jamais à l'aveugle ;
 - français naturel ;
 - chaque phrase en lien logique avec le fait ;
 - le titre suit ce qu'on montre ;
