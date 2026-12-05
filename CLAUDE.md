@@ -88,6 +88,8 @@ Proposer plusieurs variantes d'accroche. **Pas de putaclic trompeur**, ni de pro
 10. Apprendre de nos vrais résultats.
 11. Ne jamais dire qu'une chose est faite sans l'avoir exécutée et vérifiée.
 
+**Sobriété en tokens (demande du 05/12/2026).** Être efficace : ne lire que les parties utiles d'un fichier (offset/limit, grep), ne pas relire ce qui est déjà connu, réponses courtes, pas de sous-agents sans raison. Quand le contexte se remplit : **d'abord enregistrer** les faits, décisions, chiffres et tâches en cours dans `claude/journal.md` (et la Sheet si besoin), **ensuite** laisser le contexte être compacté. Claude ne peut pas déclencher la compaction lui-même : il garde donc le journal à jour au fil de l'eau pour ne rien perdre.
+
 **Premier chantier : audit de croissance** (rien n'est reconstruit pendant l'audit).
 1. Comprendre l'infrastructure : automatisation, workflows, intégrations, données disponibles ; ce qui marche et ce qui peut s'améliorer.
 2. Auditer TikTok, Instagram et Facebook séparément : forces, faiblesses, opportunités, écarts.
