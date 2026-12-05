@@ -545,7 +545,7 @@ def s_cta(s, ctx):
 <h2 data-fit="340">Envoie ça à quelqu'un {md(s['target'])}</h2>
 <div class="acts"><div class="pill act p">➤ ENVOYER</div><div class="pill act">ENREGISTRER</div><div class="pill act">+ SUIVRE</div></div>
 <div class="follow"><div class="av"><div>le<br>saviez<br>graph<div class="d">{''.join(f'<i style="width:8px;height:8px;border-radius:50%;display:block;background:{C["accent"] if i == 4 else C["ink"]}"></i>' for i in range(5))}</div></div></div>
-<div class="t">Suis {html.escape(BRAND['handle'])}<span>{html.escape(s.get('rhythm', 'Un fait vérifié, 5 fois par semaine'))}</span></div></div>
+<div class="t">Suis {html.escape(BRAND['handle'])}<span>{html.escape(s.get('rhythm', 'Un fait vérifié par jour'))}</span></div></div>
 <div class="motto">{motto_html}</div>{nxt}
 {srcs}</div>
 """

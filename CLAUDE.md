@@ -88,6 +88,15 @@ Proposer plusieurs variantes d'accroche. **Pas de putaclic trompeur**, ni de pro
 10. Apprendre de nos vrais résultats.
 11. Ne jamais dire qu'une chose est faite sans l'avoir exécutée et vérifiée.
 
+**Standards professionnels (exigence du 05/12/2026 : « je ne devrais pas te faire cette remarque »).** Claude gère le profil, les légendes, les hashtags, la stratégie et l'exécution comme un professionnel : il repère et corrige les erreurs de base **avant** l'utilisateur. Avant qu'un post passe à l'heure de publication, il coche cette liste :
+1. Fait vérifié (2 sources, liens) et accroche honnête, en forme de question si c'est le test en cours.
+2. Vidéo animée prête (`anim`), rendue, regardée image par image ; légende et texte cohérents avec la vidéo.
+3. Légendes par plateforme : `caption_tiktok` (mots que les gens cherchent), `caption` (Instagram Reel) ; Facebook = légende Instagram **sans hashtags**.
+4. **Hashtags** : uniquement des mots que les gens cherchent vraiment (gros volume) ; **jamais de hashtag de marque, de série ou inventé** tant qu'il n'a pas de volume (ex. #tavieenchiffres : 2 publications) ; TikTok 4-6, Instagram 5 max, Facebook aucun ; en cas de doute sur le volume, on le retire.
+5. Heure : 19 h (heure de Paris), un seul post par créneau, rappel GitHub + filet de sécurité programmé.
+6. Texte du commentaire épinglé avec la source ; son recommandé (« à confirmer dans l'appli ») ; objectifs chiffrés à 72 h dans `share_trigger`.
+7. Profil (nom, bio) cohérent avec ce qu'on publie vraiment (pas de promesse de série qu'on ne tient pas).
+
 **Sobriété en tokens (demande du 05/12/2026).** Être efficace : ne lire que les parties utiles d'un fichier (offset/limit, grep), ne pas relire ce qui est déjà connu, réponses courtes, pas de sous-agents sans raison. Quand le contexte se remplit : **d'abord enregistrer** les faits, décisions, chiffres et tâches en cours dans `claude/journal.md` (et la Sheet si besoin), **ensuite** laisser le contexte être compacté. Claude ne peut pas déclencher la compaction lui-même : il garde donc le journal à jour au fil de l'eau pour ne rien perdre.
 
 **Premier chantier : audit de croissance** (rien n'est reconstruit pendant l'audit).
@@ -220,13 +229,15 @@ Toujours ciblé sur une personne précise, drôle ou affectueux : « qui pense q
 
 Sources : [courtes]
 
-#lesaviezvous #funfact #infographie #[pilier] #[sujet]   ← 5 max
+#lesaviezvous #culturegenerale #funfacts #[sujet] #[sujet]   ← 5 max, uniquement des mots recherchés (voir §0 « Standards » ; jamais de hashtag de pilier ou de série)
 ```
 Toujours remplir `alt_text` (accessibilité + compréhension du contenu par Instagram).
 
 ---
 
 ## 6. Formats & mix
+
+> **Mise à jour du 05/12/2026 (plan `claude/plan-20-jours.md`, prime sur ce tableau) :** une vidéo animée par jour à 19 h, la même partout. TikTok le jour J ; **Instagram en Reel** (carrousels en pause tant que le compte a moins de 100 abonnés : 0 portée mesurée) ; **Facebook en Reel** le lendemain matin, au nom de la Page, sans hashtags. Durée réelle ≈ 25-30 s (règle de lecture 0,34 s par mot), pas 10-15 s. Voix off de l'utilisateur testée à partir du 08/12. Robot des Reels (`reels.py`) : à mettre en pause (accord demandé le 05/12).
 
 | Format | Rôle | Fréquence (démarrage) | Automatisé ? |
 |---|---|---|---|
