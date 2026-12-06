@@ -1882,6 +1882,362 @@
         },
         "sources": "Santé publique France · Royal College of Psychiatrists"
       }
+    },
+    {
+      "id": "017",
+      "pillar": "echelle",
+      "series": "combien-de-france",
+      "status": "ready",
+      "verified": "06/12/2026",
+      "publish_at": "2026-12-11T19:00:00+01:00",
+      "share_trigger": "TEST série « Combien de France ? » (1/3) : format série numérotée + image 0 forte (vraie France posée sur la carte). Objectifs 72 h : TikTok ≥ 300 vues, ≥ 1 partage, ≥ 1 abonné, moyen ≥ 7 s ; IG Reel ≥ 150 ; FB Reel ≥ 150 avec ≥ 20 % de vues de 3 s.",
+      "pinned_comment": "✓ Sources : Statistics Greenland (2 166 086 km²) · Insee (France métropolitaine 543 940 km²) · Statbel (Belgique 30 690 km²) · CIA World Factbook (population)",
+      "sources": [
+        {
+          "label": "Insee via Observatoire des territoires, superficie de la France métropolitaine (543 940 km²)",
+          "url": "https://www.observatoire-des-territoires.gouv.fr/index.php/superficie-cadastrale"
+        },
+        {
+          "label": "Statbel, superficie de la Belgique 2025 (30 690 km²)",
+          "url": "https://statbel.fgov.be/en/themes/housing/land-use-according-land-register"
+        },
+        {
+          "label": "Statistics Greenland, Geography (superficie totale : 2 166 086 km²)",
+          "url": "https://stat.gl/publ/en/SA/201002/content/Geography.htm"
+        },
+        {
+          "label": "CIA World Factbook, Greenland (population : 57 751, estimation 2024)",
+          "url": "https://www.cia.gov/the-world-factbook/countries/greenland/summaries"
+        }
+      ],
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Combien de *France* dans le Groenland ?",
+          "sub": "Réponse : ≈ 4 France, et ≈ 71 Belgique."
+        },
+        {
+          "type": "bignum",
+          "kicker": "Le Groenland ≈",
+          "number": "4 France",
+          "label": "en surface."
+        },
+        {
+          "type": "bignum",
+          "kicker": "et",
+          "number": "71 Belgique",
+          "label": "en surface."
+        },
+        {
+          "type": "cta",
+          "target": "croit que le Groenland est *une petite île*."
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "caption": "Combien de France dans le Groenland ? 🧊 Environ 4.\n\nLe Groenland fait 2 166 086 km² (Statistics Greenland), la France métropolitaine 543 940 km² (Insee) : ça fait environ 4 France, ou 71 Belgique (30 690 km², Statbel). Pour moins de 60 000 habitants.\n\n👉 On fait quel pays dans la partie 2 ?\n📩 Envoie ça à un Belge.\n\nSources : Statistics Greenland · CIA World Factbook · Insee · Statbel\n\n#lesaviezvous #culturegenerale #funfacts #geographie #groenland",
+      "caption_tiktok": "Combien de France dans le Groenland ? 🧊 Environ 4 France, ou 71 Belgique, pour moins de 60 000 habitants. Partie 1 de « Combien de France ? ». Quel pays pour la partie 2 ? 👇 Sources : Statistics Greenland, Insee, Statbel\n#groenland #geographie #culturegenerale #lesaviezvous #funfacts",
+      "alt_text": "Carte de le groenland à plat avec la France à la même échelle, puis 4 carrés de la surface de la France et ≈ 71 carrés de la surface de la Belgique.",
+      "anim": {
+        "duration": 20.5,
+        "word_step": 0.34,
+        "visual": {
+          "type": "fit",
+          "host": "gre",
+          "n_fr": 4,
+          "n_be": 71,
+          "times": {
+            "fr": [
+              3.4,
+              0.5
+            ],
+            "be": [
+              7.0,
+              7.6,
+              9.6
+            ]
+          }
+        },
+        "captions": [
+          {
+            "t": 0,
+            "text": "Combien de *France* dans le Groenland ?",
+            "sub": "Combien de France ? · Partie 1"
+          },
+          {
+            "t": 3.4,
+            "text": "Le Groenland ≈ *{n} France*.",
+            "count": {
+              "t0": 3.4,
+              "step": 0.5,
+              "from": 1,
+              "to": 4
+            }
+          },
+          {
+            "t": 7.0,
+            "text": "Et ≈ *{n} Belgique*.",
+            "sub": "Envoie ça à un Belge.",
+            "count": {
+              "t0": 7.6,
+              "t1": 9.6,
+              "from": 1,
+              "to": 71
+            }
+          },
+          {
+            "t": 11.6,
+            "text": "Pour moins de *60 000 habitants*."
+          }
+        ],
+        "cta": {
+          "t": 15.4,
+          "text": "Envoie ça à quelqu'un qui croit que le Groenland est *une petite île*.",
+          "step": 0.14
+        },
+        "sources": "Insee · Statbel · Statistics Greenland · CIA World Factbook"
+      }
+    },
+    {
+      "id": "018",
+      "pillar": "echelle",
+      "series": "combien-de-france",
+      "status": "ready",
+      "verified": "06/12/2026",
+      "publish_at": "2026-12-12T19:00:00+01:00",
+      "share_trigger": "TEST série « Combien de France ? » (2/3) : format série numérotée + image 0 forte (vraie France posée sur la carte). Objectifs 72 h : TikTok ≥ 300 vues, ≥ 1 partage, ≥ 1 abonné, moyen ≥ 7 s ; IG Reel ≥ 150 ; FB Reel ≥ 150 avec ≥ 20 % de vues de 3 s.",
+      "pinned_comment": "✓ Sources : Geoscience Australia (7 688 287 km², 6e pays du monde) · Insee (543 940 km²) · Statbel (30 690 km²)",
+      "sources": [
+        {
+          "label": "Insee via Observatoire des territoires, superficie de la France métropolitaine (543 940 km²)",
+          "url": "https://www.observatoire-des-territoires.gouv.fr/index.php/superficie-cadastrale"
+        },
+        {
+          "label": "Statbel, superficie de la Belgique 2025 (30 690 km²)",
+          "url": "https://statbel.fgov.be/en/themes/housing/land-use-according-land-register"
+        },
+        {
+          "label": "Geoscience Australia, Australia's size compared (7 688 287 km², 6e pays du monde)",
+          "url": "https://www.ga.gov.au/scientific-topics/national-location-information/dimensions/australias-size-compared"
+        },
+        {
+          "label": "Geoscience Australia, Area of Australia – States and Territories",
+          "url": "https://www.ga.gov.au/scientific-topics/national-location-information/dimensions/area-of-australia-states-and-territories"
+        }
+      ],
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Combien de *France* dans l'Australie ?",
+          "sub": "Réponse : ≈ 14 France, et ≈ 250 Belgique."
+        },
+        {
+          "type": "bignum",
+          "kicker": "L'Australie ≈",
+          "number": "14 France",
+          "label": "en surface."
+        },
+        {
+          "type": "bignum",
+          "kicker": "et",
+          "number": "250 Belgique",
+          "label": "en surface."
+        },
+        {
+          "type": "cta",
+          "target": "veut faire *le tour de l'Australie* en une semaine."
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "caption": "Combien de France dans l'Australie ? 🦘 Environ 14.\n\nL'Australie fait 7 688 287 km² (Geoscience Australia), la France métropolitaine 543 940 km² (Insee) : environ 14 France, ou 250 Belgique (Statbel). Et ce n'est que le 6e plus grand pays du monde.\n\n👉 Tu aurais dit combien ?\n📩 Envoie ça à quelqu'un qui veut faire le tour de l'Australie en une semaine.\n\nSources : Geoscience Australia · Insee · Statbel\n\n#lesaviezvous #culturegenerale #funfacts #geographie #australie",
+      "caption_tiktok": "Combien de France dans l'Australie ? 🦘 Environ 14 France, ou 250 Belgique, et ce n'est que le 6e plus grand pays du monde. Partie 2 de « Combien de France ? ». Tu aurais dit combien ? 👇 Sources : Geoscience Australia, Insee, Statbel\n#australie #geographie #culturegenerale #lesaviezvous #funfacts",
+      "alt_text": "Carte de l'australie à plat avec la France à la même échelle, puis 14 carrés de la surface de la France et ≈ 250 carrés de la surface de la Belgique.",
+      "anim": {
+        "duration": 22.5,
+        "word_step": 0.34,
+        "visual": {
+          "type": "fit",
+          "host": "aus",
+          "n_fr": 14,
+          "n_be": 250,
+          "times": {
+            "fr": [
+              3.4,
+              0.2
+            ],
+            "be": [
+              7.2,
+              7.8,
+              10.0
+            ]
+          }
+        },
+        "captions": [
+          {
+            "t": 0,
+            "text": "Combien de *France* dans l'Australie ?",
+            "sub": "Combien de France ? · Partie 2"
+          },
+          {
+            "t": 3.2,
+            "text": "L'Australie ≈ *{n} France*.",
+            "count": {
+              "t0": 3.4,
+              "step": 0.2,
+              "from": 1,
+              "to": 14
+            }
+          },
+          {
+            "t": 7.2,
+            "text": "Et ≈ *{n} Belgique*.",
+            "sub": "Envoie ça à un Belge.",
+            "count": {
+              "t0": 7.8,
+              "t1": 10.0,
+              "from": 1,
+              "to": 250
+            }
+          },
+          {
+            "t": 11.8,
+            "text": "Et ce n'est que le *6e plus grand pays* du monde."
+          }
+        ],
+        "cta": {
+          "t": 17.2,
+          "text": "Envoie ça à quelqu'un qui veut faire *le tour de l'Australie* en une semaine.",
+          "step": 0.14
+        },
+        "sources": "Insee · Statbel · Geoscience Australia · Geoscience Australia"
+      }
+    },
+    {
+      "id": "019",
+      "pillar": "echelle",
+      "series": "combien-de-france",
+      "status": "ready",
+      "verified": "06/12/2026",
+      "publish_at": "2026-12-13T19:00:00+01:00",
+      "share_trigger": "TEST série « Combien de France ? » (3/3) : format série numérotée + image 0 forte (vraie France posée sur la carte). Objectifs 72 h : TikTok ≥ 300 vues, ≥ 1 partage, ≥ 1 abonné, moyen ≥ 7 s ; IG Reel ≥ 150 ; FB Reel ≥ 150 avec ≥ 20 % de vues de 3 s.",
+      "pinned_comment": "✓ Sources : U.S. Antarctic Program et Britannica (14 à 14,2 millions de km²) · Insee (543 940 km²) · Statbel (30 690 km²)",
+      "sources": [
+        {
+          "label": "Insee via Observatoire des territoires, superficie de la France métropolitaine (543 940 km²)",
+          "url": "https://www.observatoire-des-territoires.gouv.fr/index.php/superficie-cadastrale"
+        },
+        {
+          "label": "Statbel, superficie de la Belgique 2025 (30 690 km²)",
+          "url": "https://statbel.fgov.be/en/themes/housing/land-use-according-land-register"
+        },
+        {
+          "label": "Encyclopædia Britannica, Antarctica (environ 14,2 millions de km²)",
+          "url": "https://www.britannica.com/place/Antarctica"
+        },
+        {
+          "label": "U.S. Antarctic Program (NSF), Antarctic Basics (environ 14 millions de km² ; aucun pays ne possède l'Antarctique)",
+          "url": "https://www.usap.gov/USAPgov/travelAndDeployment/documents/ParticipantGuide-AntarcticBasics.pdf"
+        }
+      ],
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Combien de *France* dans l'Antarctique ?",
+          "sub": "Réponse : ≈ 26 France, et plus de 450 Belgique."
+        },
+        {
+          "type": "bignum",
+          "kicker": "L'Antarctique ≈",
+          "number": "26 France",
+          "label": "en surface."
+        },
+        {
+          "type": "bignum",
+          "kicker": "et plus de",
+          "number": "450 Belgique",
+          "label": "en surface."
+        },
+        {
+          "type": "cta",
+          "target": "pense que l'Antarctique, c'est *un petit bout de glace*."
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "caption": "Combien de France dans l'Antarctique ? 🐧 Environ 26.\n\nL'Antarctique fait environ 14 à 14,2 millions de km² (U.S. Antarctic Program, Britannica), la France métropolitaine 543 940 km² (Insee) : environ 26 France, ou plus de 450 Belgique (Statbel). Presque 2 fois l'Australie. Et aucun pays ne le possède.\n\n👉 Quel territoire pour la suite de la série ?\n📩 Envoie ça à quelqu'un qui pense que l'Antarctique, c'est un petit bout de glace.\n\nSources : Britannica · U.S. Antarctic Program · Insee · Statbel\n\n#lesaviezvous #culturegenerale #funfacts #geographie #antarctique",
+      "caption_tiktok": "Combien de France dans l'Antarctique ? 🐧 Environ 26 France, ou plus de 450 Belgique : presque 2 fois l'Australie, et aucun pays ne le possède. Partie 3 de « Combien de France ? ». Quel territoire pour la suite ? 👇 Sources : Britannica, U.S. Antarctic Program, Insee, Statbel\n#antarctique #geographie #culturegenerale #lesaviezvous #funfacts",
+      "alt_text": "Carte de l'antarctique à plat avec la France à la même échelle, puis 26 carrés de la surface de la France et plus de 450 carrés de la surface de la Belgique.",
+      "anim": {
+        "duration": 24.5,
+        "word_step": 0.34,
+        "visual": {
+          "type": "fit",
+          "host": "ant",
+          "n_fr": 26,
+          "n_be": 450,
+          "times": {
+            "fr": [
+              3.4,
+              0.11
+            ],
+            "be": [
+              7.4,
+              8.0,
+              10.2
+            ]
+          },
+          "center": [
+            -20,
+            -90
+          ]
+        },
+        "captions": [
+          {
+            "t": 0,
+            "text": "Combien de *France* dans l'Antarctique ?",
+            "sub": "Combien de France ? · Partie 3"
+          },
+          {
+            "t": 3.2,
+            "text": "L'Antarctique ≈ *{n} France*.",
+            "count": {
+              "t0": 3.4,
+              "step": 0.11,
+              "from": 1,
+              "to": 26
+            }
+          },
+          {
+            "t": 7.4,
+            "text": "Et plus de *{n} Belgique*.",
+            "sub": "Envoie ça à un Belge.",
+            "count": {
+              "t0": 8.0,
+              "t1": 10.2,
+              "from": 1,
+              "to": 450
+            }
+          },
+          {
+            "t": 12.0,
+            "text": "Presque *2 fois l'Australie*."
+          },
+          {
+            "t": 15.4,
+            "text": "Et il n'appartient à *aucun pays*."
+          }
+        ],
+        "cta": {
+          "t": 19.4,
+          "text": "Envoie ça à quelqu'un qui pense que l'Antarctique, c'est *un petit bout de glace*.",
+          "step": 0.14
+        },
+        "sources": "Insee · Statbel · Encyclopædia Britannica · U.S. Antarctic Program (NSF)"
+      }
     }
   ]
 }

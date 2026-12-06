@@ -20,7 +20,7 @@ Champ `anim` (exemple : post 011) :
                  {"t": 3.0, "text": "*645 Luxembourg* tiennent dans le Québec.", "sub": "En superficie."}],
     "cta": {"t": 9.4, "target": "qui habite au Québec… ou au *Luxembourg*."}
   }
-Types de visuel : "grid" (1 carré = 1 unité, se remplit ; option "path": [[t, carrés], …] pour remplir par étapes
+Types de visuel : "fit" (série « Combien de France ? » : host, n_fr, n_be, times{fr:[t0,pas],be:[t,c0,c1]}), "grid" (1 carré = 1 unité, se remplit ; option "path": [[t, carrés], …] pour remplir par étapes
 au lieu de "fill", "ghost": true pour afficher les carrés vides, et "counter_mult" pour afficher carrés × N au compteur, ex. 006 : 1 carré = 1 an = 1 607 h), "count" (un grand compteur seul),
 "zoom" (zoom arrière sur des cartes à la même échelle, emboîtées, avec un compteur dans l'unité choisie) :
     "visual": {"type": "zoom", "unit": "Luxembourg",
@@ -319,6 +319,73 @@ function fillSeek(t) {
 """
 
 
+FIT_JS = r"""
+// Visuel « fit » (série « Combien de France ? ») : un territoire à plat (projection équivalente), la vraie France
+// posée dessus dès l'image 0, puis N carrés « 1 France » et N carrés « 1 Belgique » (surface).
+const FV = D.visual, T = FV.times, NS = 'http://www.w3.org/2000/svg';
+const BOX = {x: 540, y: FV.cy || 1190, w: 940, h: FV.h || 820};
+const R = 6371.0088, HS = SHAPES[FV.host], hc = FV.center || d3.geoCentroid(HS);
+const gH = d3.geoPath(d3.geoAzimuthalEqualArea().rotate([-hc[0], -hc[1]]).scale(R).translate([0, 0]));
+const own = f => { const c = d3.geoCentroid(f); return d3.geoPath(d3.geoAzimuthalEqualArea().rotate([-c[0], -c[1]]).scale(R).translate([0, 0])); };
+const hD = gH(HS), hB = gH.bounds(HS), hC = gH.centroid(HS);
+const frP = own(SHAPES.fra), frD = frP(SHAPES.fra), frC = frP.centroid(SHAPES.fra), frB = frP.bounds(SHAPES.fra);
+const beP = own(SHAPES.bel), beD = beP(SHAPES.bel), beC = beP.centroid(SHAPES.bel), beB = beP.bounds(SHAPES.bel);
+const world = document.getElementById('world'), lab = document.getElementById('labels');
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); (parent || world).appendChild(e); return e; };
+const hw = hB[1][0] - hB[0][0], hh = hB[1][1] - hB[0][1];
+const RES = Math.max(2, Math.max(hw, hh) / 2500);
+const W0 = Math.ceil(hw / RES), H0 = Math.ceil(hh / RES);
+const cv = document.createElement('canvas'); cv.width = W0; cv.height = H0;
+const cx = cv.getContext('2d'); cx.setTransform(1 / RES, 0, 0, 1 / RES, -hB[0][0] / RES, -hB[0][1] / RES);
+cx.fill(new Path2D(hD)); const px = cx.getImageData(0, 0, W0, H0).data;
+const inside = (x, y) => { const i = Math.floor((y - hB[0][1]) / RES), j = Math.floor((x - hB[0][0]) / RES);
+  return i >= 0 && j >= 0 && i < H0 && j < W0 && px[(i * W0 + j) * 4 + 3] > 127; };
+// N carrés dont le centre tombe dans le territoire (taille trouvée par dichotomie ; s'il y en a trop, on garde les plus centraux)
+function gridN(N) {
+  const at = s => { const c = []; for (let y = hB[0][1] + s / 2; y < hB[1][1]; y += s) for (let x = hB[0][0] + s / 2; x < hB[1][0]; x += s) if (inside(x, y)) c.push([x, y, s]); return c; };
+  let lo = RES, hi = Math.max(hw, hh), best = at(lo);
+  for (let it = 0; it < 40; it++) { const m = (lo + hi) / 2, c = at(m); if (c.length >= N) { lo = m; best = c; } else hi = m; }
+  best.sort((a, b) => Math.hypot(a[0] - hC[0], a[1] - hC[1]) - Math.hypot(b[0] - hC[0], b[1] - hC[1]));
+  return best.slice(0, N).sort((a, b) => a[1] - b[1] || a[0] - b[0]);
+}
+// carré de la vraie surface (1 France, 1 Belgique), réduit seulement s'il chevaucherait son voisin
+const mini = (cells, d, c, b, area) => cells.map(([x, y, s]) => {
+  const q = Math.min(Math.sqrt(area), s * 0.92);
+  const g = el('g', {transform: `translate(${x},${y})`, opacity: 0});
+  el('rect', {x: -q / 2, y: -q / 2, width: q, height: q, rx: q * 0.1, fill: '#FF4F1F'}, g);
+  const k = (q * 0.74) / Math.max(b[1][0] - b[0][0], b[1][1] - b[0][1]);
+  el('path', {d, transform: `scale(${k}) translate(${-c[0]},${-c[1]})`, fill: '#F3EEE3'}, g);
+  return g; });
+el('path', {d: hD, fill: '#DDD5C7'});
+const frCells = mini(gridN(FV.n_fr), frD, frC, frB, frP.area(SHAPES.fra)), beCells = mini(gridN(FV.n_be), beD, beC, beB, beP.area(SHAPES.bel));
+el('path', {d: hD, fill: 'none', stroke: '#151515', 'stroke-width': 4, 'stroke-linejoin': 'round', 'vector-effect': 'non-scaling-stroke'});
+const frIn = el('path', {d: frD, fill: '#FF4F1F', stroke: '#151515', 'stroke-width': 3, 'vector-effect': 'non-scaling-stroke'});
+const fh = el('text', {id: 'fhand', 'text-anchor': 'start'}, lab);
+const fit = {z: Math.min(BOX.w / hw, BOX.h / hh), x: hB[0][0] + hw / 2, y: hB[0][1] + hh / 2};
+const bg = document.getElementById('bg0'); bg.setAttribute('opacity', 0.9); document.getElementById('bg1').setAttribute('opacity', 0);
+function fitSeek(t) {
+  const z = fit.z * (1 + 0.04 * clamp(t / D.duration));
+  const tx = BOX.x - z * fit.x, ty = BOX.y - z * fit.y;
+  world.setAttribute('transform', `translate(${tx},${ty}) scale(${z})`);
+  // la vraie France, posée au centre dès l'image 0 (légère pulsation pour donner du mouvement)
+  const [f0, fstep] = T.fr, [b0, c0, c1] = T.be;
+  const pul = 1 + 0.05 * Math.sin(t * 5) * (1 - clamp((t - f0) / 0.3));
+  frIn.setAttribute('transform', `translate(${hC[0]},${hC[1]}) scale(${pul}) translate(${-frC[0]},${-frC[1]})`);
+  frIn.style.opacity = 1 - clamp((t - f0) / 0.4);
+  const fOut = clamp((t - b0) / 0.4);
+  frCells.forEach((g, k) => { g.style.opacity = clamp((t - f0 - k * fstep) / 0.25) * (1 - fOut); });
+  const shown = (t - c0) / (c1 - c0) * beCells.length;
+  beCells.forEach((g, k) => { g.style.opacity = clamp(shown - k); });
+  // une seule annotation manuscrite à la fois
+  let ht = '', hx = 0, hy = 0, ho = 0;
+  if (t < f0) { const sx = tx + z * (hC[0] + (frB[1][0] - frB[0][0]) / 2 * pul), sy = ty + z * hC[1];
+    ht = '← la France'; hx = sx + 14; hy = sy + 14; ho = 1; }
+  else if (t < b0) { ht = '1 carré = 1 France'; hx = 150; hy = 1690; ho = clamp((t - f0) / 0.3) * (1 - fOut); }
+  else { ht = '1 carré = 1 Belgique'; hx = 150; hy = 1690; ho = clamp((t - c0) / 0.3); }
+  fh.textContent = ht; fh.setAttribute('x', hx); fh.setAttribute('y', hy); fh.style.opacity = ho;
+}
+"""
+
 RACE_CSS = """
 body.z h1{font-size:76px}
 body.z .cap{top:352px}
@@ -455,7 +522,7 @@ def build_html(post: dict) -> str:
                   '<path id="ahead" d="M 150 -232 L 196 -196 L 140 -176 Z" fill="#FF4F1F"/></svg></div>'
                   '<div id="sky"><div class="sun"></div><div class="hz"></div><span class="ow">OUEST</span><span class="oe">EST</span></div>'
                   f'<div id="bars">{bars}</div><div id="gap"></div></div>')
-    zoom = v.get("type") in ("zoom", "fill")
+    zoom = v.get("type") in ("zoom", "fill", "fit")
     if zoom:
         visual = '<svg id="map" width="1080" height="1920"><defs>' + "".join(
             f'<pattern id="pd{k}" patternUnits="userSpaceOnUse" width="40" height="40"><circle cx="3" cy="3" r="2.8" fill="{C["line"]}"/></pattern>'
@@ -474,11 +541,11 @@ def build_html(post: dict) -> str:
     zcss = ZOOM_CSS if zoom else ""
     if v.get("top"):   # position verticale du visuel (grid/count), si les titres sont longs
         zcss += f"#vis{{top:{int(v['top'])}px}}"
-    if v.get("type") == "fill":
+    if v.get("type") in ("fill", "fit"):
         zcss += FILL_CSS
     if v.get("type") == "race":
         zcss = RACE_CSS
-    zlabel = "" if v.get("type") == "fill" else ('<div id="zl"><p class="k" id="zk"></p><p class="v"><span class="n" id="zn"></span>'
+    zlabel = "" if v.get("type") in ("fill", "fit") else ('<div id="zl"><p class="k" id="zk"></p><p class="v"><span class="n" id="zn"></span>'
               f'<span class="u">{html.escape(v.get("unit", ""))}</span></p><p class="nt" id="znt"></p></div>') if zoom else ""
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{{font-family:Archivo;src:url({f}/archivo-latin-900-normal.woff2);font-weight:900}}
@@ -540,7 +607,7 @@ function reveal(el, t0, t, instant, step) {{
   const sub = el.querySelector('.sub');
   if (sub) sub.style.opacity = instant ? 1 : ease((t - t0 - el.querySelectorAll('.w').length * step) / 0.25);
 }}
-{(FILL_JS if v.get("type") == "fill" else ZOOM_JS) if zoom else (RACE_JS if v.get("type") == "race" else '')}
+{(FILL_JS if v.get("type") == "fill" else FIT_JS if v.get("type") == "fit" else ZOOM_JS) if zoom else (RACE_JS if v.get("type") == "race" else '')}
 window.seek = function (t) {{
   // légendes : chacune visible de son t jusqu'au t de la suivante (fondu de 0,2 s)
   caps.forEach((el, i) => {{
@@ -557,6 +624,7 @@ window.seek = function (t) {{
   document.getElementById('legend').style.opacity = 1 - out;
   if (v.type === 'zoom') {{ zoomSeek(t); const zl = document.getElementById('zl'); zl.style.opacity = 1 - out; }}
   if (v.type === 'fill') fillSeek(t);
+  if (v.type === 'fit') fitSeek(t);
   if (v.type === 'race') raceSeek(t);
   // compteurs dans les titres (« {{n}} »)
   caps.forEach((el, i) => {{ const c = D.captions[i].count, n = el.querySelector('.cnt'); if (!c || !n) return;
