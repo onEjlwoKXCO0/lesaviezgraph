@@ -50,7 +50,7 @@ def when(p: dict) -> str:
 
 def fingerprint(p: dict) -> str:
     # les champs de texte de publication ne changent pas les images : les modifier ne relance pas le rendu
-    TEXT_ONLY = {"caption", "caption_tiktok", "yt_title", "comment_q", "pinned_comment", "share_trigger",
+    TEXT_ONLY = {"caption", "caption_tiktok", "yt_title", "comment_q", "pinned_comment", "hook_options", "hook_decision", "share_trigger",
                  "publish_at", "status", "reminded_at", "published_at", "fb_post_id", "alt_text", "verified"}
     core = {k: v for k, v in p.items() if k not in TEXT_ONLY}
     blob = json.dumps({"post": core, "brand": BRAND}, sort_keys=True, ensure_ascii=False)

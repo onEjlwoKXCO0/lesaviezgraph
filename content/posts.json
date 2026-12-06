@@ -1539,7 +1539,8 @@
         }
       ],
       "yt_title": "Montréal est plus au sud que Paris… et 15 °C plus froid ❄️",
-      "comment_q": "Tu aurais dit Montréal plus au nord ou plus au sud ? 🧭"
+      "comment_q": "Tu aurais dit Montréal plus au nord ou plus au sud ? 🧭",
+      "hook_decision": "À trancher vers le 10/12, quand on aura les résultats à 72 h des 3 vidéos de l'accroche-question (006, 008, 010) : si la question gagne (médiane ≥ 170 vues TikTok et rétention au moins égale), prendre la variante en question de hook_options ; sinon garder l'affirmation."
     },
     {
       "id": "013",
@@ -1637,7 +1638,8 @@
         }
       ],
       "yt_title": "Oxford existait déjà quand l'Empire aztèque est né 🏛️",
-      "comment_q": "Tu aurais parié sur qui, Oxford ou les Aztèques ? 👀"
+      "comment_q": "Tu aurais parié sur qui, Oxford ou les Aztèques ? 👀",
+      "hook_decision": "À trancher vers le 10/12, quand on aura les résultats à 72 h des 3 vidéos de l'accroche-question (006, 008, 010) : si la question gagne (médiane ≥ 170 vues TikTok et rétention au moins égale), prendre la variante en question de hook_options ; sinon garder l'affirmation."
     },
     {
       "id": "014",
@@ -1720,7 +1722,8 @@
         }
       ],
       "yt_title": "Des mammouths vivaient encore quand on construisait les pyramides 🦣",
-      "comment_q": "Mytho ou pas ? Réponds avant de regarder la fin 👇"
+      "comment_q": "Mytho ou pas ? Réponds avant de regarder la fin 👇",
+      "hook_decision": "À trancher vers le 10/12, quand on aura les résultats à 72 h des 3 vidéos de l'accroche-question (006, 008, 010) : si la question gagne (médiane ≥ 170 vues TikTok et rétention au moins égale), prendre la variante en question de hook_options ; sinon garder l'affirmation."
     },
     {
       "id": "015",
