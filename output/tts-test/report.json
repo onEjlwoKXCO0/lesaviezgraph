@@ -1,0 +1,47 @@
+{
+ "cpu": 4,
+ "load_s": 31.9,
+ "lines": [
+  {
+   "line": "1A",
+   "gen_s": 42.4,
+   "audio_s": 3.12
+  },
+  {
+   "line": "1B",
+   "gen_s": 35.8,
+   "audio_s": 3.96
+  },
+  {
+   "line": "2",
+   "gen_s": 29.8,
+   "audio_s": 2.8
+  },
+  {
+   "line": "3",
+   "gen_s": 30.3,
+   "audio_s": 3.04
+  },
+  {
+   "line": "4",
+   "gen_s": 38.8,
+   "audio_s": 4.28
+  },
+  {
+   "line": "5",
+   "gen_s": 32.9,
+   "audio_s": 3.28
+  },
+  {
+   "line": "6",
+   "gen_s": 40.4,
+   "audio_s": 4.72
+  },
+  {
+   "line": "7",
+   "gen_s": 28.4,
+   "audio_s": 2.8
+  }
+ ],
+ "total_s": 310.8
+}
