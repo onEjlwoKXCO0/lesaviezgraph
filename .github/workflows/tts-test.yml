@@ -1,0 +1,24 @@
+name: "Essai voix off (Chatterbox, CPU)"
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Installer Chatterbox (version CPU de PyTorch)
+        run: |
+          pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install chatterbox-tts==0.1.7
+      - name: Générer les phrases du 004
+        run: python scripts/tts_test.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tts-out
+          path: tts-out/
