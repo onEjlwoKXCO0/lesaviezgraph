@@ -997,7 +997,7 @@
       "series": "mytho",
       "status": "ready",
       "verified": "01/12/2026",
-      "share_trigger": "Jeu : voter en commentaire, taguer l'ami qui mange des bananes",
+      "share_trigger": "Jeu : voter en commentaire (test quiz « mytho ou pas ? »). Objectifs 72 h : TikTok ≥ 300 vues, moyen ≥ 7 s, ≥ 1 partage ; IG Reel ≥ 150 ; FB Reel ≥ 150 avec ≥ 20 % de vues de 3 s ; Short YouTube ≥ 100. Voix off ajoutée si le test du 08-10/12 la donne gagnante.",
       "sources": [
         {
           "label": "US EPA, « Natural Radioactivity in Food » (une banane ≈ 0,1 µSv)",
@@ -1074,7 +1074,68 @@
         }
       ],
       "yt_title": "Les bananes sont radioactives : mytho ou pas ? 🍌",
-      "comment_q": "Mytho ou vrai ? Réponds avant la fin 👇"
+      "comment_q": "Mytho ou vrai ? Réponds avant la fin 👇",
+      "anim": {
+        "duration": 28.2,
+        "word_step": 0.34,
+        "visual": {
+          "type": "grid",
+          "n": 120,
+          "cols": 20,
+          "top": 800,
+          "ghost": true,
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              15.4,
+              0
+            ],
+            [
+              18.6,
+              120
+            ]
+          ],
+          "counter_suffix": "bananes",
+          "counter_t": 15.2,
+          "legend": "1 carré = 1 banane"
+        },
+        "captions": [
+          {
+            "t": 0,
+            "text": "Les bananes sont radioactives : *mytho ou pas* ?",
+            "sub": "Réponds en commentaire avant la fin."
+          },
+          {
+            "t": 4.4,
+            "text": "*Vrai.* Un tout petit peu."
+          },
+          {
+            "t": 7.4,
+            "text": "À cause du *potassium* qu'elles contiennent.",
+            "sub": "Envoie ça à quelqu'un qui a parié « mytho »."
+          },
+          {
+            "t": 13.8,
+            "text": "Pour égaler ta dose naturelle d'un jour en France : *{n} bananes*.",
+            "count": {
+              "t0": 15.4,
+              "t1": 18.6,
+              "from": 0,
+              "to": 120
+            },
+            "sub": "Sans danger : ton corps n'accumule pas le potassium."
+          }
+        ],
+        "cta": {
+          "t": 23.4,
+          "step": 0.18,
+          "target": "qui mange *3 bananes par jour*."
+        },
+        "sources": "US EPA · McGill OSS · IRSN"
+      }
     },
     {
       "id": "010",
@@ -1423,7 +1484,7 @@
       "series": "actu",
       "status": "ready",
       "verified": "01/12/2026",
-      "share_trigger": "Surprise géographique, débat France / Québec (à publier à la première neige)",
+      "share_trigger": "Surprise géographique, débat France / Québec. Format carte animée + accroche du skill (The Unexpected). Objectifs 72 h : TikTok ≥ 300 vues, moyen ≥ 7 s, ≥ 1 partage ; IG Reel ≥ 150 ; FB Reel ≥ 150 avec ≥ 20 % de vues de 3 s ; Short YouTube ≥ 100. Voix off ajoutée si le test du 08-10/12 la donne gagnante.",
       "sources": [
         {
           "label": "Météo-France, fiche climatologique Paris-Montsouris 1991-2020",
@@ -1540,7 +1601,114 @@
       ],
       "yt_title": "Montréal est plus au sud que Paris… et 15 °C plus froid ❄️",
       "comment_q": "Tu aurais dit Montréal plus au nord ou plus au sud ? 🧭",
-      "hook_decision": "À trancher vers le 10/12, quand on aura les résultats à 72 h des 3 vidéos de l'accroche-question (006, 008, 010) : si la question gagne (médiane ≥ 170 vues TikTok et rétention au moins égale), prendre la variante en question de hook_options ; sinon garder l'affirmation."
+      "hook_decision": "À trancher vers le 10/12, quand on aura les résultats à 72 h des 3 vidéos de l'accroche-question (006, 008, 010) : si la question gagne (médiane ≥ 170 vues TikTok et rétention au moins égale), prendre la variante en question de hook_options ; sinon garder l'affirmation.",
+      "anim": {
+        "duration": 28.2,
+        "word_step": 0.34,
+        "visual": {
+          "type": "lat",
+          "view": [
+            -90,
+            39,
+            6,
+            53
+          ],
+          "cell": 15,
+          "cities": [
+            {
+              "name": "Paris",
+              "lon": 2.35,
+              "lat": 48.86,
+              "dy": 66,
+              "temp": "≈ +5 °C",
+              "temp_t": 9.8,
+              "anchor": "end",
+              "tdx": 24,
+              "tdy": 142
+            },
+            {
+              "name": "Montréal",
+              "lon": -73.6,
+              "lat": 45.5,
+              "accent": true,
+              "anchor": "start",
+              "dx": -30,
+              "dy": 66,
+              "temp": "≈ −9 °C",
+              "temp_t": 11.0,
+              "tdx": -30,
+              "tdy": 140
+            }
+          ],
+          "line": {
+            "lat": 48.86,
+            "from": 2.35,
+            "to": -73.6,
+            "t": 0.1,
+            "dur": 1.6
+          },
+          "drop": {
+            "city": 1,
+            "t": 4.8,
+            "text": "370 km plus au sud"
+          },
+          "winds": [
+            {
+              "from": [
+                -45,
+                50.6
+              ],
+              "to": [
+                -6,
+                49.5
+              ],
+              "t": 15.8,
+              "label": "air de l'océan, doux",
+              "dy": -30
+            },
+            {
+              "from": [
+                -89,
+                46.2
+              ],
+              "to": [
+                -76.5,
+                45.7
+              ],
+              "t": 16.6,
+              "label": "air du continent, gelé",
+              "anchor": "start",
+              "dy": -34
+            }
+          ]
+        },
+        "captions": [
+          {
+            "t": 0,
+            "text": "Montréal est plus au *sud* que Paris. Et 15 °C plus froid."
+          },
+          {
+            "t": 4.8,
+            "text": "Environ *370 km* plus près de l'équateur."
+          },
+          {
+            "t": 9.2,
+            "text": "En janvier : *+5 °C* à Paris, *−9 °C* à Montréal.",
+            "sub": "Envoie ça à un Québécois."
+          },
+          {
+            "t": 15.6,
+            "text": "La faute au *vent d'ouest*.",
+            "sub": "À Paris, il arrive de l'océan. À Montréal, d'un continent gelé."
+          }
+        ],
+        "cta": {
+          "t": 22.6,
+          "step": 0.18,
+          "target": "qui a déjà passé *un hiver à Montréal*."
+        },
+        "sources": "Météo-France · Environnement Canada · Seager et al. 2002"
+      }
     },
     {
       "id": "013",
@@ -1548,7 +1716,7 @@
       "series": null,
       "status": "ready",
       "verified": "01/12/2026",
-      "share_trigger": "Cerveau retourné sur le temps",
+      "share_trigger": "Format frise animée + accroche du skill (The Unexpected). Objectifs 72 h : TikTok ≥ 300 vues, moyen ≥ 7 s, ≥ 1 partage ; IG Reel ≥ 150 ; FB Reel ≥ 150 avec ≥ 20 % de vues de 3 s ; Short YouTube ≥ 100. Voix off ajoutée si le test du 08-10/12 la donne gagnante.",
       "sources": [
         {
           "label": "University of Oxford, « Our history » (enseignement attesté en 1096)",
@@ -1639,7 +1807,95 @@
       ],
       "yt_title": "Oxford existait déjà quand l'Empire aztèque est né 🏛️",
       "comment_q": "Tu aurais parié sur qui, Oxford ou les Aztèques ? 👀",
-      "hook_decision": "À trancher vers le 10/12, quand on aura les résultats à 72 h des 3 vidéos de l'accroche-question (006, 008, 010) : si la question gagne (médiane ≥ 170 vues TikTok et rétention au moins égale), prendre la variante en question de hook_options ; sinon garder l'affirmation."
+      "hook_decision": "À trancher vers le 10/12, quand on aura les résultats à 72 h des 3 vidéos de l'accroche-question (006, 008, 010) : si la question gagne (médiane ≥ 170 vues TikTok et rétention au moins égale), prendre la variante en question de hook_options ; sinon garder l'affirmation.",
+      "anim": {
+        "duration": 28.6,
+        "word_step": 0.34,
+        "visual": {
+          "type": "timeline",
+          "range": [
+            1000,
+            2026
+          ],
+          "ticks": [
+            {
+              "year": 1100,
+              "text": "1100"
+            },
+            {
+              "year": 1400,
+              "text": "1400"
+            },
+            {
+              "year": 1700,
+              "text": "1700"
+            },
+            {
+              "year": 2026,
+              "text": "auj."
+            }
+          ],
+          "bands": [
+            {
+              "from": 1096,
+              "to": 2026,
+              "row": 1,
+              "t": -0.4,
+              "dur": 1.8,
+              "label": "Université d'Oxford",
+              "years": "1096 → aujourd'hui"
+            },
+            {
+              "from": 1428,
+              "to": 1521,
+              "row": 0,
+              "t": 7.8,
+              "dur": 0.8,
+              "accent": true,
+              "label": "Empire aztèque",
+              "years": "1428 → 1521"
+            }
+          ],
+          "gaps": [
+            {
+              "from": 1096,
+              "to": 1428,
+              "t": 11.6,
+              "text": "332 ans"
+            }
+          ],
+          "top": 760
+        },
+        "captions": [
+          {
+            "t": 0,
+            "text": "Oxford existait *déjà* quand l'Empire aztèque est né."
+          },
+          {
+            "t": 4.0,
+            "text": "On y enseigne dès *1096*."
+          },
+          {
+            "t": 7.8,
+            "text": "L'Empire aztèque naît en *1428*."
+          },
+          {
+            "t": 11.6,
+            "text": "Soit *332 ans* plus tard.",
+            "sub": "Envoie ça à ton pote fan d'histoire."
+          },
+          {
+            "t": 17.4,
+            "text": "L'Empire tombe en 1521. Oxford, lui, existe *toujours*."
+          }
+        ],
+        "cta": {
+          "t": 22.6,
+          "step": 0.18,
+          "target": "qui confond toujours *Moyen Âge* et Antiquité."
+        },
+        "sources": "University of Oxford · Britannica · National Geographic"
+      }
     },
     {
       "id": "014",
@@ -1647,7 +1903,7 @@
       "series": "mytho",
       "status": "ready",
       "verified": "01/12/2026",
-      "share_trigger": "Jeu : voter en commentaire",
+      "share_trigger": "Jeu : voter en commentaire. Format frise animée + accroche du skill (The Unexpected). Objectifs 72 h : TikTok ≥ 300 vues, moyen ≥ 7 s, ≥ 1 partage ; IG Reel ≥ 150 ; FB Reel ≥ 150 avec ≥ 20 % de vues de 3 s ; Short YouTube ≥ 100. Voix off ajoutée si le test du 08-10/12 la donne gagnante.",
       "sources": [
         {
           "label": "Arppe et al., « Thriving or surviving? The isotopic record of the Wrangel Island woolly mammoth population », Quaternary Science Reviews (2019)",
@@ -1690,7 +1946,7 @@
         },
         {
           "type": "bignum",
-          "kicker": "Mammouths et Grande Pyramide ont donc coexisté pendant environ",
+          "kicker": "Mammouths et Grande Pyramide ont donc coexisté pendant plus de",
           "number": "500 ans",
           "label": "Sans jamais se croiser.",
           "note": "Pyramide achevée vers 2560 av. J.-C. · derniers mammouths vers 2000 av. J.-C."
@@ -1709,12 +1965,12 @@
       "hook_options": [
         {
           "pattern": "The Unexpected",
-          "hook": "Des mammouths vivaient *encore* quand on construisait les pyramides de Gizeh.",
+          "hook": "Des mammouths vivaient *encore* quand on a bâti les pyramides.",
           "chosen": true
         },
         {
           "pattern": "Data-Driven",
-          "hook": "Mammouths et pyramides : *500 ans* en même temps sur Terre."
+          "hook": "Mammouths et pyramides : *plus de 500 ans* en même temps."
         },
         {
           "pattern": "Myth-Busting",
@@ -1723,7 +1979,93 @@
       ],
       "yt_title": "Des mammouths vivaient encore quand on construisait les pyramides 🦣",
       "comment_q": "Mytho ou pas ? Réponds avant de regarder la fin 👇",
-      "hook_decision": "À trancher vers le 10/12, quand on aura les résultats à 72 h des 3 vidéos de l'accroche-question (006, 008, 010) : si la question gagne (médiane ≥ 170 vues TikTok et rétention au moins égale), prendre la variante en question de hook_options ; sinon garder l'affirmation."
+      "hook_decision": "À trancher vers le 10/12, quand on aura les résultats à 72 h des 3 vidéos de l'accroche-question (006, 008, 010) : si la question gagne (médiane ≥ 170 vues TikTok et rétention au moins égale), prendre la variante en question de hook_options ; sinon garder l'affirmation.",
+      "anim": {
+        "duration": 26.6,
+        "word_step": 0.34,
+        "visual": {
+          "type": "timeline",
+          "range": [
+            -4000,
+            2026
+          ],
+          "ticks": [
+            {
+              "year": -3000,
+              "text": "3000 av. J.-C."
+            },
+            {
+              "year": -1000,
+              "text": "1000 av. J.-C."
+            },
+            {
+              "year": 1000,
+              "text": "an 1000"
+            },
+            {
+              "year": 2026,
+              "text": "auj."
+            }
+          ],
+          "bands": [
+            {
+              "from": -4000,
+              "to": -2000,
+              "row": 1,
+              "t": -0.4,
+              "dur": 1.8,
+              "open": true,
+              "label": "Derniers mammouths",
+              "years": "jusque vers 2000 av. J.-C."
+            },
+            {
+              "from": -2560,
+              "to": 2026,
+              "row": 0,
+              "t": 10.4,
+              "dur": 1.6,
+              "accent": true,
+              "label": "Grande Pyramide",
+              "years": "vers 2560 av. J.-C. → toujours debout"
+            }
+          ],
+          "gaps": [
+            {
+              "from": -2560,
+              "to": -2000,
+              "t": 15.0,
+              "text": "plus de 500 ans"
+            }
+          ],
+          "top": 760
+        },
+        "captions": [
+          {
+            "t": 0,
+            "text": "Des mammouths vivaient *encore* quand on a bâti les pyramides."
+          },
+          {
+            "t": 4.4,
+            "text": "Les derniers ont disparu il y a environ *4 000 ans*.",
+            "sub": "Sur l'île Wrangel, au nord de la Sibérie."
+          },
+          {
+            "t": 10.4,
+            "text": "La Grande Pyramide ? Achevée vers *2560 av. J.-C.*"
+          },
+          {
+            "t": 15.0,
+            "text": "Mammouths et pyramide ont coexisté *plus de 500 ans*.",
+            "sub": "Envoie ça à quelqu'un qui adore l'Égypte."
+          }
+        ],
+        "cta": {
+          "t": 21.6,
+          "step": 0.18,
+          "target": "qui pense que les mammouths ont croisé *les dinosaures*."
+        },
+        "sources": "Arppe et al., Quat. Sci. Rev. · Univ. Helsinki · Britannica"
+      }
     },
     {
       "id": "015",

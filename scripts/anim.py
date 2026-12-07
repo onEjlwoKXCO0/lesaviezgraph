@@ -68,6 +68,93 @@ body.z .counter{display:none}
 #zl .nt{font-family:Archivo;font-weight:900;font-size:40px;letter-spacing:-.02em;margin-top:8px;min-height:46px}
 """
 
+# Visuel « timeline » (frise à l'échelle) : axe horizontal, bandes qui se dessinent (durées réelles),
+# crochet d'écart en orange. Positions calculées en Python (proportionnelles aux années, av. J.-C. = négatif).
+TL_CSS = """
+.counter{display:none}
+#tl{position:relative;height:490px}
+#tl .ax{position:absolute;left:0;width:100%;height:5px;background:#151515}
+#tl .tk{position:absolute;width:4px;height:20px;background:#151515}
+#tl .tk span{position:absolute;top:28px;font-family:Grotesk;font-weight:700;font-size:26px;color:#6B655B;white-space:nowrap}
+#tl .bd{position:absolute;height:48px;background:#151515;width:0;border-radius:2px}
+#tl .bd.acc{background:#FF4F1F}
+#tl .bd.open{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 70px);mask-image:linear-gradient(90deg,transparent 0,#000 70px)}
+#tl .bl{position:absolute;white-space:nowrap;opacity:0}
+#tl .bl b{display:block;font-family:Archivo;font-weight:900;font-size:46px;line-height:1.05;letter-spacing:-.02em}
+#tl .bl span{display:block;font-size:27px;font-weight:600;color:#6B655B;margin-top:4px}
+#tl .bl.acc b{color:#FF4F1F}
+#tl .gp{position:absolute;height:30px;border:5px solid #FF4F1F;border-top:0;opacity:0;transform-origin:0 0}
+#tl .gt{position:absolute;font-family:Archivo;font-weight:900;font-size:64px;color:#FF4F1F;letter-spacing:-.03em;white-space:nowrap;opacity:0;transform-origin:0 50%}
+"""
+
+TL_JS = r"""
+const TV = D.visual;
+function tlSeek(t) {
+  document.querySelectorAll('#tl .bd').forEach((el, i) => { const b = TV.bands[i];
+    el.style.width = (ease((t - b.t) / (b.dur || 1.4)) * el.dataset.w) + 'px'; });
+  document.querySelectorAll('#tl .bl').forEach((el, i) => { el.style.opacity = clamp((t - TV.bands[i].t) / 0.3); });
+  document.querySelectorAll('#tl .gp').forEach((el, i) => { const g = TV.gaps[i];
+    el.style.opacity = clamp((t - g.t) / 0.2); el.style.transform = `scaleX(${ease((t - g.t) / 0.6)})`; });
+  document.querySelectorAll('#tl .gt').forEach((el, i) => { const g = TV.gaps[i], p = clamp((t - g.t - 0.4) / 0.3);
+    el.style.opacity = p; el.style.transform = `scale(${1 + 0.12 * Math.sin(Math.PI * p)})`; });
+}
+"""
+
+# Visuel « lat » : carte en points (Mercator : les latitudes restent des lignes droites), villes,
+# ligne de latitude en pointillés, écart nord-sud, températures, flèches de vent.
+LAT_CSS = """
+.counter{display:none}
+#lat{position:absolute;left:-120px;top:0;width:1080px;height:560px}
+#lat .city{font-family:Archivo;font-weight:900;font-size:36px;paint-order:stroke;stroke:#F3EEE3;stroke-width:8px;stroke-linejoin:round}
+#lat .tmp{font-family:Archivo;font-weight:900;font-size:76px;letter-spacing:-.03em;paint-order:stroke;stroke:#F3EEE3;stroke-width:10px;stroke-linejoin:round}
+#lat .dl{font-family:Hand;font-weight:700;font-size:54px;fill:#FF4F1F;paint-order:stroke;stroke:#F3EEE3;stroke-width:9px;stroke-linejoin:round}
+#lat .wl{font-family:Grotesk;font-weight:700;font-size:28px;fill:#6B655B;paint-order:stroke;stroke:#F3EEE3;stroke-width:7px;stroke-linejoin:round}
+"""
+
+LAT_JS = r"""
+const LV = D.visual, NSL = 'http://www.w3.org/2000/svg', LW = 1080, LH = 560;
+const svgL = document.getElementById('lat');
+const projL = d3.geoMercator();
+{ const [a, b, c, d] = LV.view, pts = [];
+  for (let i = 0; i <= 20; i++) { const s = i / 20; pts.push([a + (c - a) * s, b], [a + (c - a) * s, d], [a, b + (d - b) * s], [c, b + (d - b) * s]); }
+  projL.fitExtent([[LV.x0 || 150, 0], [LV.x1 || 870, LH]], {type: 'MultiPoint', coordinates: pts}); }
+const landL = topojson.feature(WORLD, WORLD.objects.countries).features.filter(f => f.id !== '010');
+const pathL = d3.geoPath(projL), BL = landL.map(f => pathL.bounds(f));
+let dotsL = ''; const stL = LV.cell || 15;
+for (let y = stL / 2; y < LH; y += stL) for (let x = stL / 2; x < LW; x += stL) {
+  const p = projL.invert([x, y]);
+  for (let i = 0; i < landL.length; i++) { const b = BL[i]; if (x < b[0][0] || x > b[1][0] || y < b[0][1] || y > b[1][1]) continue;
+    if (d3.geoContains(landL[i], p)) { dotsL += `<circle cx="${x}" cy="${y}" r="${stL * 0.34}" fill="#CFC7B8"/>`; break; } }
+}
+const PL = LV.cities.map(c => projL([c.lon, c.lat]));
+const lineY = projL([0, LV.line.lat])[1], lx0 = projL([LV.line.from, LV.line.lat])[0], lx1 = projL([LV.line.to, LV.line.lat])[0];
+const mc = PL[LV.drop.city];
+const arrow = (x0, y0, x1, y1, col, id) => { const a = Math.atan2(y1 - y0, x1 - x0), h = 22;
+  return `<g id="${id}"><line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="${col}" stroke-width="7" stroke-linecap="round"/>` +
+    `<path d="M${x1},${y1} L${x1 - h * Math.cos(a - 0.5)},${y1 - h * Math.sin(a - 0.5)} L${x1 - h * Math.cos(a + 0.5)},${y1 - h * Math.sin(a + 0.5)} Z" fill="${col}"/></g>`; };
+let winds = '';
+(LV.winds || []).forEach((w, i) => { const [x0, y0] = projL(w.from), [x1, y1] = projL(w.to);
+  winds += `<g class="wind" id="wd${i}" style="opacity:0">${arrow(x0, y0, x1, y1, '#151515', 'wa' + i)}` +
+    `<text class="wl" x="${w.anchor === 'start' ? x0 : (x0 + x1) / 2}" y="${Math.min(y0, y1) + (w.dy || -24)}" text-anchor="${w.anchor || 'middle'}">${w.label}</text></g>`; });
+svgL.innerHTML = `<g>${dotsL}</g>` +
+  `<line id="latl" x1="${lx0}" y1="${lineY}" x2="${lx0}" y2="${lineY}" stroke="#151515" stroke-width="4" stroke-dasharray="14 10"/>` +
+  `<g id="drop" style="opacity:0">${arrow(mc[0], lineY, mc[0], mc[1] - 22, '#FF4F1F', 'da')}` +
+  `<text class="dl" x="${mc[0] + 26}" y="${(lineY + mc[1]) / 2 + 30}">${LV.drop.text}</text></g>` + winds +
+  LV.cities.map((c, i) => { const [x, y] = PL[i], col = c.accent ? '#FF4F1F' : '#151515', ty = y + (c.tdy || -40);
+    return `<g class="cm" id="cm${i}"><circle cx="${x}" cy="${y}" r="13" fill="${col}"/><circle cx="${x}" cy="${y}" r="24" fill="none" stroke="${col}" stroke-width="4"/>` +
+      `<text class="city" x="${x + (c.dx || 0)}" y="${y + (c.dy || 62)}" text-anchor="${c.anchor || 'middle'}" fill="${col}">${c.name}</text>` +
+      `<text class="tmp" id="tp${i}" x="${x + (c.tdx || 0)}" y="${ty}" text-anchor="${c.anchor || 'middle'}" fill="${col}" style="opacity:0">${c.temp || ''}</text></g>`; }).join('');
+function latSeek(t) {
+  const L = LV.line, p = ease((t - L.t) / (L.dur || 1.4));
+  document.getElementById('latl').setAttribute('x2', lx0 + (lx1 - lx0) * p);
+  const dr = document.getElementById('drop'); dr.style.opacity = clamp((t - LV.drop.t) / 0.3) * (LV.winds ? 1 - clamp((t - LV.winds[0].t) / 0.4) : 1);
+  LV.cities.forEach((c, i) => { const e = document.getElementById('tp' + i), q = clamp((t - (c.temp_t || 1e9)) / 0.3);
+    e.style.opacity = q; e.style.transformBox = 'fill-box'; e.style.transformOrigin = '50% 70%';
+    e.style.transform = `scale(${1 + 0.15 * Math.sin(Math.PI * q)})`; });
+  (LV.winds || []).forEach((w, i) => { document.getElementById('wd' + i).style.opacity = clamp((t - w.t) / 0.4); });
+}
+"""
+
 ZOOM_JS = r"""
 const ZV = D.visual, BOX = {x: 540, y: 1112, w: 860, h: 500};
 const NS = 'http://www.w3.org/2000/svg';
@@ -522,6 +609,31 @@ def build_html(post: dict) -> str:
                   '<path id="ahead" d="M 150 -232 L 196 -196 L 140 -176 Z" fill="#FF4F1F"/></svg></div>'
                   '<div id="sky"><div class="sun"></div><div class="hz"></div><span class="ow">OUEST</span><span class="oe">EST</span></div>'
                   f'<div id="bars">{bars}</div><div id="gap"></div></div>')
+    if v.get("type") == "timeline":
+        tw = SAFE["x1"] - SAFE["x0"]
+        r0, r1 = v["range"]
+        X = lambda yr: round((yr - r0) / (r1 - r0) * tw)
+        ay = v.get("axis_y", 354)
+        parts = [f'<div class="ax" style="top:{ay}px"></div>']
+        for tk in v.get("ticks", []):
+            x = X(tk["year"])
+            pos = "left:0" if x < 90 else ("right:0" if x > tw - 90 else "left:0;transform:translateX(-50%)")
+            parts.append(f'<div class="tk" style="left:{x - 1}px;top:{ay}px"><span style="{pos}">{html.escape(tk["text"])}</span></div>')
+        for b in v.get("bands", []):
+            x0, x1 = X(b["from"]), X(b["to"])
+            y = ay - 96 - b.get("row", 0) * 158
+            acc = " acc" if b.get("accent") else ""
+            parts.append(f'<div class="bd{acc}{" open" if b.get("open") else ""}" data-w="{x1 - x0}" style="left:{x0}px;top:{y}px"></div>')
+            lx = b.get("label_x", x0)
+            parts.append(f'<div class="bl{acc}" style="left:{lx}px;bottom:{490 - y + 12}px"><b>{html.escape(b["label"])}</b>'
+                         f'<span>{html.escape(b.get("years", ""))}</span></div>')
+        for g in v.get("gaps", []):
+            x0, x1 = X(g["from"]), X(g["to"])
+            parts.append(f'<div class="gp" style="left:{x0}px;width:{x1 - x0}px;top:{ay + 66}px"></div>')
+            parts.append(f'<div class="gt" style="left:{x1 + 18}px;top:{ay + 52}px">{html.escape(g["text"])}</div>')
+        visual = f'<div id="tl">{"".join(parts)}</div>'
+    if v.get("type") == "lat":
+        visual = '<svg id="lat" width="1080" height="560"></svg>'
     zoom = v.get("type") in ("zoom", "fill", "fit")
     if zoom:
         visual = '<svg id="map" width="1080" height="1920"><defs>' + "".join(
@@ -537,7 +649,10 @@ def build_html(post: dict) -> str:
                        "step": a.get("word_step", WORD_STEP)}, ensure_ascii=False)
     js = (ROOT / "assets/js").as_uri()
     libs = (f'<script src="{js}/d3-array.min.js"></script><script src="{js}/d3-geo.min.js"></script>'
-            f'<script src="{(ROOT / "assets/map/zoom-shapes.js").as_uri()}"></script>') if zoom else ""
+            f'<script src="{(ROOT / "assets/map/zoom-shapes.js").as_uri()}"></script>') if zoom else (
+            f'<script src="{js}/d3-array.min.js"></script><script src="{js}/d3-geo.min.js"></script>'
+            f'<script src="{js}/topojson-client.min.js"></script><script src="{(ROOT / "assets/map/countries-50m.js").as_uri()}"></script>'
+            if v.get("type") == "lat" else "")
     zcss = ZOOM_CSS if zoom else ""
     if v.get("top"):   # position verticale du visuel (grid/count), si les titres sont longs
         zcss += f"#vis{{top:{int(v['top'])}px}}"
@@ -545,6 +660,10 @@ def build_html(post: dict) -> str:
         zcss += FILL_CSS
     if v.get("type") == "race":
         zcss = RACE_CSS
+    if v.get("type") == "timeline":
+        zcss += TL_CSS
+    if v.get("type") == "lat":
+        zcss += LAT_CSS
     zlabel = "" if v.get("type") in ("fill", "fit") else ('<div id="zl"><p class="k" id="zk"></p><p class="v"><span class="n" id="zn"></span>'
               f'<span class="u">{html.escape(v.get("unit", ""))}</span></p><p class="nt" id="znt"></p></div>') if zoom else ""
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>
@@ -607,7 +726,7 @@ function reveal(el, t0, t, instant, step) {{
   const sub = el.querySelector('.sub');
   if (sub) sub.style.opacity = instant ? 1 : ease((t - t0 - el.querySelectorAll('.w').length * step) / 0.25);
 }}
-{(FILL_JS if v.get("type") == "fill" else FIT_JS if v.get("type") == "fit" else ZOOM_JS) if zoom else (RACE_JS if v.get("type") == "race" else '')}
+{(FILL_JS if v.get("type") == "fill" else FIT_JS if v.get("type") == "fit" else ZOOM_JS) if zoom else (RACE_JS if v.get("type") == "race" else TL_JS if v.get("type") == "timeline" else LAT_JS if v.get("type") == "lat" else '')}
 window.seek = function (t) {{
   // légendes : chacune visible de son t jusqu'au t de la suivante (fondu de 0,2 s)
   caps.forEach((el, i) => {{
@@ -626,6 +745,10 @@ window.seek = function (t) {{
   if (v.type === 'fill') fillSeek(t);
   if (v.type === 'fit') fitSeek(t);
   if (v.type === 'race') raceSeek(t);
+  if (v.type === 'timeline') tlSeek(t);
+  if (v.type === 'lat') latSeek(t);
+  if (v.counter_t !== undefined) {{ const cq = clamp((t - v.counter_t) / 0.3) * (1 - out);
+    ctr.style.opacity = cq; document.getElementById('legend').style.opacity = cq; }}
   // compteurs dans les titres (« {{n}} »)
   caps.forEach((el, i) => {{ const c = D.captions[i].count, n = el.querySelector('.cnt'); if (!c || !n) return;
     let val = c.step ? Math.min(c.to, c.from + Math.floor(Math.max(0, t - c.t0) / c.step))
