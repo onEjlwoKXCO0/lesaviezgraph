@@ -17,7 +17,7 @@ jobs:
           pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           pip install chatterbox-tts==0.1.7
       - name: Générer les phrases du 004
-        run: python scripts/tts_test.py
+        run: python -I scripts/tts_test.py
       - uses: actions/upload-artifact@v4
         with:
           name: tts-out
