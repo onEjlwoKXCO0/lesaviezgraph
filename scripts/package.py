@@ -131,6 +131,9 @@ def index_page(posts: list[dict], hosted: bool = False) -> Path:
         badge = {"ready": "prêt", "verified": "à valider"}.get(p["status"], "brouillon")
         jpgs = [f"{pid}/a-publier/{f.name}" for f in sorted((OUT / pid / "a-publier").glob("*.jpg"))]
         vid = f"{pid}/a-publier/" + ("tiktok.mp4" if (OUT / pid / "a-publier" / "tiktok.mp4").exists() else "reel-revelation.mp4")
+        voiced = (OUT / "voix" / f"{pid}.mp4").exists()   # vidéo avec voix off montée à part (output/voix/<id>.mp4)
+        if voiced:
+            vid = f"voix/{pid}.mp4"
         ttcap = html.escape(p.get("caption_tiktok", ""), quote=True)
         # commentaire à épingler (sources + question), titre et description YouTube, légende Facebook (sans hashtags)
         pin = p.get("pinned_comment") or ("✓ Sources : " + " · ".join((s.get("label", "").split(" «")[0] if " «" in s.get("label", "") else s.get("label", "").split(",")[0]).strip(" ,") for s in p.get("sources", [])))
@@ -145,7 +148,7 @@ def index_page(posts: list[dict], hosted: bool = False) -> Path:
 <button class="btn" onclick="cp('c{pid}',this)">Copier la légende</button>
 <button class="btn" onclick="cp('a{pid}',this)">Copier le texte alt</button>
 <a class="btn ghost" href="{pid}/a-publier/reel-boucle.mp4">Reel boucle</a>
-<a class="btn ghost" href="{vid}">⬇️ Vidéo (Facebook, YouTube)</a></div>
+<a class="btn ghost" href="{vid}">⬇️ Vidéo{' avec voix' if voiced else ''} (Facebook, YouTube)</a></div>
 <div class="act"><button class="btn" onclick="cp('m{pid}',this)">💬 Commentaire à épingler</button>
 <button class="btn" onclick="cp('f{pid}',this)">📘 Légende Facebook</button>
 <button class="btn" onclick="cp('y{pid}',this)">▶️ Titre YouTube</button>
