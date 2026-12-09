@@ -136,7 +136,14 @@ def index_page(posts: list[dict], hosted: bool = False) -> Path:
             vid = f"voix/{pid}.mp4"
         ttcap = html.escape(p.get("caption_tiktok", ""), quote=True)
         # commentaire à épingler (sources + question), titre et description YouTube, légende Facebook (sans hashtags)
-        pin = p.get("pinned_comment") or ("✓ Sources : " + " · ".join((s.get("label", "").split(" «")[0] if " «" in s.get("label", "") else s.get("label", "").split(",")[0]).strip(" ,") for s in p.get("sources", [])))
+        # sources du commentaire = la ligne « Sources : » de la légende (déjà rédigée, sans doublon), sinon générée et dédoublonnée
+        cap_src = re.search(r"^Sources? ?: ?(.+)$", p.get("caption") or "", re.M)
+        if cap_src:
+            src_txt = cap_src.group(1).strip()
+        else:
+            names = [(s.get("label", "").split(" «")[0] if " «" in s.get("label", "") else s.get("label", "").split(",")[0]).strip(" ,") for s in p.get("sources", [])]
+            src_txt = " · ".join(dict.fromkeys(n for n in names if n))
+        pin = p.get("pinned_comment") or ("✓ Sources : " + src_txt)
         if p.get("comment_q") and p["comment_q"] not in pin:
             pin += "\n" + p["comment_q"]
         ytt = p.get("yt_title") or re.sub(r"[*{}]|\bn\b", "", ((p.get("anim") or {}).get("captions") or [{}])[0].get("text", "")).strip()
