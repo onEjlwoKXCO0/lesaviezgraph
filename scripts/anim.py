@@ -645,7 +645,11 @@ def build_html(post: dict) -> str:
             '<g mask="url(#fade)"><g id="world"></g><g id="labels"></g></g><g id="mark"><circle r="20" fill="none" stroke-width="3"/><circle r="9"/></g>' \
             '<text id="hand" font-family="Hand" font-size="46" font-weight="700"></text></svg>'
     legend = html.escape(v.get("legend", ""))
-    data = json.dumps({"captions": a["captions"], "cta": cta, "visual": v, "duration": a["duration"],
+    sp = a.get("share_pop") or []
+    sp = [[x, 2.5] if isinstance(x, (int, float)) else [x["t"], x.get("dur", 2.5)] for x in sp]
+    sp_html = ('<div id="sp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'
+               '<path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9z"/></svg>partage</div>') if sp else ""
+    data = json.dumps({"sp": sp, "captions": a["captions"], "cta": cta, "visual": v, "duration": a["duration"],
                        "step": a.get("word_step", WORD_STEP)}, ensure_ascii=False)
     js = (ROOT / "assets/js").as_uri()
     libs = (f'<script src="{js}/d3-array.min.js"></script><script src="{js}/d3-geo.min.js"></script>'
@@ -693,6 +697,8 @@ h1{{font-family:Archivo;font-weight:900;font-size:78px;line-height:1.04;letter-s
 .counter .u{{font-family:Archivo;font-weight:900;font-size:46px}}
 #cta{{position:absolute;left:{SAFE['x0']}px;width:{SAFE['x1'] - SAFE['x0']}px;top:{SAFE['y0'] + 110}px;opacity:0}}
 #cta h1{{font-size:74px}}
+#sp{{position:absolute;right:{1080 - SAFE['x1']}px;top:{SAFE['y1'] - 96}px;display:flex;align-items:center;gap:14px;padding:16px 28px 16px 22px;border-radius:60px;background:{C['ink']};color:{C['paper']};font-family:Grotesk;font-weight:700;font-size:34px;letter-spacing:.01em;opacity:0;box-shadow:0 6px 18px rgba(0,0,0,.18)}}
+#sp svg{{width:40px;height:40px}}
 #cta .dev{{margin-top:70px;padding-top:34px;border-top:4px solid {C['ink']};font-family:Archivo;font-weight:900;font-size:64px;line-height:1.05;letter-spacing:-.03em}}
 #cta .fol{{margin-top:40px;display:flex;align-items:center;gap:26px}}
 .av{{width:124px;height:124px;flex:none;border-radius:50%;background:{C['paper']};box-shadow:inset 0 0 0 3px {C['line']};display:flex;align-items:center;justify-content:center}}
@@ -710,6 +716,7 @@ h1{{font-family:Archivo;font-weight:900;font-size:78px;line-height:1.04;letter-s
 <div class="counter" id="counter"><span class="n" id="cn">0</span><span class="u">{html.escape(v.get('counter_suffix', ''))}</span></div>
 <div id="cta"><h1>{cta_words}</h1><p class="dev">{devise}</p><div class="fol"><div class="av"><div>le<br>saviez<br>graph<div class="d">{dots}</div></div></div><div class="t">Suis @{BRAND.get('handle', 'lesaviezgraph').lstrip('@')}<span>Un fait vérifié par jour</span></div></div>
 <p class="srcl">{'<b>✓ Sources :</b> ' + html.escape(srcs) if srcs else ''}</p></div>
+{sp_html}
 <script>
 const D = {data};
 const clamp = (x, a=0, b=1) => Math.max(a, Math.min(b, x));
@@ -776,6 +783,10 @@ window.seek = function (t) {{
     cta.querySelector('.dev').style.opacity = ease((t - ctaT - cta.querySelectorAll('.w').length * cs) / 0.3);
     cta.querySelector('.fol').style.opacity = ease((t - ctaT - cta.querySelectorAll('.w').length * cs - 0.3) / 0.3);
     cta.querySelector('.srcl').style.opacity = ease((t - ctaT - cta.querySelectorAll('.w').length * cs - 0.5) / 0.3); }}
+  const sp = document.getElementById('sp');
+  if (sp) {{ let o = 0, x = 40;
+    for (const [t0, d] of (D.sp || [])) {{ if (t >= t0 && t < t0 + d) {{ const a = ease((t - t0) / 0.3), b = ease((t0 + d - t) / 0.3); o = Math.min(a, b); x = 40 * (1 - a); }} }}
+    sp.style.opacity = o; sp.style.transform = `translateX(${{x}}px)`; }}
 }};
 seek(0);
 </script></body></html>"""
