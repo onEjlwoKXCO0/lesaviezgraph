@@ -2448,7 +2448,17 @@
           "text": "Envoie ça à quelqu'un qui croit que le Groenland est *une petite île*.",
           "step": 0.14
         },
-        "sources": "Insee · Statbel · Statistics Greenland · CIA World Factbook"
+        "sources": "Insee · Statbel · Statistics Greenland · CIA World Factbook",
+        "share_pop": [
+          {
+            "t": 5.0,
+            "dur": 2.0
+          },
+          {
+            "t": 9.8,
+            "dur": 2.6
+          }
+        ]
       },
       "yt_title": "Combien de France dans le Groenland ? 🧊",
       "comment_q": "Tu aurais dit combien de France ? 🧊"
