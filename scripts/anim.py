@@ -634,6 +634,21 @@ def build_html(post: dict) -> str:
         visual = f'<div id="tl">{"".join(parts)}</div>'
     if v.get("type") == "lat":
         visual = '<svg id="lat" width="1080" height="560"></svg>'
+    if v.get("type") == "zeros":
+        # échiquier (image 0 pleine) puis « 1 » suivi de N zéros écrits en entier
+        back, pawn = "♜♞♝♛♚♝♞♜", "♟"
+        rows = [back, pawn * 8, "", "", "", "", "♙" * 8, "♖♘♗♕♔♗♘♖"]
+        sq = (SAFE["x1"] - SAFE["x0"]) // 8
+        cells = []
+        for r in range(8):
+            for c in range(8):
+                pc = rows[r][c] + "\ufe0e" if rows[r] else ""
+                cells.append(f'<i class="{"dk" if (r + c) % 2 else "lt"}" style="left:{c * sq}px;top:{r * sq}px;width:{sq}px;height:{sq}px">{pc}</i>')
+        cols = v.get("cols", 16)
+        zw = (SAFE["x1"] - SAFE["x0"]) // cols
+        ch = [("1", "")] + [("0", "")] * v["a"] + [("0", " acc")] * (v["b"] - v["a"])
+        digs = "".join(f'<b class="zd{k2}" style="left:{(k % cols) * zw}px;top:{(k // cols) * 66}px;width:{zw}px">{d}</b>' for k, (d, k2) in enumerate(ch))
+        visual = f'<div id="board" style="height:{8 * sq}px">{"".join(cells)}</div><div id="zz">{digs}</div>'
     zoom = v.get("type") in ("zoom", "fill", "fit")
     if zoom:
         visual = '<svg id="map" width="1080" height="1920"><defs>' + "".join(
@@ -699,6 +714,9 @@ h1{{font-family:Archivo;font-weight:900;font-size:78px;line-height:1.04;letter-s
 #cta h1{{font-size:74px}}
 #sp{{position:absolute;right:{1080 - SAFE['x1']}px;top:{SAFE['y1'] - 96}px;display:flex;align-items:center;gap:14px;padding:16px 28px 16px 22px;border-radius:60px;background:{C['ink']};color:{C['paper']};font-family:Grotesk;font-weight:700;font-size:34px;letter-spacing:.01em;opacity:0;box-shadow:0 6px 18px rgba(0,0,0,.18)}}
 #sp svg{{width:40px;height:40px}}
+#board{{position:relative}} #board i{{position:absolute;display:flex;align-items:center;justify-content:center;font-family:'DejaVu Sans';font-style:normal;font-size:72px;color:{C['ink']};line-height:1}}
+#board i.dk{{background:{C['line']}}} #board i.lt{{background:{C['paper']}}}
+#zz{{position:absolute;left:0;top:0;width:100%}} #zz b{{position:absolute;font-family:Archivo;font-weight:900;font-size:62px;line-height:66px;text-align:center;color:{C['ink']};opacity:0}} #zz b.acc{{color:{C['accent']}}}
 #cta .dev{{margin-top:70px;padding-top:34px;border-top:4px solid {C['ink']};font-family:Archivo;font-weight:900;font-size:64px;line-height:1.05;letter-spacing:-.03em}}
 #cta .fol{{margin-top:40px;display:flex;align-items:center;gap:26px}}
 .av{{width:124px;height:124px;flex:none;border-radius:50%;background:{C['paper']};box-shadow:inset 0 0 0 3px {C['line']};display:flex;align-items:center;justify-content:center}}
@@ -755,6 +773,16 @@ window.seek = function (t) {{
   if (v.type === 'race') raceSeek(t);
   if (v.type === 'timeline') tlSeek(t);
   if (v.type === 'lat') latSeek(t);
+  if (v.type === 'zeros') {{
+    const bd = document.getElementById('board'), zs = [...document.querySelectorAll('#zz b')];
+    document.getElementById('counter').style.opacity = 0;
+    bd.style.opacity = 1 - clamp((t - v.t_a + 0.1) / 0.4);
+    zs.forEach((z, k) => {{
+      const tk = k <= v.a ? v.t_a + (v.d_a || 2.4) * k / v.a : v.t_b + (v.d_b || 2.0) * (k - v.a - 1) / (v.b - v.a);
+      const o = ease((t - tk) / 0.12); z.style.opacity = o; z.style.transform = `scale(${{1.6 - 0.6 * o}})`;
+    }});
+    if (v.t_pulse) zs.slice(v.a + 1).forEach(z => {{ const p = clamp((t - v.t_pulse) / 0.5); z.style.transform += ` translateY(${{-10 * Math.sin(p * Math.PI)}}px)`; }});
+  }}
   if (v.counter_t !== undefined) {{ const cq = clamp((t - v.counter_t) / 0.3) * (1 - out);
     ctr.style.opacity = cq; document.getElementById('legend').style.opacity = cq; }}
   // compteurs dans les titres (« {{n}} »)

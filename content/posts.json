@@ -1593,7 +1593,7 @@
       ],
       "caption": "Montréal est plus au sud que Paris. Alors pourquoi il y fait près de 15 °C de moins en janvier ? ❄️\n\nMontréal est à 45,5° de latitude nord, Paris à 48,9°. Pourtant, en janvier, la moyenne est d'environ −9 °C à Montréal contre +5,4 °C à Paris.\n\nLa raison principale, selon des climatologues de Columbia : le vent d'ouest. À Paris, il arrive de l'Atlantique, qui reste doux en hiver. À Montréal, il a traversé un continent gelé. Le Gulf Stream joue, mais moins qu'on le croit.\n\n👉 Ton pire hiver, c'était où ?\n📩 Envoie ça à quelqu'un qui a déjà passé un hiver à Montréal.\n\nSources : Météo-France · Environnement Canada · Seager et al. (2002)\n\n#lesaviezvous #culturegenerale #funfacts #montreal #quebec",
       "alt_text": "Carte de l'Atlantique Nord : Montréal (45,5° N) est plus au sud que Paris (48,9° N). Pourtant la température moyenne de janvier est d'environ −9 °C à Montréal contre +5,4 °C à Paris, à cause des vents d'ouest.",
-      "publish_at": "2026-12-16T19:00:00+01:00",
+      "publish_at": "2026-12-17T19:00:00+01:00",
       "hook_options": [
         {
           "pattern": "Question (gagnant du test 05-07/12)",
@@ -1805,7 +1805,7 @@
       ],
       "caption": "Oxford ou l'Empire aztèque : lequel est le plus ancien ? 🏛️\n\nOn enseignait déjà à Oxford en 1096. Tenochtitlan, la capitale aztèque, n'a été fondée que vers 1325, et l'Empire aztèque est né en 1428 avant de tomber en 1521.\n\nAutrement dit : quand l'Empire aztèque s'effondre, Oxford enseigne depuis au moins 425 ans. Et l'université existe toujours.\n\n👉 Quel autre duo historique te retourne le cerveau ?\n📩 Envoie ça à quelqu'un qui confond toujours Moyen Âge et Antiquité.\n\nSources : University of Oxford · Britannica · National Geographic\n\n#lesaviezvous #culturegenerale #funfacts #histoire #oxford",
       "alt_text": "Frise chronologique proportionnelle : enseignement à Oxford attesté en 1096, fondation de Tenochtitlan vers 1325, naissance de l'Empire aztèque en 1428, chute en 1521. Oxford enseignait depuis 425 ans à la chute de l'empire.",
-      "publish_at": "2026-12-14T19:00:00+01:00",
+      "publish_at": "2026-12-15T19:00:00+01:00",
       "hook_options": [
         {
           "pattern": "Question (gagnant du test 05-07/12)",
@@ -1982,7 +1982,7 @@
       ],
       "caption": "MYTHO OU PAS ? Mammouths et pyramides ont-ils vécu en même temps ? 🦣\n\nRéponse : VRAI. Les derniers mammouths laineux vivaient sur l'île Wrangel, au nord-est de la Sibérie, et ont disparu il y a environ 4 000 ans. La Grande Pyramide de Khéops était déjà achevée depuis plus de 500 ans.\n\nBonus : les mammouths n'ont jamais croisé de dinosaures, séparés de plus de 60 millions d'années.\n\n👉 Tu avais voté quoi ?\n📩 Envoie ça à quelqu'un qui pense que les mammouths ont croisé les dinosaures.\n\nSources : Arppe et al. (2019) · Université d'Helsinki · Britannica\n\n#lesaviezvous #culturegenerale #funfacts #histoire #mammouth",
       "alt_text": "Question « Mytho ou pas ? » : des mammouths vivaient-ils encore quand la Grande Pyramide a été construite ? Réponse : vrai, les derniers ont disparu de l'île Wrangel il y a environ 4 000 ans, environ 500 ans après l'achèvement de la pyramide.",
-      "publish_at": "2026-12-15T19:00:00+01:00",
+      "publish_at": "2026-12-16T19:00:00+01:00",
       "hook_options": [
         {
           "pattern": "Question (gagnant du test 05-07/12)",
@@ -2227,7 +2227,7 @@
       "series": "vie",
       "status": "ready",
       "verified": "05/12/2026",
-      "publish_at": "2026-12-12T19:00:00+01:00",
+      "publish_at": "2026-12-14T19:00:00+01:00",
       "share_trigger": "TEST voix off (3/3). Objectifs 72 h : TikTok moyen ≥ 9 s, vues ≥ 1,3× la médiane des 3 vidéos question ; IG Reel ≥ 150 ; FB Reel ≥ 100.",
       "sources": [
         {
@@ -2470,7 +2470,7 @@
       "series": "combien-de-france",
       "status": "ready",
       "verified": "06/12/2026",
-      "publish_at": "2026-12-11T19:00:00+01:00",
+      "publish_at": "2026-12-12T19:00:00+01:00",
       "share_trigger": "TEST série « Combien de France ? » (2/3) : format série numérotée + image 0 forte (vraie France posée sur la carte). Objectifs 72 h : TikTok ≥ 300 vues, ≥ 1 partage, ≥ 1 abonné, moyen ≥ 7 s ; IG Reel ≥ 150 ; FB Reel ≥ 150 avec ≥ 20 % de vues de 3 s.",
       "pinned_comment": "✓ Sources : Geoscience Australia (7 688 287 km², 6e pays du monde) · Insee (543 940 km²) · Statbel (30 690 km²)",
       "sources": [
@@ -2717,6 +2717,121 @@
       },
       "yt_title": "Combien de France dans l'Antarctique ? 🐧",
       "comment_q": "Quel territoire pour la partie 4 ? 🌍"
+    },
+    {
+      "id": "021",
+      "pillar": "echelle",
+      "status": "ready",
+      "verified": "11/12/2026",
+      "publish_at": "2026-12-11T19:00:00+01:00",
+      "share_trigger": "NOUVEAU GENRE (échecs, public 80 % hommes 18-34) au format gagnant du 017 : image 0 pleine (échiquier) + voix + pastille. Objectifs 72 h : FB vues de 3 s ≥ 26 %, YT « ont continué » ≥ 24 %, TikTok ≥ 300 vues et moyen ≥ 6 s, ≥ 1 partage.",
+      "hook_options": {
+        "chosen": "Plus de parties d'échecs que d'atomes dans l'univers ?",
+        "others": [
+          "10^120 parties d'échecs. L'univers ? 10^80 atomes.",
+          "Personne ne jouera jamais toutes les parties d'échecs."
+        ]
+      },
+      "sources": [
+        {
+          "label": "Claude Shannon, « Programming a Computer for Playing Chess », Philosophical Magazine (1950) : ≈ 10^120 parties",
+          "url": "https://doi.org/10.1080/14786445008521796"
+        },
+        {
+          "label": "Wolfram MathWorld, Shannon Number (estimation 10^120)",
+          "url": "https://mathworld.wolfram.com/ShannonNumber.html"
+        },
+        {
+          "label": "Universe Today, How Many Atoms Are There in the Universe? (10^78 à 10^82)",
+          "url": "https://www.universetoday.com/36302/atoms-in-the-universe/"
+        },
+        {
+          "label": "Live Science, How many atoms are in the observable universe?",
+          "url": "https://www.livescience.com/how-many-atoms-in-universe.html"
+        }
+      ],
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Plus de parties d'*échecs* que d'atomes dans l'univers ?",
+          "sub": "Réponse : oui, et de loin."
+        },
+        {
+          "type": "bignum",
+          "kicker": "Atomes dans l'univers observable",
+          "number": "≈ 10^80",
+          "label": "un 1 suivi de 80 zéros"
+        },
+        {
+          "type": "bignum",
+          "kicker": "Parties d'échecs possibles",
+          "number": "≈ 10^120",
+          "label": "l'estimation de Shannon (1950)"
+        },
+        {
+          "type": "cta",
+          "target": "qui pense avoir tout vu aux échecs"
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "caption": "Plus de parties d'échecs possibles que d'atomes dans l'univers ? ♟️ Oui, et de loin.\n\nLes atomes de l'univers observable : environ 10^80 (les estimations vont de 10^78 à 10^82, Universe Today). Les parties d'échecs possibles : environ 10^120, l'estimation de Claude Shannon en 1950. Soit 40 zéros de plus.\n\nEt chaque zéro multiplie par 10.\n\n👉 Tu joues aux échecs ?\n📩 Envoie ça à quelqu'un qui pense avoir tout vu aux échecs.\n\nSources : Shannon (1950), Wolfram MathWorld, Universe Today, Live Science\n\n#echecs #chess #culturegenerale #lesaviezvous #funfacts",
+      "caption_tiktok": "Plus de parties d'échecs que d'atomes dans l'univers ? ♟️ Environ 10^120 parties possibles (Shannon, 1950) contre 10^80 atomes. Tu joues aux échecs ? 👇 Sources : Shannon, MathWorld, Universe Today\n#echecs #chess #culturegenerale #lesaviezvous #funfacts",
+      "alt_text": "Échiquier en position de départ, puis le nombre d'atomes de l'univers écrit en entier (un 1 et 80 zéros), puis 40 zéros orange ajoutés pour les parties d'échecs possibles.",
+      "yt_title": "Plus de parties d'échecs que d'atomes dans l'univers ? ♟️",
+      "comment_q": "Tu joues aux échecs ? ♟️",
+      "anim": {
+        "duration": 21.0,
+        "word_step": 0.28,
+        "visual": {
+          "type": "zeros",
+          "a": 80,
+          "b": 120,
+          "cols": 16,
+          "t_a": 3.5,
+          "d_a": 2.4,
+          "t_b": 7.6,
+          "d_b": 2.0,
+          "t_pulse": 11.8
+        },
+        "captions": [
+          {
+            "t": 0,
+            "text": "Plus de parties d'*échecs* que d'atomes dans l'univers ?"
+          },
+          {
+            "t": 3.2,
+            "text": "Atomes dans l'univers observable : *environ 80 zéros*."
+          },
+          {
+            "t": 7.2,
+            "text": "Parties d'échecs possibles : *environ 120 zéros*.",
+            "sub": "Envoie ça à un joueur d'échecs."
+          },
+          {
+            "t": 11.6,
+            "text": "*40 zéros* de plus.",
+            "sub": "Et chaque zéro multiplie par 10."
+          }
+        ],
+        "cta": {
+          "t": 15.2,
+          "text": "Envoie ça à quelqu'un qui pense avoir *tout vu aux échecs*.",
+          "step": 0.14
+        },
+        "sources": "Shannon 1950 · Wolfram MathWorld · Universe Today · Live Science",
+        "share_pop": [
+          {
+            "t": 6.0,
+            "dur": 2.0
+          },
+          {
+            "t": 9.8,
+            "dur": 2.6
+          }
+        ]
+      }
     }
   ]
 }
