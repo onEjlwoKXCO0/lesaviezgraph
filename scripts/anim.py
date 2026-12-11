@@ -738,8 +738,9 @@ window.seek = function (t) {{
   // légendes : chacune visible de son t jusqu'au t de la suivante (fondu de 0,2 s)
   caps.forEach((el, i) => {{
     const t0 = D.captions[i].t, t1 = i + 1 < caps.length ? D.captions[i + 1].t : ctaT;
-    const vis = t >= t0 && t < t1 + 0.2;
-    el.style.opacity = vis ? (t < t1 ? 1 : 1 - (t - t1) / 0.2) : 0;
+    // l'ancien texte disparaît AVANT le nouveau (jamais deux textes superposés)
+    const vis = t >= t0 && t < t1;
+    el.style.opacity = vis ? Math.min(1, (t1 - t) / 0.18) : 0;
     if (vis) reveal(el, t0, t, i === 0);
   }});
   // visuel

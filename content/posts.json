@@ -2227,7 +2227,7 @@
       "series": "vie",
       "status": "ready",
       "verified": "05/12/2026",
-      "publish_at": "2026-12-11T19:00:00+01:00",
+      "publish_at": "2026-12-12T19:00:00+01:00",
       "share_trigger": "TEST voix off (3/3). Objectifs 72 h : TikTok moyen ≥ 9 s, vues ≥ 1,3× la médiane des 3 vidéos question ; IG Reel ≥ 150 ; FB Reel ≥ 100.",
       "sources": [
         {
@@ -2470,7 +2470,7 @@
       "series": "combien-de-france",
       "status": "ready",
       "verified": "06/12/2026",
-      "publish_at": "2026-12-12T19:00:00+01:00",
+      "publish_at": "2026-12-11T19:00:00+01:00",
       "share_trigger": "TEST série « Combien de France ? » (2/3) : format série numérotée + image 0 forte (vraie France posée sur la carte). Objectifs 72 h : TikTok ≥ 300 vues, ≥ 1 partage, ≥ 1 abonné, moyen ≥ 7 s ; IG Reel ≥ 150 ; FB Reel ≥ 150 avec ≥ 20 % de vues de 3 s.",
       "pinned_comment": "✓ Sources : Geoscience Australia (7 688 287 km², 6e pays du monde) · Insee (543 940 km²) · Statbel (30 690 km²)",
       "sources": [
@@ -2577,7 +2577,17 @@
           "text": "Envoie ça à quelqu'un qui veut faire *le tour de l'Australie* en une semaine.",
           "step": 0.14
         },
-        "sources": "Insee · Statbel · Geoscience Australia · Geoscience Australia"
+        "sources": "Insee · Statbel · Geoscience Australia · Geoscience Australia",
+        "share_pop": [
+          {
+            "t": 5.4,
+            "dur": 2.0
+          },
+          {
+            "t": 10.2,
+            "dur": 2.6
+          }
+        ]
       },
       "yt_title": "Combien de France dans l'Australie ? 🦘",
       "comment_q": "Quel pays pour la suite de la série ? 🌍"
