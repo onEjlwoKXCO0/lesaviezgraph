@@ -1,0 +1,1 @@
+Échiquier en position de départ, puis le nombre d'atomes de l'univers écrit en entier (un 1 et 80 zéros), puis 40 zéros orange ajoutés pour les parties d'échecs possibles.
