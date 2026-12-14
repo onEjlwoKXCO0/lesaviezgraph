@@ -2875,7 +2875,29 @@
       "caption_tiktok": "Combien de France dans la Russie ? 🌍 Environ 31 France à taille réelle, ou plus de 550 Belgique : plus grande que l'Antarctique. Partie 4 de « Combien de France ? ». Et toi, tu aurais dit combien ? 👇 Prochain épisode : la Chine. Sources : CIA World Factbook, Britannica, Insee, Statbel\n#russie #geographie #culturegenerale #lesaviezvous #funfacts",
       "alt_text": "Globe satellite : un avion part de France vers la Russie, le contour de la Russie se dessine, puis 31 formes de la France à taille réelle la remplissent. Compteur de 557 Belgique et barres comparant la Russie (17,1 millions de km²) à l'Antarctique (environ 14,1 millions de km²).",
       "yt_title": "Combien de France dans la Russie ? 🌍",
-      "comment_q": "Et toi, tu aurais dit combien ? 🤔"
+      "comment_q": "Et toi, tu aurais dit combien ? 🤔",
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Combien de *France* dans la Russie ?",
+          "sub": "Réponse : ≈ 31 France, et plus de 550 Belgique."
+        },
+        {
+          "type": "bignum",
+          "kicker": "La Russie ≈",
+          "number": "31 France",
+          "label": "en surface, à taille réelle."
+        },
+        {
+          "type": "bignum",
+          "kicker": "et plus de",
+          "number": "550 Belgique",
+          "label": "en surface."
+        },
+        {
+          "type": "sources"
+        }
+      ]
     }
   ]
 }
