@@ -2835,6 +2835,47 @@
         ]
       },
       "reminded_at": "2026-12-12T03:46+00:00"
+    },
+    {
+      "id": "022",
+      "pillar": "echelle",
+      "series": "combien-de-france",
+      "status": "ready",
+      "verified": "14/12/2026",
+      "publish_at": "2026-12-14T21:00:00+01:00",
+      "share_trigger": "TEST « zéro injonction » (série Combien de France ?, partie 4) : plus de « Envoie ça à… » ni de pastille « partage » ni de « Suis » ; fin = vraie question + « Prochain épisode : la Chine ». Ajouts visuels : avion France→Russie, contour qui se dessine, flèche « 1 France », zooms. Comparer au 019 : envois/portée, commentaires/vues, abonnés/vues. Objectifs 72 h : TikTok ≥ 300 vues et moyen ≥ 7 s ; IG Reel ≥ 1 000 ; FB ≥ 2 000 vues ; ≥ 5 commentaires au total.",
+      "pinned_comment": "✓ Sources : CIA World Factbook et Britannica (17,1 millions de km²) · Insee (543 940 km²) · Statbel (30 690 km²) · Britannica et U.S. Antarctic Program (Antarctique ≈ 14 à 14,2 millions de km²)",
+      "sources": [
+        {
+          "label": "CIA World Factbook, Russia (17 098 242 km²)",
+          "url": "https://www.cia.gov/the-world-factbook/countries/russia/"
+        },
+        {
+          "label": "Encyclopædia Britannica, Russia (17 098 246 km²)",
+          "url": "https://www.britannica.com/place/Russia"
+        },
+        {
+          "label": "Insee via Observatoire des territoires, superficie de la France métropolitaine (543 940 km²)",
+          "url": "https://www.observatoire-des-territoires.gouv.fr/index.php/superficie-cadastrale"
+        },
+        {
+          "label": "Statbel, superficie de la Belgique 2025 (30 690 km²)",
+          "url": "https://statbel.fgov.be/en/themes/housing/land-use-according-land-register"
+        },
+        {
+          "label": "Encyclopædia Britannica, Antarctica (environ 14,2 millions de km²)",
+          "url": "https://www.britannica.com/place/Antarctica"
+        },
+        {
+          "label": "U.S. Antarctic Program (NSF), Antarctic Basics (environ 14 millions de km² ; aucun pays ne possède l'Antarctique)",
+          "url": "https://www.usap.gov/USAPgov/travelAndDeployment/documents/ParticipantGuide-AntarcticBasics.pdf"
+        }
+      ],
+      "caption": "Combien de France dans la Russie ? 🌍 Environ 31.\n\nLa Russie fait 17,1 millions de km² (CIA World Factbook, Britannica), la France métropolitaine 543 940 km² (Insee) : environ 31 France posées à taille réelle, ou plus de 550 Belgique (Statbel). Elle est même plus grande que l'Antarctique (environ 14 millions de km²).\n\n👉 Et toi, tu aurais dit combien ?\nProchain épisode : la Chine.\n\nSources : CIA World Factbook · Britannica · Insee · Statbel · U.S. Antarctic Program\n\n#lesaviezvous #culturegenerale #funfacts #geographie #russie",
+      "caption_tiktok": "Combien de France dans la Russie ? 🌍 Environ 31 France à taille réelle, ou plus de 550 Belgique : plus grande que l'Antarctique. Partie 4 de « Combien de France ? ». Et toi, tu aurais dit combien ? 👇 Prochain épisode : la Chine. Sources : CIA World Factbook, Britannica, Insee, Statbel\n#russie #geographie #culturegenerale #lesaviezvous #funfacts",
+      "alt_text": "Globe satellite : un avion part de France vers la Russie, le contour de la Russie se dessine, puis 31 formes de la France à taille réelle la remplissent. Compteur de 557 Belgique et barres comparant la Russie (17,1 millions de km²) à l'Antarctique (environ 14,1 millions de km²).",
+      "yt_title": "Combien de France dans la Russie ? 🌍",
+      "comment_q": "Et toi, tu aurais dit combien ? 🤔"
     }
   ]
 }
