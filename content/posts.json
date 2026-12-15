@@ -2900,6 +2900,65 @@
         }
       ],
       "reminded_at": "2026-12-15T10:57+00:00"
+    },
+    {
+      "id": "023",
+      "pillar": "echelle",
+      "series": "combien-de-france",
+      "status": "ready",
+      "verified": "15/12/2026",
+      "publish_at": "2026-12-15T19:00:00+01:00",
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Combien de *France* dans la Chine ?",
+          "sub": "Réponse : presque 18 France, et plus de 300 Belgique."
+        },
+        {
+          "type": "bignum",
+          "kicker": "La Chine ≈",
+          "number": "17,6 France",
+          "label": "en surface, à taille réelle."
+        },
+        {
+          "type": "bignum",
+          "kicker": "et pourtant",
+          "number": "1 seule heure",
+          "label": "pour tout le pays : celle de Pékin."
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "share_trigger": "Série Combien de France ? partie 5. Suite du test « zéro injonction » (2e vidéo sur 3) : fin = question + « Prochain épisode : l'Algérie ». Nouveau : rebondissement des fuseaux horaires (5 bandes → 1 seule heure). Comparer à 019 et 022 : temps moyen TikTok (022 : 17,6 s), abandon IG, % qui continuent YT, envois et commentaires pour 100 vues. Objectifs 72 h : TikTok ≥ 300 vues et ≥ 15 s ; IG ≥ 500 ; YT ≥ 1 200 ; FB ≥ 1 000 ; ≥ 5 commentaires au total.",
+      "pinned_comment": "✓ Sources : CIA World Factbook (9 596 960 km²) et Britannica (9 572 900 km²) · Insee (France 543 940 km²) · Statbel (Belgique 30 690 km²) · timeanddate.com (un seul fuseau officiel, UTC+8)",
+      "sources": [
+        {
+          "label": "CIA World Factbook, China (9 596 960 km²)",
+          "url": "https://www.cia.gov/the-world-factbook/countries/china/"
+        },
+        {
+          "label": "Encyclopædia Britannica, China (9 572 900 km²)",
+          "url": "https://www.britannica.com/place/China"
+        },
+        {
+          "label": "Insee via Observatoire des territoires, superficie de la France métropolitaine (543 940 km²)",
+          "url": "https://www.observatoire-des-territoires.gouv.fr/index.php/superficie-cadastrale"
+        },
+        {
+          "label": "Statbel, superficie de la Belgique 2025 (30 690 km²)",
+          "url": "https://statbel.fgov.be/en/themes/housing/land-use-according-land-register"
+        },
+        {
+          "label": "timeanddate.com, China has only one time zone",
+          "url": "https://www.timeanddate.com/time/china/one-time-zone.html"
+        }
+      ],
+      "caption": "Combien de France dans la Chine ? 🌏 Presque 18.\n\nLa Chine fait environ 9,6 millions de km² (CIA World Factbook, Britannica), la France métropolitaine 543 940 km² (Insee) : environ 17,6 France posées à taille réelle, ou plus de 300 Belgique (Statbel). Et pourtant, tout le pays vit à la même heure, celle de Pékin, alors qu'il s'étend sur environ 5 fuseaux horaires (timeanddate.com).\n\n👉 Et toi, tu aurais dit combien ?\nProchain épisode : l'Algérie.\n\nSources : CIA World Factbook · Britannica · Insee · Statbel · timeanddate.com\n\n#lesaviezvous #culturegenerale #funfacts #geographie #chine",
+      "caption_tiktok": "Combien de France dans la Chine ? 🌏 Presque 18 France à taille réelle, ou plus de 300 Belgique. Et pourtant, un seul fuseau horaire pour tout le pays. Partie 5 de « Combien de France ? ». Et toi, tu aurais dit combien ? 👇 Prochain épisode : l'Algérie. Sources : CIA World Factbook, Britannica, Insee, Statbel, timeanddate\n#chine #geographie #culturegenerale #lesaviezvous #funfacts",
+      "alt_text": "Globe satellite : un avion part de France vers la Chine, le contour de la Chine se dessine, puis 18 formes de la France à taille réelle la remplissent (la dernière à moitié). Compteur de 312 Belgique. Cinq bandes de fuseaux horaires affichent 9 h à 13 h, puis toutes passent à 12 h, l'heure de Pékin.",
+      "yt_title": "Combien de France dans la Chine ? 🌏",
+      "comment_q": "Et toi, tu aurais dit combien ? 🤔"
     }
   ]
 }
