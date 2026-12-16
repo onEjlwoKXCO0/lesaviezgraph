@@ -2961,6 +2961,65 @@
       "yt_title": "Combien de France dans la Chine ? 🌏",
       "comment_q": "Et toi, tu aurais dit combien ? 🤔",
       "reminded_at": "2026-12-16T04:59+00:00"
+    },
+    {
+      "id": "024",
+      "pillar": "echelle",
+      "series": "combien-de-france",
+      "status": "ready",
+      "verified": "16/12/2026",
+      "publish_at": "2026-12-16T19:00:00+01:00",
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Combien de *France* dans l'Algérie ?",
+          "sub": "Réponse : plus de 4 France, et environ 78 Belgique."
+        },
+        {
+          "type": "bignum",
+          "kicker": "L'Algérie ≈",
+          "number": "4,4 France",
+          "label": "en surface, à taille réelle."
+        },
+        {
+          "type": "bignum",
+          "kicker": "plus grand pays d'Afrique",
+          "number": "depuis 2011",
+          "label": "avant, c'était le Soudan."
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "share_trigger": "Série Combien de France ? partie 6. Test « zéro injonction » (3e vidéo sur 3) + question « Tu regardes depuis quel pays ? » désormais aussi dans la voix. Rebondissement : plus grand pays d'Afrique seulement depuis 2011 (scission du Soudan). Hypothèse : audience franco-algérienne → partages. Comparer à 022 et 023 : commentaires pour 100 vues, envois, temps moyen TikTok, % qui continuent YT. Objectifs 72 h : TikTok ≥ 200 vues ; IG ≥ 300 ; YT ≥ 1 200 ; FB ≥ 1 000 ; ≥ 5 commentaires au total dont ≥ 2 qui disent leur pays.",
+      "pinned_comment": "Tu regardes depuis quel pays ? 🌍 Le tien sera peut-être le prochain.\n\n✓ Sources : Universalis (2 381 741 km²) · Larousse (« quatre fois plus vaste que la France ») · Insee (543 940 km²) · Statbel (30 690 km²) · Oxford Business Group (plus grand pays d'Afrique depuis 2011)",
+      "sources": [
+        {
+          "label": "Encyclopædia Universalis, Algérie (2 381 741 km²)",
+          "url": "https://www.universalis.fr/encyclopedie/algerie/1-geographie/"
+        },
+        {
+          "label": "Larousse, Algérie (plus grand pays d'Afrique, quatre fois plus vaste que la France)",
+          "url": "https://www.larousse.fr/encyclopedie/pays/wd/104806"
+        },
+        {
+          "label": "Insee via Observatoire des territoires, superficie de la France métropolitaine (543 940 km²)",
+          "url": "https://www.observatoire-des-territoires.gouv.fr/index.php/superficie-cadastrale"
+        },
+        {
+          "label": "Statbel, superficie de la Belgique 2025 (30 690 km²)",
+          "url": "https://statbel.fgov.be/en/themes/housing/land-use-according-land-register"
+        },
+        {
+          "label": "Oxford Business Group, l'Algérie plus grand pays d'Afrique depuis l'indépendance du Soudan du Sud (2011)",
+          "url": "https://oxfordbusinessgroup.com/reports/algeria/2017-report/economy/budding-oasis-the-saharan-country-is-adapting-to-changing-market-conditions"
+        }
+      ],
+      "caption": "Combien de France dans l'Algérie ? 🌍 Plus de 4.\n\nL'Algérie fait 2 381 741 km² (Universalis), la France métropolitaine 543 940 km² (Insee) : environ 4,4 France posées à taille réelle, ou environ 78 Belgique (Statbel). C'est le plus grand pays d'Afrique… mais seulement depuis 2011 : avant, c'était le Soudan, jusqu'à l'indépendance du Soudan du Sud (Oxford Business Group).\n\n👉 Tu regardes depuis quel pays ? 🌍 Le tien sera peut-être le prochain.\nProchain épisode : une vidéo spéciale.\n\nSources : Universalis · Larousse · Insee · Statbel · Oxford Business Group\n\n#lesaviezvous #culturegenerale #funfacts #geographie #algerie",
+      "caption_tiktok": "Combien de France dans l'Algérie ? 🌍 Plus de 4 France à taille réelle, ou environ 78 Belgique. Le plus grand pays d'Afrique… mais seulement depuis 2011. Partie 6 de « Combien de France ? ». Tu regardes depuis quel pays ? 👇 Prochain épisode : une vidéo spéciale. Sources : Universalis, Larousse, Insee, Statbel\n#algerie #geographie #culturegenerale #lesaviezvous #funfacts",
+      "alt_text": "Globe satellite : un avion part de France vers l'Algérie, le contour de l'Algérie se dessine, puis 4 formes de la France à taille réelle la remplissent, et une 5e à moitié. Compteur de 78 Belgique. Le Soudan d'avant 2011 apparaît en entier, puis le Soudan du Sud s'en détache et l'Algérie devient numéro 1 en Afrique.",
+      "yt_title": "Combien de France dans l'Algérie ? 🌍",
+      "comment_q": "Tu regardes depuis quel pays ? 🌍"
     }
   ]
 }
