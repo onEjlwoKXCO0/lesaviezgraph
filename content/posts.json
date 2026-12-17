@@ -3022,6 +3022,54 @@
       "yt_title": "Combien de France dans l'Algérie ? 🌍",
       "comment_q": "Tu regardes depuis quel pays ? 🌍",
       "reminded_at": "2026-12-16T22:57+00:00"
+    },
+    {
+      "id": "025",
+      "pillar": "echelle",
+      "series": "special",
+      "status": "ready",
+      "verified": "17/12/2026",
+      "publish_at": "2026-12-17T19:30:00+01:00",
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Quel pays a le plus de *fuseaux horaires* ?",
+          "sub": "Ni la Russie, ni les États-Unis."
+        },
+        {
+          "type": "bignum",
+          "kicker": "Record du monde",
+          "number": "12 fuseaux",
+          "label": "la France, grâce à l'outre-mer."
+        },
+        {
+          "type": "bignum",
+          "kicker": "Midi à Paris =",
+          "number": "23 h",
+          "label": "à Wallis-et-Futuna (en hiver)."
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "share_trigger": "Vidéo spéciale (nouveau concept, hors série « Combien de France ? »). Test : ouverture totalement différente (globe + 24 méridiens, pas l'Europe orange) et sujet « piège » (on attend la Russie). Mesure : 1re vague TikTok (22-24 : ~75 vues), temps moyen, commentaires « je pensais la Russie ». Fin : teaser « Demain : la plus longue frontière de la France » (indice : pas en Europe). Objectifs 72 h : TikTok ≥ 200 vues ; IG ≥ 300 ; YT ≥ 800 ; FB ≥ 1 000 ; ≥ 5 commentaires.",
+      "pinned_comment": "Tu regardes depuis quel pays ? 🌍\n\n✓ Sources : Guinness World Records (France : 12 fuseaux, 13 une partie de l'année) · timeanddate.com (Russie et États-Unis : 11 chacun ; Wallis-et-Futuna UTC+12, Paris UTC+1 en hiver)",
+      "sources": [
+        {
+          "label": "Guinness World Records, Country with the most time zones (France : 12, 13 une partie de l'année)",
+          "url": "https://www.guinnessworldrecords.com/world-records/584626-country-with-the-most-time-zones"
+        },
+        {
+          "label": "timeanddate.com, Time zones currently being used in France (12 ; Russie et États-Unis : 11)",
+          "url": "https://www.timeanddate.com/time/zone/france"
+        }
+      ],
+      "caption": "Quel pays a le plus de fuseaux horaires au monde ? 🌍 Ni la Russie, ni les États-Unis (11 chacun) : c'est la France, avec 12, grâce à l'outre-mer (Guinness World Records). Quand il est midi à Paris en hiver, il est déjà 23 h à Wallis-et-Futuna.\n\n👉 Tu regardes depuis quel pays ? 🌍\nDemain : la plus longue frontière de la France (indice : elle n'est pas en Europe).\n\nSources : Guinness World Records · timeanddate.com\n\n#lesaviezvous #culturegenerale #funfacts #geographie #france",
+      "caption_tiktok": "Quel pays a le plus de fuseaux horaires au monde ? 🌍 Pas la Russie, pas les États-Unis : la France, avec 12 grâce à l'outre-mer (Guinness World Records). Midi à Paris = 23 h à Wallis-et-Futuna. Tu regardes depuis quel pays ? 👇 Demain : la plus longue frontière de la France. Sources : Guinness World Records, timeanddate\n#france #geographie #culturegenerale #lesaviezvous #funfacts",
+      "caption_facebook": "Quel pays a le plus de fuseaux horaires au monde ? 🌍 Ni la Russie, ni les États-Unis : la France, avec 12, grâce à l'outre-mer.\n\n👉 Tu regardes depuis quel pays ?\nDemain : la plus longue frontière de la France.\n\n#lesaviezvous #culturegenerale #funfacts #geographie #france",
+      "alt_text": "Globe satellite couvert de 24 méridiens. La Russie puis les États-Unis s'allument avec le chiffre 11, puis la France passe en orange avec 12. Le globe fait le tour du monde et 12 points orange apparaissent sur les territoires d'outre-mer avec leur décalage horaire. Paris est au soleil à 12:00, Wallis-et-Futuna dans la nuit à 23:00.",
+      "yt_title": "Quel pays a le plus de fuseaux horaires au monde ? 🌍",
+      "comment_q": "Tu regardes depuis quel pays ? 🌍"
     }
   ]
 }
