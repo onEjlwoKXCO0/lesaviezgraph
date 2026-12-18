@@ -3072,6 +3072,65 @@
       "yt_title": "Quel pays a le plus de fuseaux horaires au monde ? 🌍",
       "comment_q": "Tu regardes depuis quel pays ? 🌍",
       "reminded_at": "2026-12-17T20:43+00:00"
+    },
+    {
+      "id": "026",
+      "pillar": "echelle",
+      "series": "test-ouverture",
+      "status": "ready",
+      "verified": "18/12/2026",
+      "publish_at": "2026-12-18T19:00:00+01:00",
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Sa plus longue frontière : *le Brésil*",
+          "sub": "730 km, en pleine Amazonie."
+        },
+        {
+          "type": "bignum",
+          "kicker": "France – Brésil",
+          "number": "730 km",
+          "label": "plus que l'Espagne ou la Belgique (moins de 700 km)."
+        },
+        {
+          "type": "bignum",
+          "kicker": "Le long d'un seul fleuve",
+          "number": "+ de 400 km",
+          "label": "l'Oyapock, entre la Guyane et le Brésil."
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "hook_options": {
+        "chosen": "Sa plus longue frontière : le Brésil (question + réponse d'un souffle)",
+        "others": [
+          "Non, la plus longue frontière française n'est pas en Europe (Myth-Busting)",
+          "730 km : la plus longue frontière française est au Brésil (Data-Driven)"
+        ]
+      },
+      "share_trigger": "TEST 1 (ouverture, vidéo 1/7, 18-25/12) : réponse dans la voix dès 0 s (« La plus longue frontière de la France ? Avec le Brésil. » d'un souffle), « 730 km » à l'écran à 0,6 s, frontière allumée dès l'image 0, une ligne de texte. Reste inchangé (durée ~27 s, question finale, 19 h, sujet géo). Mesures : TikTok part encore là à 3 s / temps moyen (base 10,2 s), Instagram abandon (base 41 %), Facebook vues de 3 s / lectures (base 41 %), YouTube « Stayed to watch ». Objectifs 72 h : TikTok ≥ 200, IG ≥ 300, YT ≥ 800, FB ≥ 1 000.",
+      "pinned_comment": "Tu regardes depuis quel pays ? 🌍\n\nPourquoi la Guyane est française : la France s'y installe en 1643, et elle devient un département français en 1946, comme la Martinique ou La Réunion. La frontière avec le Brésil a été tranchée en 1900 par… la Suisse, choisie comme arbitre. La France réclamait un territoire bien plus grand, et elle a perdu.\n\n✓ Sources : Sénat · CNES · Universalis · Vie publique",
+      "sources": [
+        {
+          "label": "Sénat, rapport d'information n° 846 (2022-2023) : « une frontière de plus de 730 km, la plus longue frontière terrestre française »",
+          "url": "https://www.senat.fr/rap/r22-846/r22-84621.html"
+        },
+        {
+          "label": "CNES Géoimage, Guyane française / Brésil : 730 km, dont 430 km le long de l'Oyapock",
+          "url": "https://cnes.fr/geoimage/guyane-francaise-bresil-frontiere-dun-territoire-longtemps-conteste-une-difficile-cooperation"
+        },
+        {
+          "label": "APHG, longueur des frontières françaises (Brésil 730, Belgique 659, Espagne 623 km)",
+          "url": "https://www.aphg.fr/IMG/pdf/conf_aphg_frontie_res_fom_28.9_23.pdf"
+        }
+      ],
+      "caption": "La plus longue frontière de la France ? Avec le Brésil. 🌎 730 km en pleine Amazonie, grâce à la Guyane, département français depuis 1946 : plus que la frontière avec l'Espagne ou la Belgique (moins de 700 km chacune). Dont plus de 400 km le long d'un seul fleuve, l'Oyapock.\n\n👉 Tu regardes depuis quel pays ? 🌍\nDemain : l'endroit le plus isolé de la Terre.\n\nSources : Sénat · CNES · APHG\n\n#lesaviezvous #culturegenerale #funfacts #geographie #france",
+      "caption_tiktok": "La plus longue frontière de la France ? Avec le Brésil 🌎 730 km en pleine Amazonie, grâce à la Guyane. Plus longue qu'avec l'Espagne ou la Belgique. Tu regardes depuis quel pays ? 👇 Demain : l'endroit le plus isolé de la Terre. Sources : Sénat, CNES, APHG\n#france #geographie #culturegenerale #lesaviezvous #funfacts",
+      "caption_facebook": "La plus longue frontière de la France ? Avec le Brésil. 🌎 730 km en pleine Amazonie, grâce à la Guyane.\n\n👉 Tu regardes depuis quel pays ?\nDemain : l'endroit le plus isolé de la Terre.",
+      "alt_text": "Globe satellite centré sur la Guyane : la frontière avec le Brésil brille en orange avec l'étiquette 730 km. La caméra recule sur l'Amazonie, vole jusqu'à l'Europe où l'Espagne et la Belgique sont marquées « moins de 700 km », revient en Guyane par un arc depuis Paris, puis le fleuve Oyapock se dessine en bleu. Fin : le globe tourne vers le Pacifique Sud, où un point d'interrogation marque l'endroit le plus isolé de la Terre et une station spatiale passe au-dessus.",
+      "yt_title": "La plus longue frontière de la France ? Avec le Brésil 🌎",
+      "comment_q": "Tu regardes depuis quel pays ? 🌍"
     }
   ]
 }
