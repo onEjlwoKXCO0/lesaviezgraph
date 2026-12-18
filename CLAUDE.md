@@ -120,6 +120,15 @@ Proposer plusieurs variantes d'accroche. **Pas de putaclic trompeur**, ni de pro
 5. A/B Facebook : aucune preuve officielle d'effet sur la diffusion (2 cas seulement). Trial Reels : 1 000 abonnés minimum.
 6. Plan : test 1 ouverture (18-25/12) → test 2 fait non géo montré sur le globe (26/12-01/01, test d'identité) → janvier : A/B Facebook, deviner avant la réponse, pays de l'audience, fin intégrée, boucle, 35-45 s, volume. Chiffres définitifs relevés à 72 h avant toute conclusion.
 
+**Contrôle obligatoire AVANT d'envoyer un texte de voix ou un script (exigence du 18/12/2026 : « je ne devrais plus avoir à te le signaler »).** Le 18/12, l'utilisateur a dû relever 3 fois le même script (Guyane non expliquée, teaser incompréhensible et sans lien avec le planning, ouverture non conforme au test en cours). Désormais, Claude relit chaque texte contre cette liste, le corrige seul, et ne l'envoie qu'une fois tout coché. Il indique en une ligne sous le texte « Contrôlé : test en cours, compréhension, teaser, sources ».
+1. **Test en cours** : relire la règle du test actif (ci-dessus, point 6, et le journal). Test d'ouverture : réponse dans la voix dès 0 s (question et réponse d'un seul souffle, sans pause), chiffre à l'écran avant 2 s, une seule ligne de 6-8 mots, tout le reste inchangé (durée, fin, heure, type de sujet).
+2. **Compréhension hors de France** (Belgique, Canada, Algérie, Afrique) : toute notion qu'ils peuvent ignorer (Guyane, outre-mer, institutions, sigles) est expliquée en 3-4 mots dans la voix ; le détail va dans le commentaire épinglé.
+3. **Teaser de fin** : compréhensible sans contexte, en une phrase concrète, et aligné sur le planning réel (le sujet annoncé est bien celui qui sort au prochain créneau). Toute promesse est tenue.
+4. **Accroche** : skill viral-hook-creator (3 variantes, 3 patterns), la meilleure gardée, les 2 autres notées dans le journal / `hook_options`.
+5. **Vérité et sources** : chaque chiffre et chaque affirmation vérifiés (2 sources), la nuance trouvée pendant la vérification va dans le commentaire épinglé (« Bonus »).
+6. **Diction** : consignes de ton phrase par phrase, prononciation des noms difficiles, nombres écrits comme ils se disent.
+7. **Une seule variable** : le texte ne change rien d'autre que ce que le test prévoit.
+
 **Premier chantier : audit de croissance** (rien n'est reconstruit pendant l'audit).
 1. Comprendre l'infrastructure : automatisation, workflows, intégrations, données disponibles ; ce qui marche et ce qui peut s'améliorer.
 2. Auditer TikTok, Instagram et Facebook séparément : forces, faiblesses, opportunités, écarts.
