@@ -118,7 +118,7 @@ Proposer plusieurs variantes d'accroche. **Pas de putaclic trompeur**, ni de pro
 3. Les comptes qui percent : une idée de départ comprise en 1 s (rituel), une émotion (vertige d'échelle, fierté), une place pour le pays du spectateur ; côté francophone, quiz / devinettes et comptes incarnés. Le partage vient de l'émerveillement et de l'identité.
 4. Règles anti-appât : Meta pénalise les demandes explicites de votes, partages, commentaires, tags, likes ; TikTok exclut les « like contre like » et fausses incitations. « Tu regardes depuis quel pays ? » = zone grise Meta (à remplacer en janvier par une version intégrée au contenu).
 5. A/B Facebook : aucune preuve officielle d'effet sur la diffusion (2 cas seulement). Trial Reels : 1 000 abonnés minimum.
-6. Plan : test 1 ouverture (18-25/12) → test 2 A/B Facebook (26/12-01/01) → janvier : deviner avant la réponse, pays de l'audience, fin intégrée, boucle, 35-45 s, volume. Chiffres définitifs relevés à 72 h avant toute conclusion.
+6. Plan : test 1 ouverture (18-25/12) → test 2 fait non géo montré sur le globe (26/12-01/01, test d'identité) → janvier : A/B Facebook, deviner avant la réponse, pays de l'audience, fin intégrée, boucle, 35-45 s, volume. Chiffres définitifs relevés à 72 h avant toute conclusion.
 
 **Premier chantier : audit de croissance** (rien n'est reconstruit pendant l'audit).
 1. Comprendre l'infrastructure : automatisation, workflows, intégrations, données disponibles ; ce qui marche et ce qui peut s'améliorer.
