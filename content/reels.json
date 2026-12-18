@@ -58,7 +58,11 @@
    "candidates": [
     "013",
     "014"
-   ]
+   ],
+   "post_id": "013",
+   "issue": 26,
+   "status": "manual",
+   "prepared_at": "2026-12-18T16:11+00:00"
   },
   {
    "date": "2026-12-19",
