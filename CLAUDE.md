@@ -112,6 +112,14 @@ Proposer plusieurs variantes d'accroche. **Pas de putaclic trompeur**, ni de pro
 
 **Sobriété en tokens (demande du 05/12/2026).** Être efficace : ne lire que les parties utiles d'un fichier (offset/limit, grep), ne pas relire ce qui est déjà connu, réponses courtes, pas de sous-agents sans raison. Quand le contexte se remplit : **d'abord enregistrer** les faits, décisions, chiffres et tâches en cours dans `claude/journal.md` (et la Sheet si besoin), **ensuite** laisser le contexte être compacté. Claude ne peut pas déclencher la compaction lui-même : il garde donc le journal à jour au fil de l'eau pour ne rien perdre.
 
+**Recherche de référence, à relire AVANT tout plan d'action (demande du 18/12/2026) : doc du projet `claude/recherche-palier-2026-12.md`** (copie locale : `/home/claude/reports/Palier des vidéos courtes géographie.md`). Conclusions à garder en tête :
+1. Le palier vient de l'**ouverture** : 50-60 % partent avant 3 s, ce qui plafonne tous les signaux officiels (Instagram : temps de visionnage, likes et envois par portée ; Facebook : visionnage au-delà de 10 s, complétion, partage WhatsApp, abonnement ; TikTok : complétion ; YouTube : « Stayed to watch »). Règle : réponse ou mouvement à l'image 0, chiffre avant 2 s, voix dès 0 s, une ligne de 6-8 mots.
+2. Nos vues sont dans les médianes des petits comptes (vidIQ : ~1 360 vues/Short pour une chaîne neuve ; Socialinsider : ~264/Reel FB, ~317/TikTok pour 1-5 K abonnés). 0 partage sur ~120 vues est normal (~0,5 partage/100 vues). Les vues YouTube comptent les relectures depuis le 31/03/2025 : lire « vues engagées » et « Stayed to watch ».
+3. Les comptes qui percent : une idée de départ comprise en 1 s (rituel), une émotion (vertige d'échelle, fierté), une place pour le pays du spectateur ; côté francophone, quiz / devinettes et comptes incarnés. Le partage vient de l'émerveillement et de l'identité.
+4. Règles anti-appât : Meta pénalise les demandes explicites de votes, partages, commentaires, tags, likes ; TikTok exclut les « like contre like » et fausses incitations. « Tu regardes depuis quel pays ? » = zone grise Meta (à remplacer en janvier par une version intégrée au contenu).
+5. A/B Facebook : aucune preuve officielle d'effet sur la diffusion (2 cas seulement). Trial Reels : 1 000 abonnés minimum.
+6. Plan : test 1 ouverture (18-25/12) → test 2 A/B Facebook (26/12-01/01) → janvier : deviner avant la réponse, pays de l'audience, fin intégrée, boucle, 35-45 s, volume. Chiffres définitifs relevés à 72 h avant toute conclusion.
+
 **Premier chantier : audit de croissance** (rien n'est reconstruit pendant l'audit).
 1. Comprendre l'infrastructure : automatisation, workflows, intégrations, données disponibles ; ce qui marche et ce qui peut s'améliorer.
 2. Auditer TikTok, Instagram et Facebook séparément : forces, faiblesses, opportunités, écarts.
