@@ -3399,6 +3399,62 @@
    "caption_facebook": "Ce requin a peut-être 400 ans 🦈\n\nLe requin du Groenland grandit de moins d'un centimètre par an et ne devient adulte que vers 150 ans. Le plus vieux jamais mesuré est peut-être né au temps des mousquetaires.\n\nAucun animal à colonne vertébrale connu ne vit aussi longtemps.",
    "alt_text": "Vidéo sous l'eau dans l'Arctique : un vieux requin du Groenland entre dans un faisceau de lumière orange, glisse lentement sous la banquise, un voilier ancien passe au-dessus de la glace, puis le requin disparaît dans le bleu profond. Vidéo générée par IA.",
    "yt_title": "Ce requin a peut-être 400 ans 🦈"
+  },
+  {
+   "id": "032",
+   "pillar": "temps",
+   "series": "piste-ia",
+   "status": "ready",
+   "verified": "19/12/2026",
+   "publish_at": "2026-12-22T21:30:00+01:00",
+   "slides": [
+    {
+     "type": "hook",
+     "headline": "Les plus vieilles traces de vêtements : *120 000 ans*, au Maroc",
+     "sub": "Et ton jean porte le nom d'une ville française."
+    },
+    {
+     "type": "bignum",
+     "kicker": "Le mot « denim » vient de",
+     "number": "Nîmes",
+     "label": "la « serge de Nîmes »."
+    },
+    {
+     "type": "sources"
+    }
+   ],
+   "hook_options": {
+    "chosen": "Les plus vieilles traces de vêtements ? 120 000 ans, au Maroc (Data-Driven)",
+    "others": [
+     "Ton jean porte le nom d'une ville française (Unexpected)",
+     "Le plus vieux vêtement du monde dormait dans du linge sale (Unexpected)"
+    ]
+   },
+   "share_trigger": "PISTE 2 (vidéo IA Higgsfield, 1 plan continu Seedance 2.5 de 30 s). TEST DE FORMAT : voyage dans le temps en transformation continue (5 tenues). Identité : Maroc, Égypte, France. Objectifs 72 h : FB vues 3 s ≥ 55 %, IG abandon ≤ 30 %, TikTok ≥ 200, IG ≥ 300, YT ≥ 800, FB ≥ 1 000, ≥ 3 partages. Étiquette IA cochée partout (vidéo réaliste).",
+   "pinned_comment": "✓ Sources : Hallett et al., iScience (2021) · UCL / Antiquity (robe de Tarkhan, 3482-3102 av. J.-C.) · brevet du 20 mai 1873 · NPR (serge de Nîmes).\nBonus : le mot « jean » viendrait de Gênes, en Italie (« bleu de Gênes »). Et les traces marocaines sont indirectes : des outils en os et des os d'animaux dépecés pour leur fourrure.",
+   "sources": [
+    {
+     "label": "Hallett et al., iScience (2021) : outils en os pour travailler cuir et fourrure, grotte des Contrebandiers (Maroc), 120 000-90 000 ans",
+     "url": "https://news.asu.edu/20210916-bone-tools-morocco-indicate-production-clothing-120000-90000-years-ago"
+    },
+    {
+     "label": "UCL (2016) : la robe de Tarkhan, plus vieux vêtement tissé du monde (3482-3102 av. J.-C.)",
+     "url": "https://www.ucl.ac.uk/news/2016/feb/ucl-petrie-museums-tarkhan-dress-worlds-oldest-woven-garment"
+    },
+    {
+     "label": "Archaeology Magazine (2016) : découverte en 1977 dans un tas de linge",
+     "url": "https://archaeology.org/issues/online/collection/trenches-egypt-predynastic-period-tarkhan-dress/"
+    },
+    {
+     "label": "NPR (2023) : brevet du 20 mai 1873 ; denim = serge de Nîmes",
+     "url": "https://www.npr.org/2023/05/21/1177391804/blue-jeans-150-years-old"
+    }
+   ],
+   "caption": "Les plus vieilles traces de vêtements ont 120 000 ans… et elles viennent du Maroc 👖\n\nLe plus vieux vêtement encore entier ? Une robe en lin égyptienne de plus de 5 000 ans, retrouvée en 1977 dans un tas de linge sale. Le jean, lui, est né en 1873 aux États-Unis.\n\nMais son tissu, le denim, tient son nom de Nîmes : la « serge de Nîmes ».\n\nSources : iScience (2021) · UCL · NPR\n\n#mode #histoire #jean #lesaviezvous #culturegenerale",
+   "caption_tiktok": "Ton jean est un peu français 👖🇫🇷 Le mot denim vient de « serge de Nîmes ». Et les plus vieilles traces de vêtements ont 120 000 ans, au Maroc. #mode #histoire #jean #lesaviezvous #culturegenerale #funfacts",
+   "caption_facebook": "Les plus vieilles traces de vêtements ont 120 000 ans… et elles viennent du Maroc 👖\n\nLe plus vieux vêtement encore entier ? Une robe en lin égyptienne de plus de 5 000 ans, retrouvée en 1977 dans un tas de linge sale. Le jean, lui, est né en 1873 aux États-Unis.\n\nMais son tissu, le denim, tient son nom de Nîmes : la « serge de Nîmes ».",
+   "alt_text": "Vidéo en un seul plan : une jeune femme marche vers la caméra et ses vêtements changent à chaque pas : fourrure à la sortie d'une grotte au Maroc, robe de lin devant un temple égyptien, toge dans une rue romaine, salopette en denim dans un camp de mineurs, puis jean devant les arènes de Nîmes la nuit. Vidéo générée par IA.",
+   "yt_title": "Ton jean est un peu français 👖"
   }
  ]
 }
