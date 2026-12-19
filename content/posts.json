@@ -3239,6 +3239,62 @@
    "alt_text": "Animation 3D : Omni, minuscule, tend un sucre à un énorme chat tigré roux qui détourne la tête ; il inspecte la langue du chat à la loupe ; un tigre et un guépard ignorent une sucette géante ; le chat mange du poisson ; puis il lèche une glace et Omni fait un clin d'œil. Vidéo générée par IA.",
    "yt_title": "Ton chat n'a jamais goûté le sucré 🐱",
    "comment_q": "Et ton chat, il te vole quoi dans ton assiette ? 👀"
+  },
+  {
+   "id": "029",
+   "pillar": "echelle",
+   "series": "piste-ia",
+   "status": "ready",
+   "verified": "19/12/2026",
+   "publish_at": "2026-12-23T21:30:00+01:00",
+   "slides": [
+    {
+     "type": "hook",
+     "headline": "Les rennes du Père Noël sont sûrement des *femelles*",
+     "sub": "Les mâles perdent leurs bois avant Noël."
+    },
+    {
+     "type": "bignum",
+     "kicker": "Le renne est le seul cerf",
+     "number": "femelles à bois",
+     "label": "elles les gardent jusqu'au printemps."
+    },
+    {
+     "type": "sources"
+    }
+   ],
+   "hook_options": {
+    "chosen": "Les rennes du Père Noël sont sûrement des femelles (The Unexpected)",
+    "others": [
+     "Même Rudolph est sûrement une fille",
+     "Le traîneau du Père Noël ? Une équipe de filles"
+    ]
+   },
+   "share_trigger": "PISTE 2 (vidéo IA Higgsfield, 1 seul plan Seedance 2.5 de 26 s, style 3D animé nuit bleue + orange, Omni à la fin). Sujet de saison (Noël). Comparé en bloc à la base. Objectifs 72 h : TikTok ≥ 200, IG ≥ 300, YT ≥ 800, FB ≥ 1 000, ≥ 3 partages. Étiquette IA cochée partout.",
+   "pinned_comment": "✓ Sources : FDA · Alaska Department of Fish and Game · Penn State Deer Lab.\nBonus : les mâles castrés gardent aussi leurs bois plus longtemps, d'où le « sûrement ». Les traîneaux étaient souvent tirés par eux.",
+   "sources": [
+    {
+     "label": "FDA, Fun Facts about Reindeer and Caribou : les mâles perdent leurs bois à la fin de l'automne, les femelles les gardent jusqu'à la naissance des petits au printemps",
+     "url": "https://www.fda.gov/animal-veterinary/animal-health-literacy/fun-facts-about-reindeer-and-caribou"
+    },
+    {
+     "label": "Alaska Department of Fish and Game (via Snopes) : mâles fin novembre à mi-décembre, femelles jusqu'au printemps",
+     "url": "https://www.snopes.com/fact-check/reindeer-games"
+    },
+    {
+     "label": "Penn State Deer Lab : seul cerf dont les femelles ont des bois",
+     "url": "https://www.deer.psu.edu/?p=8570"
+    },
+    {
+     "label": "KSDK Verify : nuance des mâles castrés",
+     "url": "https://www.ksdk.com/article/news/verify/holiday-verify/claim-that-santas-reindeer-are-all-female-needs-context/536-0b6a596c-9d10-449f-b808-c1b361b5c087"
+    }
+   ],
+   "caption": "Les rennes du Père Noël sont sûrement des femelles 🦌\n\nChez le renne, mâles et femelles ont des bois : c'est le seul cerf comme ça. Mais les mâles perdent les leurs au début de l'hiver, avant Noël. Les femelles les gardent jusqu'au printemps.\n\nDonc l'attelage qui vole le 24 décembre avec ses bois… c'est une équipe de filles. Même Rudolph.\n\nSources : FDA · Alaska Department of Fish and Game\n\n#noel #renne #perenoel #lesaviezvous #culturegenerale",
+   "caption_tiktok": "Les rennes du Père Noël sont sûrement des femelles 🦌🎅 Les mâles perdent leurs bois avant Noël, pas les femelles. #noel #renne #perenoel #lesaviezvous #culturegenerale #funfacts",
+   "caption_facebook": "Les rennes du Père Noël sont sûrement des femelles 🦌\n\nChez le renne, mâles et femelles ont des bois : c'est le seul cerf comme ça. Mais les mâles perdent les leurs au début de l'hiver, avant Noël. Les femelles les gardent jusqu'au printemps.\n\nDonc l'attelage qui vole le 24 décembre avec ses bois… c'est une équipe de filles. Même Rudolph.",
+   "alt_text": "Animation 3D de nuit : un traîneau tiré par des rennes aux bois lumineux passe devant une grosse lune au-dessus d'un village enneigé ; dans la forêt, un renne près de bois tombés au sol ; Omni, de dos sur une colline, regarde le traîneau puis se retourne et sourit. Vidéo générée par IA.",
+   "yt_title": "Les rennes du Père Noël sont sûrement des filles 🦌"
   }
  ]
 }
