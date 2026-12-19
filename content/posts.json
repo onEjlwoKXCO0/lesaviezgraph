@@ -3295,6 +3295,58 @@
    "caption_facebook": "Les rennes du Père Noël sont sûrement des femelles 🦌\n\nChez le renne, mâles et femelles ont des bois : c'est le seul cerf comme ça. Mais les mâles perdent les leurs au début de l'hiver, avant Noël. Les femelles les gardent jusqu'au printemps.\n\nDonc l'attelage qui vole le 24 décembre avec ses bois… c'est une équipe de filles. Même Rudolph.",
    "alt_text": "Animation 3D de nuit : un traîneau tiré par des rennes aux bois lumineux passe devant une grosse lune au-dessus d'un village enneigé ; dans la forêt, un renne près de bois tombés au sol ; Omni, de dos sur une colline, regarde le traîneau puis se retourne et sourit. Vidéo générée par IA.",
    "yt_title": "Les rennes du Père Noël sont sûrement des filles 🦌"
+  },
+  {
+   "id": "030",
+   "pillar": "temps",
+   "series": "piste-ia",
+   "status": "ready",
+   "verified": "19/12/2026",
+   "publish_at": "2026-12-20T21:30:00+01:00",
+   "slides": [
+    {
+     "type": "hook",
+     "headline": "Quand on construisait les pyramides, des *mammouths* vivaient encore",
+     "sub": "Sur une île de l'Arctique, au nord de la Sibérie."
+    },
+    {
+     "type": "bignum",
+     "kicker": "Le dernier a disparu il y a",
+     "number": "≈ 4 000 ans",
+     "label": "plus de 500 ans après la Grande Pyramide."
+    },
+    {
+     "type": "sources"
+    }
+   ],
+   "hook_options": {
+    "chosen": "Quand on construit cette pyramide, des mammouths vivent encore (The Unexpected)",
+    "others": [
+     "Les mammouths ont vu les pyramides (Myth-Busting)",
+     "Il y a 4 500 ans, des mammouths vivaient encore (Data-Driven)"
+    ]
+   },
+   "share_trigger": "PISTE 2 (vidéo IA Higgsfield, 1 plan continu Seedance 2.5 de 26 s). TEST DE STYLE : POV réaliste à la 1re personne (tendance « POV histoire IA ») contre 3D stylisée (chat, rennes). Objectifs 72 h : FB vues 3 s ≥ 55 %, IG abandon ≤ 30 %, TikTok ≥ 200, IG ≥ 300, YT ≥ 800, FB ≥ 1 000, ≥ 3 partages. Étiquette IA cochée partout.",
+   "pinned_comment": "✓ Sources : Université d'Helsinki · Arppe et al., Quaternary Science Reviews (2019) · Britannica (Khéops, vers 2560 av. J.-C.).\nBonus : ces derniers mammouths vivaient sur l'île Wrangel, isolés depuis des milliers d'années. Sur le continent, ils avaient disparu bien avant.",
+   "sources": [
+    {
+     "label": "Arppe et al., « Thriving or surviving? The isotopic record of the Wrangel Island woolly mammoth population », Quaternary Science Reviews (2019)",
+     "url": "https://doi.org/10.1016/j.quascirev.2019.105884"
+    },
+    {
+     "label": "Université d'Helsinki, « The last mammoths died on a remote island » (2019)",
+     "url": "https://www.helsinki.fi/en/luomus/news/last-mammoths-died-remote-island"
+    },
+    {
+     "label": "Encyclopædia Britannica, « Pyramids of Giza » (Khéops, vers 2560 av. J.-C.)",
+     "url": "https://www.britannica.com/topic/Pyramids-of-Giza"
+    }
+   ],
+   "caption": "Quand on construisait les pyramides, des mammouths vivaient encore 🦣\n\nPas en Égypte : sur l'île Wrangel, dans l'Arctique, au nord de la Sibérie. Les derniers y ont survécu jusqu'à il y a environ 4 000 ans, plus de 500 ans après la Grande Pyramide.\n\nEt les dinosaures ? Disparus plus de 60 millions d'années avant.\n\nSources : Université d'Helsinki · Britannica\n\n#mammouth #pyramides #histoire #lesaviezvous #culturegenerale",
+   "caption_tiktok": "Des mammouths vivaient encore quand on construisait les pyramides 🦣🏜️ Les derniers ont survécu sur une île de l'Arctique jusqu'à il y a 4 000 ans. #mammouth #pyramides #histoire #lesaviezvous #culturegenerale #funfacts",
+   "caption_facebook": "Quand on construisait les pyramides, des mammouths vivaient encore 🦣\n\nPas en Égypte : sur l'île Wrangel, dans l'Arctique, au nord de la Sibérie. Les derniers y ont survécu jusqu'à il y a environ 4 000 ans, plus de 500 ans après la Grande Pyramide.\n\nEt les dinosaures ? Disparus plus de 60 millions d'années avant.",
+   "alt_text": "Vidéo à la première personne : on marche sur le chantier d'une pyramide égyptienne, un tourbillon de sable devient neige, on arrive au milieu d'un troupeau de mammouths laineux sur une île arctique, on tend la main vers un vieux mammouth, puis la caméra monte vers une aurore boréale. Vidéo générée par IA.",
+   "yt_title": "Des mammouths vivaient encore pendant les pyramides 🦣"
   }
  ]
 }
