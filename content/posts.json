@@ -3347,6 +3347,58 @@
    "caption_facebook": "Quand on construisait les pyramides, des mammouths vivaient encore 🦣\n\nPas en Égypte : sur l'île Wrangel, dans l'Arctique, au nord de la Sibérie. Les derniers y ont survécu jusqu'à il y a environ 4 000 ans, plus de 500 ans après la Grande Pyramide.\n\nEt les dinosaures ? Disparus plus de 60 millions d'années avant.",
    "alt_text": "Vidéo à la première personne : on marche sur le chantier d'une pyramide égyptienne, un tourbillon de sable devient neige, on arrive au milieu d'un troupeau de mammouths laineux sur une île arctique, on tend la main vers un vieux mammouth, puis la caméra monte vers une aurore boréale. Vidéo générée par IA.",
    "yt_title": "Des mammouths vivaient encore pendant les pyramides 🦣"
+  },
+  {
+   "id": "031",
+   "pillar": "echelle",
+   "series": "piste-ia",
+   "status": "ready",
+   "verified": "19/12/2026",
+   "publish_at": "2026-12-21T21:30:00+01:00",
+   "slides": [
+    {
+     "type": "hook",
+     "headline": "Ce requin a peut-être *400 ans*",
+     "sub": "Le requin du Groenland, dans les eaux glacées de l'Arctique."
+    },
+    {
+     "type": "bignum",
+     "kicker": "Il devient adulte vers",
+     "number": "150 ans",
+     "label": "aucun animal à colonne vertébrale connu ne vit aussi longtemps."
+    },
+    {
+     "type": "sources"
+    }
+   ],
+   "hook_options": {
+    "chosen": "Ce requin a peut-être 400 ans (Data-Driven)",
+    "others": [
+     "Ce requin devient adulte vers 150 ans (Data-Driven)",
+     "Ce requin est peut-être né au temps des mousquetaires (The Unexpected)"
+    ]
+   },
+   "share_trigger": "PISTE 2 (vidéo IA Higgsfield, 1 plan continu Seedance 2.5). TEST DE STYLE : documentaire animalier réaliste, caméra posée (à comparer au POV des mammouths, 030). Objectifs 72 h : FB vues 3 s ≥ 55 %, IG abandon ≤ 30 %, TikTok ≥ 200, IG ≥ 300, YT ≥ 800, FB ≥ 1 000, ≥ 3 partages. Étiquette IA cochée partout (obligatoire : vidéo réaliste).",
+   "pinned_comment": "✓ Source : Nielsen et al., Science (2016) · Nature.\nBonus : l'âge a été mesuré dans le cristallin de l'œil de 28 femelles (carbone 14). Le plus grand, 5,02 m, avait entre 272 et 512 ans (environ 392).",
+   "sources": [
+    {
+     "label": "Nielsen et al., « Eye lens radiocarbon reveals centuries of longevity in the Greenland shark », Science (2016)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27516602/"
+    },
+    {
+     "label": "Nature News (2016), Greenland shark found to be at least 272 years old",
+     "url": "https://www.nature.com/articles/nature.2016.20406"
+    },
+    {
+     "label": "Université d'Oxford : âge de maturité ≥ 156 ± 22 ans, plus grand 392 ± 120 ans",
+     "url": "https://ora.ox.ac.uk/objects/pubs:633506"
+    }
+   ],
+   "caption": "Ce requin a peut-être 400 ans 🦈\n\nLe requin du Groenland grandit de moins d'un centimètre par an et ne devient adulte que vers 150 ans. Le plus vieux jamais mesuré est peut-être né au temps des mousquetaires.\n\nAucun animal à colonne vertébrale connu ne vit aussi longtemps.\n\nSource : Science (2016)\n\n#requin #ocean #animaux #lesaviezvous #culturegenerale",
+   "caption_tiktok": "Ce requin a peut-être 400 ans 🦈🧊 Le requin du Groenland ne devient adulte que vers 150 ans. #requin #ocean #animaux #lesaviezvous #culturegenerale #funfacts",
+   "caption_facebook": "Ce requin a peut-être 400 ans 🦈\n\nLe requin du Groenland grandit de moins d'un centimètre par an et ne devient adulte que vers 150 ans. Le plus vieux jamais mesuré est peut-être né au temps des mousquetaires.\n\nAucun animal à colonne vertébrale connu ne vit aussi longtemps.",
+   "alt_text": "Vidéo sous l'eau dans l'Arctique : un vieux requin du Groenland entre dans un faisceau de lumière orange, glisse lentement sous la banquise, un voilier ancien passe au-dessus de la glace, puis le requin disparaît dans le bleu profond. Vidéo générée par IA.",
+   "yt_title": "Ce requin a peut-être 400 ans 🦈"
   }
  ]
 }
