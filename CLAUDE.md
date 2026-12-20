@@ -108,6 +108,8 @@ Proposer plusieurs variantes d'accroche. **Pas de putaclic trompeur**, ni de pro
 
 **Montage et animation : c'est à Claude de chercher (exigence du 20/12/2026 : « c'est tout des trucs que tu dois rechercher par toi-même »).** Pour chaque vidéo, Claude recherche lui-même, avant de monter, ce qui retient sur les vidéos de la niche (mouvements de caméra, transitions, effets, rythme). Il compare avec ce qu'il prévoit et applique les meilleures idées sans attendre que l'utilisateur les suggère. Règles déjà apprises :
 - Le globe ne s'arrête jamais : la caméra voyage (vue de dessus, vue de drone en biais avec l'horizon, rotation, grands déplacements entre les parties), il n'y a aucun plan fixe ni « trou » de plus de 2-3 s.
+- Mouvement fluide : interpolation monotone de la caméra (pas de spline qui dépasse la cible, pas de changement brusque de courbe) ; une transition ne fait jamais avancer puis reculer la caméra (« heartbeat » du Groenland, 20/12). On vérifie l'accélération image par image avant le rendu.
+- Graphiques : jamais la réponse d'un coup ; barres et compteurs montent pendant toute la phrase, la révélation (dépassement, pourcentage final) tombe sur le mot clé.
 - Pas de zooms répétés en rythme (effet « battement de cœur » refusé le 20/12) : le mouvement doit servir le récit (aller voir quelque chose), pas pulser.
 - Effets qui guident l'œil : contours lumineux qui défilent, flèches qui se dessinent, ondes à l'impact, compteurs qui montent, mots clés qui ressortent, apparitions étalées jusqu'à l'animation suivante.
 - Ces conseils viennent surtout de praticiens et d'outils (pas de données officielles des plateformes) : on les vérifie sur nos propres chiffres.
