@@ -3409,7 +3409,7 @@
       "series": "piste-ia",
       "status": "ready",
       "verified": "19/12/2026",
-      "publish_at": "2026-12-21T21:30:00+01:00",
+      "publish_at": "2026-12-21T19:00:00+01:00",
       "slides": [
         {
           "type": "hook",
@@ -3510,6 +3510,59 @@
       "yt_title": "Combien de France dans la Polynésie ? 🇵🇫",
       "comment_q": "Tu regardes depuis quel pays ? 🌍",
       "reminded_at": "2026-12-20T21:17+00:00"
+    },
+    {
+      "id": "034",
+      "pillar": "echelle",
+      "series": "test-ouverture",
+      "status": "ready",
+      "verified": "21/12/2026",
+      "publish_at": "2026-12-21T13:00:00+01:00",
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Ta carte te ment : *14* Groenland dans l'Afrique",
+          "sub": "Mercator, 1569"
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "hook_options": {
+        "chosen": "Ta carte te ment : quatorze Groenland dans l'Afrique. (Myth-Busting, chiffre à ~1,4 s, « 14 » à l'écran dès 0 s)",
+        "others": [
+          "Quatorze Groenland tiennent dans l'Afrique. (Data-Driven)",
+          "Le Groenland ? Même pas grand comme l'Algérie. (Unexpected, chiffre trop tard)"
+        ]
+      },
+      "share_trigger": "TEST 1 (ouverture, vidéo 4/7) : réponse dans la voix dès 0 s, « 14 » à l'écran dès l'image 0, une ligne de 8 mots ; image 0 = le Groenland « de la carte » aussi grand que l'Afrique. Escalier : ×14 → 1569 pour les marins → plus petit que l'Algérie → que la RD Congo → Afrique ≈ 55 France. Teaser Louisiane (22/12). Publié à 13 h (pas 19 h). Objectifs 72 h : TikTok ≥ 200, IG ≥ 300, YT ≥ 800, FB ≥ 1 000.",
+      "pinned_comment": "Tu regardes depuis quel pays ? 🌍\n\nBonus : Groenland 2 166 086 km², Afrique ≈ 30,4 millions de km², Algérie 2 381 741 km², RD Congo 2 344 858 km². Les « 55 France » sont comptées en France métropolitaine (≈ 549 000 km²). La carte de Mercator n'est pas fausse : elle garde les angles (utile pour naviguer), mais pas les surfaces.\n\n✓ Sources : Statistics Greenland · Britannica · NPR · Insee",
+      "sources": [
+        {
+          "label": "WorldAtlas (Statistics Greenland 2 166 086 km² ; Britannica Afrique ≈ 30 365 000 km²) : l'Afrique fait 14 fois le Groenland",
+          "url": "https://www.worldatlas.com/geography/why-greenland-looks-so-big-on-maps.html"
+        },
+        {
+          "label": "NPR (01/2026) : sur une carte de Mercator, le Groenland paraît aussi grand que l'Afrique, 14 fois plus grande",
+          "url": "https://npr.org/2026/01/07/nx-s1-5668482/greenland-mercator-map-size-distortion"
+        },
+        {
+          "label": "WorldAtlas / Statista : Algérie 2 381 741 km², RD Congo 2 344 858 km²",
+          "url": "https://www.worldatlas.com/articles/which-are-the-10-largest-countries-of-africa-by-size.html"
+        },
+        {
+          "label": "EBSCO / Oxford : carte de Mercator publiée en 1569 pour la navigation",
+          "url": "https://www.ebsco.com/research-starters/history/mercator-publishes-his-world-map"
+        },
+        {
+          "label": "Insee / IEOM : France métropolitaine ≈ 549 135 km²",
+          "url": "https://www.ieom.fr/IMG/pdf/polynesie_francaise_2023_chiffres_cles.pdf"
+        }
+      ],
+      "caption": "Ta carte te ment : 14 Groenland tiennent dans l'Afrique. 🌍 Sur la carte de Mercator (1569, faite pour les marins), plus on s'approche des pôles, plus tout gonfle. En vrai, le Groenland est plus petit que l'Algérie… et que la RD Congo. Et l'Afrique, c'est environ 55 France.\n\n👉 Tu regardes depuis quel pays ? 🌍\nDemain : comment Napoléon a vendu presque 4 France.\n\nSources : Statistics Greenland · Britannica · NPR · Insee\n\n#geographie #afrique #groenland #culturegenerale #lesaviezvous",
+      "caption_tiktok": "14 Groenland dans l'Afrique 🌍 La carte de Mercator gonfle tout près des pôles : le Groenland est plus petit que l'Algérie. Tu regardes depuis quel pays ? 👇 Sources : Statistics Greenland, Britannica\n#geographie #afrique #groenland #carte #culturegenerale #lesaviezvous",
+      "caption_facebook": "Ta carte te ment : 14 Groenland tiennent dans l'Afrique. 🌍 Sur la carte de Mercator (1569, faite pour les marins), plus on s'approche des pôles, plus tout gonfle. En vrai, le Groenland est plus petit que l'Algérie… et que la RD Congo. Et l'Afrique, c'est environ 55 France.\n\n👉 Tu regardes depuis quel pays ?\nDemain : comment Napoléon a vendu presque 4 France.",
+      "alt_text": "Globe satellite : un Groenland orange aussi grand que l'Afrique la recouvre, puis rétrécit à sa vraie taille et 14 copies remplissent l'Afrique. Une mini-carte de Mercator montre pourquoi. Le Groenland voyage jusqu'à l'Algérie puis la RD Congo, plus grandes que lui ; enfin 55 silhouettes de la France remplissent l'Afrique."
     }
   ]
 }
