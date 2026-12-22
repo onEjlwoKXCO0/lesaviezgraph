@@ -3565,6 +3565,61 @@
       "caption_facebook": "Ta carte te ment : 14 Groenland tiennent dans l'Afrique. 🌍 Sur la carte de Mercator (1569, faite pour les marins), plus on s'approche des pôles, plus tout gonfle. En vrai, le Groenland est plus petit que l'Algérie… et que la RD Congo. Et l'Afrique, c'est environ 55 France.\n\n👉 Tu regardes depuis quel pays ?\nDemain : comment Napoléon a vendu presque 4 France.",
       "alt_text": "Globe satellite : un Groenland orange aussi grand que l'Afrique la recouvre, puis rétrécit à sa vraie taille et 14 copies remplissent l'Afrique. Une mini-carte de Mercator montre pourquoi. Le Groenland voyage jusqu'à l'Algérie puis la RD Congo, plus grandes que lui ; enfin 55 silhouettes de la France remplissent l'Afrique.",
       "reminded_at": "2026-12-21T15:59+00:00"
+    },
+    {
+      "id": "035",
+      "pillar": "francophonie",
+      "series": "test-ouverture",
+      "status": "ready",
+      "verified": "22/12/2026",
+      "publish_at": "2026-12-22T19:00:00+01:00",
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Napoléon a vendu presque *4 France*",
+          "sub": "La Louisiane, 1803"
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "hook_options": {
+        "chosen": "Napoléon a vendu presque quatre France. (Data-Driven, = promesse du teaser de Mercator, « ≈ 4 France » à l'écran dès 0 s)",
+        "others": [
+          "La France possédait le cœur de l'Amérique. (Unexpected, sans chiffre)",
+          "Sept dollars le kilomètre carré : merci Napoléon. (You're Losing, sujet flou à 0 s)"
+        ]
+      },
+      "share_trigger": "TEST 1 (ouverture, vidéo 5/7) : réponse dans la voix dès 0 s, « ≈ 4 France » à l'écran dès l'image 0 (la Louisiane en orange). Escalier : 4 France → du golfe au Canada → 15 M$ (7 $/km²) → États-Unis ×2 → guerre contre l'Angleterre → Saint-Domingue/Haïti. Teaser Alaska (23/12). NOUVEAU : A/B Facebook (A = légende complète, B = légende courte) car les 2 explosions FB (019, 022) avaient un A/B. Objectifs 72 h : TikTok ≥ 300, IG ≥ 200, YT ≥ 1 000, FB ≥ 1 000.",
+      "pinned_comment": "Tu regardes depuis quel pays ? 🌍\n\nBonus : la Louisiane de 1803 n'a rien à voir avec l'État actuel : 2,1 millions de km², du Mississippi aux Rocheuses, dont tout ou partie de 15 États américains. En 1803, Napoléon est Premier consul (pas encore empereur). Les contours sur la carte sont approximatifs. Compté en France métropolitaine (≈ 549 000 km²).\n\n✓ Sources : National Archives (USA) · History.com · BnF",
+      "sources": [
+        {
+          "label": "National Archives (USA) : 828 000 miles² (≈ 2,14 millions de km²) pour 15 M$, du golfe du Mexique à la frontière canadienne, taille presque doublée",
+          "url": "https://www.archives.gov/exhibits/american_originals/loupurch.html"
+        },
+        {
+          "label": "History.com : tout ou partie de 15 États ; Louisiane du Mississippi aux Rocheuses",
+          "url": "https://www.history.com/topics/louisiana-purchase"
+        },
+        {
+          "label": "WorldAtlas : 2 140 000 km² à environ 7 $ le km²",
+          "url": "https://www.worldatlas.com/aatlas/infopage/louisianapurchase.htm"
+        },
+        {
+          "label": "BnF Heritage (France-Amériques) : l'échec de l'expédition de Saint-Domingue et la vente de la Louisiane",
+          "url": "https://heritage.bnf.fr/france-ameriques/fr"
+        },
+        {
+          "label": "National Archives (USA) : Alaska 1867, 7,2 M$, moins de 2 cents l'acre (teaser)",
+          "url": "https://www.archives.gov/historical-docs/alaska-purchase-check"
+        }
+      ],
+      "caption": "Napoléon a vendu presque 4 France. 🇫🇷🇺🇸 En 1803, la Louisiane française allait du golfe du Mexique jusqu'au Canada. Il la vend aux États-Unis 15 millions de dollars, environ 7 $ le km² : d'un coup, le pays double presque de taille. Pourquoi ? La guerre contre l'Angleterre… et la défaite à Saint-Domingue, futur Haïti.\n\n👉 Tu regardes depuis quel pays ? 🌍\nDemain : la Russie a vendu un territoire géant… encore moins cher.\n\nSources : National Archives (USA) · History.com · BnF\n\n#histoire #napoleon #louisiane #culturegenerale #lesaviezvous",
+      "caption_tiktok": "Napoléon a vendu presque 4 France 🇫🇷 La Louisiane de 1803 : 15 millions de dollars, 7 $ le km². Tu regardes depuis quel pays ? 👇 Sources : National Archives, History.com\n#histoire #napoleon #louisiane #geographie #culturegenerale #lesaviezvous",
+      "caption_facebook": "Napoléon a vendu presque 4 France. 🇫🇷🇺🇸 En 1803, la Louisiane française allait du golfe du Mexique jusqu'au Canada. Il la vend aux États-Unis 15 millions de dollars, environ 7 $ le km² : d'un coup, le pays double presque de taille. Pourquoi ? La guerre contre l'Angleterre… et la défaite à Saint-Domingue, futur Haïti.\n\n👉 Tu regardes depuis quel pays ?\nDemain : la Russie a vendu un territoire géant… encore moins cher.",
+      "caption_facebook_b": "Napoléon a vendu presque 4 France… pour 7 $ le km². 🇫🇷🇺🇸",
+      "alt_text": "Globe satellite sur l'Amérique du Nord : la Louisiane de 1803 en orange, couverte par presque 4 silhouettes de la France. Le Mississippi se dessine du golfe du Mexique au Canada, un compteur monte à 15 millions de dollars, puis les États-Unis de 1803 apparaissent à côté. La caméra traverse l'Atlantique vers la France et l'Angleterre, puis descend sur Haïti, et finit sur l'Alaska.",
+      "yt_title": "Napoléon a vendu presque 4 France 🇫🇷"
     }
   ]
 }
