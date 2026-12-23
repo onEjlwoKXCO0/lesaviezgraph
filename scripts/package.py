@@ -148,9 +148,10 @@ def index_page(posts: list[dict], hosted: bool = False) -> Path:
             pin += "\n" + p["comment_q"]
         ytt = p.get("yt_title") or re.sub(r"[*{}]|\bn\b", "", ((p.get("anim") or {}).get("captions") or [{}])[0].get("text", "")).strip()
         fbcap = re.sub(r"\n+(#\w+\s*)+$", "", p.get("caption", "").rstrip())
-        cards += f"""<section id="p{pid}" data-imgs='{json.dumps(jpgs)}' data-vid="{vid}" data-ttcap="{ttcap}"><h2>Nº{pid} · {html.escape(when(p))} <span class="b {p['status']}">{badge}</span></h2>
+        cards += f"""<section id="p{pid}" data-imgs='{json.dumps(jpgs)}' data-vid="{vid}" data-igvid="{'1' if voiced else ''}" data-when="{p.get('publish_at') or ''}" data-ttcap="{ttcap}"><h2>Nº{pid} · {html.escape(when(p))} <span class="b {p['status']}">{badge}</span></h2>
 <div class="strip">{imgs}</div>
 <div class="act share"><button class="btn big" data-share="ig">📲 Instagram</button><button class="btn big ghost" data-share="tt">🎵 TikTok</button></div>
+<div class="act"><button class="btn ghost" data-done>✓ Publié partout : masquer</button></div>
 <div class="act">{'' if hosted else f'<a class="btn ghost" href="{pid}/{pid}-a-publier.zip" download>.zip</a>'}
 <button class="btn" onclick="cp('c{pid}',this)">Copier la légende</button>
 <button class="btn" onclick="cp('a{pid}',this)">Copier le texte alt</button>
@@ -182,8 +183,10 @@ h2{{font-size:17px;margin:0 0 10px}} .b{{font-size:12px;padding:2px 8px;border-r
 textarea.alt{{height:60px;margin-top:6px}} .btn.big{{font-size:17px;padding:14px 18px;min-height:48px}} .share{{display:none}} .can .share{{display:flex}} .st{{margin:4px 0;color:{BRAND['colors']['muted']};font-size:14px;min-height:1em}} ol{{margin:8px 0 0;padding-left:20px;color:{BRAND['colors']['muted']}}}
 details.src{{margin:10px 0 0}} details.src summary{{font-weight:600;cursor:pointer}} details.src a{{color:{BRAND['colors']['ink']};word-break:break-word}}
 textarea{{width:100%;box-sizing:border-box;height:120px;font:13px/1.4 system-ui;border:1px solid {BRAND['colors']['line']};border-radius:6px;padding:8px}}
+[hidden]{{display:none!important}} .tog{{margin:10px 0 0}}
 </style></head><body><header><h1>À publier</h1>
-<p class="how-share">Ouvre cette page depuis l'icône de ton écran d'accueil (dans Chrome). Touche <b>📲 Instagram</b> (2 fois si les images chargent) : la légende est copiée et les images partent dans Instagram (choisis « Fil »). Ajoute un son, colle la légende, publie.</p>
+<button class="btn ghost tog" id="tog"></button>
+<p class="how-share">Ouvre cette page depuis l'icône de ton écran d'accueil (dans Chrome). Touche <b>📲 Instagram</b> ou <b>🎵 TikTok</b> : la légende est copiée et la vidéo se télécharge (pourcentage affiché), puis touche encore le bouton pour l'envoyer dans l'appli. Une fois publiée partout, touche « ✓ Publié partout » pour la masquer. Ajoute un son, colle la légende, publie.</p>
 <p class="how-hold">Appuie longuement sur chaque image pour l'enregistrer{'' if hosted else ", ou télécharge le .zip"}, puis publie depuis Instagram.</p>
 <ol><li><b>Ratio › 4:5</b> (Instagram propose du carré 1:1, qui coupe le haut et le bas des images).</li>
 <li>Ajoute un son tendance, colle la légende, et le texte alt (Paramètres avancés).</li>
@@ -195,14 +198,46 @@ textarea{{width:100%;box-sizing:border-box;height:120px;font:13px/1.4 system-ui;
 const can = {'false' if hosted else '!!(navigator.canShare && window.File)'};
 document.body.classList.toggle('can', can);
 document.querySelectorAll(can ? '.how-hold' : '.how-share').forEach(e => e.remove());
+// Masquer ce qui est déjà publié : bouton « ✓ Publié » (mémorisé sur ce téléphone) ou créneau passé depuis plus de 24 h
+let done = new Set(), showAll = false;
+try {{ done = new Set(JSON.parse(localStorage.getItem('lsg-done') || '[]')); }} catch (e) {{}}
+const save = () => {{ try {{ localStorage.setItem('lsg-done', JSON.stringify([...done])); }} catch (e) {{}} }};
+const isOld = s => s.dataset.when && Date.now() - Date.parse(s.dataset.when) > 24 * 3600e3;
+function refresh() {{
+  let n = 0;
+  document.querySelectorAll('section[data-imgs]').forEach(s => {{
+    const off = done.has(s.id) || isOld(s);
+    if (off) n++;
+    s.hidden = off && !showAll;
+    const b = s.querySelector('[data-done]');
+    if (b) b.textContent = done.has(s.id) ? '↩︎ Remettre dans la liste' : '✓ Publié partout : masquer';
+  }});
+  const t = document.getElementById('tog');
+  t.textContent = showAll ? 'Masquer les vidéos déjà publiées' : 'Voir les vidéos déjà publiées (' + n + ')';
+  t.hidden = n === 0;
+}}
+document.getElementById('tog').onclick = () => {{ showAll = !showAll; refresh(); }};
+document.querySelectorAll('[data-done]').forEach(b => b.onclick = () => {{
+  const id = b.closest('section').id; done.has(id) ? done.delete(id) : done.add(id); save(); refresh();
+}});
+refresh();
+// Téléchargement avec progression (les vidéos font 20-35 Mo)
+async function grab(u, onp) {{
+  const r = await fetch(u);
+  if (!r.ok) throw new Error('erreur ' + r.status);
+  const n = +r.headers.get('content-length') || 0, rd = r.body.getReader(), parts = [];
+  let got = 0;
+  for (;;) {{ const x = await rd.read(); if (x.done) break; parts.push(x.value); got += x.value.length; if (onp) onp(got, n); }}
+  return new Blob(parts, {{type: r.headers.get('content-type') || ''}});
+}}
 const cache = new Map();
-async function files(sec, kind) {{
+async function files(sec, kind, onp) {{
   const key = sec.id + kind;
   if (!cache.has(key)) {{
-    const urls = kind === 'ig' ? JSON.parse(sec.dataset.imgs) : [sec.dataset.vid];
+    const urls = (kind === 'ig' && !sec.dataset.igvid) ? JSON.parse(sec.dataset.imgs) : [sec.dataset.vid];
     const pr = Promise.all(urls.map(async (u, i) => {{
-      const b = await (await fetch(u)).blob();
-      return new File([b], u.split('/').pop(), {{type: b.type || (kind === 'ig' ? 'image/jpeg' : 'video/mp4')}});
+      const b = await grab(u, urls.length === 1 ? onp : null);
+      return new File([b], u.split('/').pop(), {{type: b.type || (u.endsWith('.mp4') ? 'video/mp4' : 'image/jpeg')}});
     }}));
     pr.then(() => ready.add(key), () => cache.delete(key));
     cache.set(key, pr);
@@ -212,7 +247,7 @@ async function files(sec, kind) {{
 const ready = new Set();
 if (can) {{
   const io = new IntersectionObserver(es => es.forEach(e => {{ if (e.isIntersecting) {{ files(e.target, 'ig'); io.unobserve(e.target); }} }}), {{rootMargin: '400px'}});
-  document.querySelectorAll('section[data-imgs]').forEach(s => io.observe(s));
+  document.querySelectorAll('section[data-imgs]').forEach(s => {{ if (!s.dataset.igvid && !s.hidden) io.observe(s); }});
   document.querySelectorAll('[data-share]').forEach(btn => btn.addEventListener('click', async () => {{
     const sec = btn.closest('section'), st = sec.querySelector('.st'), kind = btn.dataset.share;
     const cap = (kind === 'tt' && sec.dataset.ttcap) ? sec.dataset.ttcap : sec.querySelector('textarea').value;
@@ -222,7 +257,8 @@ if (can) {{
       // téléchargés, on les charge puis on demande un 2e appui (instantané).
       try {{ await navigator.clipboard.writeText(cap); }} catch (e) {{}}
       btn.textContent = '⏳ Chargement…'; st.textContent = 'Légende copiée ✓. Téléchargement des fichiers…';
-      try {{ await files(sec, kind); }} catch (e) {{ btn.textContent = btn.dataset.label; st.textContent = 'Téléchargement impossible (' + e.message + '). Réessaie.'; return; }}
+      const onp = (got, n) => {{ btn.textContent = '⏳ ' + (n ? Math.round(100 * got / n) + ' %' : Math.round(got / 1e6) + ' Mo'); }};
+      try {{ await files(sec, kind, onp); }} catch (e) {{ btn.textContent = btn.dataset.label; st.textContent = 'Téléchargement impossible (' + e.message + '). Réessaie.'; return; }}
       btn.textContent = '👉 Touche encore'; st.textContent = 'Prêt : touche encore le bouton pour envoyer.';
       return;
     }}
