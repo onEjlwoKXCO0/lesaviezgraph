@@ -115,6 +115,20 @@ Pièges vus : fichier modifié mais serveur absent = mauvais fichier ou appli pa
 
 ---
 
+## 5. SFX Brain — effets sonores CC0 (connecté le 24/12/2026)
+
+**À quoi ça sert** : bruitages (whoosh, pop, impact) placés aux bons moments du montage.
+- Connecteur distant, rien à installer : claude.ai › Customize › Connectors › connecteur personnalisé › `https://sfx-brain.vercel.app/mcp`.
+- 320 sons CC0 (aucune mention obligatoire), avec point de synchronisation et volume conseillé.
+- Méthode imposée par le serveur : `get_mixing_guide` → `get_playbook` → `suggest_sound_plan` (moments clés + `voiceover: true`) → `get_embed_snippet` ; placer chaque son à « temps visuel − point de synchro », seulement sur les moments clés, 3 sons superposés au maximum.
+- À vérifier au premier usage : que les fichiers audio se téléchargent depuis l'environnement de Claude (sinon autoriser le domaine dans Settings › Capabilities).
+
+## 6. yt-dlp — télécharger les vidéos de référence (décidé le 24/12/2026, à installer)
+
+- https://github.com/yt-dlp/yt-dlp (licence Unlicense, domaine public). À installer **sur le PC** (l'environnement de Claude ne peut pas joindre YouTube/TikTok) : `conda activate gis` puis `pip install -U yt-dlp` et `conda install -c conda-forge ffmpeg -y`.
+- Usage : `yt-dlp -o "%USERPROFILE%\Documents\lsg-satellite\refs\%(id)s.%(ext)s" <lien>` puis récupération par `device_stage_files`. Pour analyse privée uniquement, jamais de republication.
+- Agent-Reach (https://github.com/Panniantong/Agent-Reach) : **non retenu** le 24/12/2026 : TikTok, Instagram et Facebook seulement expérimentaux ou payants, et il copie une session de connexion de Chrome (risque pour les comptes ; le projet conseille un compte secondaire).
+
 ## Modèle pour une nouvelle entrée
 
 ```
