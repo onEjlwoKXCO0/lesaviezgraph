@@ -129,6 +129,23 @@ Pièges vus : fichier modifié mais serveur absent = mauvais fichier ou appli pa
 - Usage : `yt-dlp -o "%USERPROFILE%\Documents\lsg-satellite\refs\%(id)s.%(ext)s" <lien>` puis récupération par `device_stage_files`. Pour analyse privée uniquement, jamais de republication.
 - Agent-Reach (https://github.com/Panniantong/Agent-Reach) : **non retenu** le 24/12/2026 : TikTok, Instagram et Facebook seulement expérimentaux ou payants, et il copie une session de connexion de Chrome (risque pour les comptes ; le projet conseille un compte secondaire).
 
+## 7. Pixabay — photos et vidéos libres (branché le 24/12/2026)
+
+- Serveur : `@hanoak/pixabay-mcp-server` (npx, Node 20+). Clé gratuite : se connecter sur pixabay.com puis ouvrir pixabay.com/api/docs (la clé y apparaît). **La clé va seulement dans le fichier de configuration, jamais dans la conversation.**
+- Bloc à mettre **à l'intérieur** de `mcpServers` (erreur faite le 24/12 : bloc placé en dehors, serveur invisible) :
+  ```
+  "pixabay": {
+    "command": "cmd",
+    "args": ["/c", "npx", "-y", "@hanoak/pixabay-mcp-server"],
+    "env": { "PIXABAY_API_KEY": "TA_CLE_ICI" }
+  }
+  ```
+  `cmd /c` évite l'erreur `spawn npx ENOENT` de Windows.
+- Outils : `pixabay_search_images`, `pixabay_get_image`, `pixabay_search_videos`, `pixabay_get_video`.
+- Téléchargement : l'environnement de Claude doit avoir `pixabay.com` et `cdn.pixabay.com` autorisés (Settings › Capabilities) ; sinon refus 403.
+- Pièges : les lieux précis sont mal couverts (recherche « Saint Nicholas church Demre » → cathédrales de Saint-Pétersbourg) : vérifier que la photo montre bien le bon lieu avant de l'utiliser.
+- Pexels : clé API non délivrée le 24/12/2026 (à retenter plus tard, même procédure avec `mcp-pexels`).
+
 ## Modèle pour une nouvelle entrée
 
 ```
