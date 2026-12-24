@@ -3706,7 +3706,7 @@
         ]
       },
       "share_trigger": "NOUVEAU TEST (1re vidéo) : ouverture en QUESTION avec les 2 îles à l'écran (loupe) + « 4 km » + « pas le même jour ? » dès l'image 0 ; réponse (ligne de changement de date, 21 h) à 10-17 s. Boucles ouvertes = règle. Objectifs 72 h : FB vues de 3 s ≥ 46 % et ≥ 1 500 vues (publié le 25/12 vers 10 h, A/B) ; IG abandon < 33 % ; TikTok temps moyen ≥ 14 s.",
-      "pinned_comment": "Tu regardes depuis quel pays ? 🌍\n\n🧊 Bonus : l'écart est de 21 h en hiver mais de 20 h en été (l'Alaska change d'heure, pas la Chukotka). En hiver, un pont de glace relie souvent les deux îles, mais traverser est interdit. La Grande Diomède n'a plus d'habitants depuis que les Soviétiques ont déplacé ses habitants en 1948 ; seul un poste militaire y reste. La Petite Diomède compte environ 80 habitants.\n\n✓ Sources : NASA Earth Observatory · USGS · Britannica",
+      "pinned_comment": "Tu regardes depuis quel pays ? 🌍\n\n🧊 Bonus : l'écart est de 21 h en hiver mais de 20 h en été (l'Alaska change d'heure, pas la Chukotka). En hiver, un pont de glace relie souvent les deux îles, mais traverser est interdit. La Grande Diomède n'a plus d'habitants depuis que les Soviétiques ont déplacé ses habitants en 1948 ; seul un poste militaire y reste. La Petite Diomède compte environ 80 habitants.\n\n✓ Sources : NASA Earth Observatory · USGS · Britannica\nImage satellite : Contains modified Copernicus Sentinel data 2024 (Sentinel-2, 24/07/2024).",
       "sources": [
         {
           "label": "NASA Earth Observatory : 3,8 km entre la Grande et la Petite Diomède",
@@ -3723,6 +3723,10 @@
         {
           "label": "timeanddate : Noël orthodoxe le 7 janvier en Russie",
           "url": "https://www.timeanddate.com/holidays/common/orthodox-christmas-day"
+        },
+        {
+          "title": "Copernicus Sentinel-2 (ESA), image du 24/07/2024 via Microsoft Planetary Computer",
+          "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a"
         }
       ],
       "caption": "Ces deux îles sont à 4 km… mais pas le même jour. 🇷🇺🇺🇸 La Grande Diomède (Russie) et la Petite Diomède (Alaska, États-Unis) sont séparées par la ligne de changement de date : 21 heures d'écart en hiver. On les surnomme l'île de demain et l'île d'hier. En hiver, la mer gèle souvent entre les deux… mais le passage est interdit. Et sur l'île de demain, personne n'habite. En Russie, Noël se fête d'ailleurs le 7 janvier.\n\n👉 Tu regardes depuis quel pays ? 🌍\nDemain : le vrai Père Noël venait… de Turquie.\n\nSources : NASA · USGS · Britannica\n\n#geographie #russie #alaska #culturegenerale #lesaviezvous",

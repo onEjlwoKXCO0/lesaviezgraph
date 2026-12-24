@@ -112,6 +112,7 @@ Proposer plusieurs variantes d'accroche. **Pas de putaclic trompeur**, ni de pro
 - Graphiques : jamais la réponse d'un coup ; barres et compteurs montent pendant toute la phrase, la révélation (dépassement, pourcentage final) tombe sur le mot clé.
 - Pas de zooms répétés en rythme (effet « battement de cœur » refusé le 20/12) : le mouvement doit servir le récit (aller voir quelque chose), pas pulser.
 - Effets qui guident l'œil : contours lumineux qui défilent, flèches qui se dessinent, ondes à l'impact, compteurs qui montent, mots clés qui ressortent, apparitions étalées jusqu'à l'animation suivante.
+- Gros plan sur un lieu (île, détroit, ville) : jamais de forme schématique (cercle, ovale) quand une vraie image satellite existe. Outil : MCP `gis-mcp` sur le PC de l'utilisateur (`download_satellite_imagery`, Sentinel-2, fichiers dans Documents\lsg-satellite, récupérés par `device_stage_files`) ; plongée du globe vers la photo ; mention « Contains modified Copernicus Sentinel data [année] » à l'écran et dans le commentaire épinglé (demande du 24/12/2026).
 - Ces conseils viennent surtout de praticiens et d'outils (pas de données officielles des plateformes) : on les vérifie sur nos propres chiffres.
 
 **Leçons de nos résultats (demande du 21/12/2026 : « continuer d'appliquer ce qui a marché »).** À relire avant chaque scénario et chaque montage. Mettre à jour à chaque bilan à 72 h : ajouter, corriger ou retirer une leçon selon les nouveaux chiffres. Confiance indiquée ; une leçon tirée d'une seule vidéo reste une hypothèse.
