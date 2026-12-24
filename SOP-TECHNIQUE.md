@@ -1,0 +1,129 @@
+# SOP technique — mises en place réutilisables
+
+> Procédures déjà réalisées et vérifiées, à réutiliser telles quelles dans d'autres projets.
+> **Règle : chaque nouvelle mise en place technique (outil, connecteur, MCP, automatisation) est ajoutée ici le jour même**, avec les étapes réelles, les pièges rencontrés et la façon de vérifier que ça marche.
+> Ordinateur de référence : Windows, Claude Desktop, Anaconda installé dans `C:\Users\Gauthier\Nouveau dossier`.
+
+---
+
+## 0. Règles communes
+
+- **Jamais de clé, jeton ou mot de passe dans la conversation.** Ils vont dans les fichiers de configuration locaux ou dans les secrets GitHub.
+- **Avant de dire « impossible »**, chercher sur le web s'il existe un MCP ou un outil qui le fait (raté du 24/12/2026 : on a affirmé à tort que les MCP NASA/Google ne renvoyaient pas d'images).
+- **Vérifier l'état d'un serveur MCP local** : depuis une conversation reliée à l'ordinateur, Claude appelle `get_device_info` → champ `localMcpServers` (états : announced, failed, starting…). Dans l'appli : Paramètres › Application de bureau › « Serveurs MCP locaux ».
+- **Redémarrer Claude Desktop pour de vrai** : fermer la fenêtre ne suffit pas. Gestionnaire des tâches (Ctrl + Maj + Échap) › clic droit sur chaque ligne « Claude » › Fin de tâche, puis relancer.
+- **Licences** : vérifier la licence d'une image ou d'une donnée avant de la publier, et noter la mention obligatoire.
+
+---
+
+## 1. Ajouter un serveur MCP local à Claude Desktop (Windows) — procédure générique
+
+1. **Installer le serveur dans un environnement Python séparé** (Anaconda Prompt) :
+   ```
+   conda create -n <nom> python=3.11 -y
+   conda activate <nom>
+   pip install "<paquet>"
+   where <commande>
+   ```
+   Garder le chemin affiché par `where` (ex. `C:\Users\Gauthier\Nouveau dossier\envs\<nom>\Scripts\<commande>.exe`).
+2. **Ouvrir le bon fichier de configuration** : Claude Desktop › Paramètres › Application de bureau › « Modifier la configuration ». Ne pas deviner le chemin : sur ce PC, c'est `C:\Users\Gauthier\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\claude_desktop_config.json` (et non `%APPDATA%\Claude\` comme dans la plupart des tutos).
+3. **Ajouter la section `mcpServers`** tout en haut du fichier, juste après la première `{` (la virgule finale est obligatoire car d'autres réglages suivent) :
+   ```
+   "mcpServers": {
+     "<nom>": {
+       "command": "C:\\chemin\\vers\\<commande>.exe",
+       "args": [],
+       "env": { "VARIABLE": "valeur" }
+     }
+   },
+   ```
+   Doubles barres `\\` obligatoires dans les chemins. Si la section existe déjà, ajouter le bloc à l'intérieur, séparé par une virgule.
+4. **Enregistrer** (Ctrl+S), **tuer tous les processus Claude** (§0), relancer.
+5. **Vérifier** : le serveur apparaît dans « Serveurs MCP locaux » (« Démarrage » puis actif), et ses outils arrivent dans la conversation (`mcp__remote-devices__<nom>__…` dans une session cloud reliée à l'ordinateur).
+6. **Donner accès au dossier de sortie** : Claude demande l'accès (`device_request_folder_access`, en lecture seule si possible) puis récupère les fichiers avec `device_stage_files`.
+
+Pièges vus : fichier modifié mais serveur absent = mauvais fichier ou appli pas vraiment redémarrée ; une extension (ex. Blender) n'apparaît pas dans ce fichier, c'est normal.
+
+---
+
+## 2. gis-mcp — images satellite (mis en place le 24/12/2026)
+
+**À quoi ça sert** : télécharger de vraies images satellite (Sentinel-2, Landsat) en fichiers GeoTIFF, pour les gros plans des vidéos (îles, détroits, villes) à la place de formes dessinées.
+
+- Projet : https://github.com/mahdin75/gis-mcp (licence MIT). Données via Microsoft Planetary Computer, sans clé.
+- **Installation** (§1) :
+  ```
+  conda create -n gis python=3.11 -y
+  conda activate gis
+  pip install "gis-mcp[satellite-imagery]"
+  where gis-mcp
+  mkdir %USERPROFILE%\Documents\lsg-satellite
+  ```
+- **Configuration** :
+  ```
+  "gis-mcp": {
+    "command": "C:\\Users\\Gauthier\\Nouveau dossier\\envs\\gis\\Scripts\\gis-mcp.exe",
+    "args": [],
+    "env": { "GIS_MCP_STORAGE_PATH": "C:\\Users\\Gauthier\\Documents\\lsg-satellite" }
+  }
+  ```
+- **Utilisation par Claude** : outil `download_satellite_imagery` avec `bbox` = `"lon_min,lat_min,lon_max,lat_max"`, `datetime` = `"2023-06-01/2025-09-30"`, `cloud_cover_lt` = 10, `filename`. Le fichier arrive dans `Documents\lsg-satellite\satellite_imagery\`. Claude le récupère (`device_stage_files`), puis le convertit en image couleur (rasterio : bandes B04, B03, B02, étirement des percentiles 1-99,7 %, gamma ≈ 1,8).
+- **Pièges** :
+  - Un `bbox` à cheval sur deux tuiles Sentinel peut renvoyer une bande quasi vide (1er essai Diomède : 117 px de large) → resserrer le `bbox` sur le sujet et relancer.
+  - Résolution 10 m/pixel : parfait pour une île ou une ville, trop fin pour un pays entier (prendre alors le globe).
+  - Les bords sans données (noirs) sont à remplir avec la couleur de la mer avant le montage.
+- **Licence (vérifiée)** : données Copernicus Sentinel libres pour reproduction, diffusion et modification ; mention obligatoire **« Contains modified Copernicus Sentinel data [année] »**, à l'écran et dans le commentaire épinglé.
+
+---
+
+## 3. Blender MCP (installé en décembre 2026, actuellement en « Échec »)
+
+**À quoi ça sert** : laisser Claude piloter Blender (scènes 3D, rendu) depuis la conversation.
+
+- Projet : https://github.com/ahujasid/blender-mcp. Prérequis : Blender 3.0+, Python 3.10+, **uv**.
+- **Notre installation** : sous forme d'**extension Claude Desktop** (Paramètres › Application de bureau › Extensions › Blender ; commande `uv run blender-mcp`). Elle n'apparaît donc pas dans `claude_desktop_config.json`.
+- **Installation depuis zéro (README à jour)** :
+  1. Installer uv avec l'installeur officiel : `winget install --id=astral-sh.uv -e`, puis ouvrir un nouveau terminal.
+  2. Côté Claude : extension Blender, ou dans la configuration (§1) `"blender": { "command": "uvx", "args": ["mcp-for-blender"] }`. Si erreur `spawn uvx ENOENT` : mettre le chemin complet donné par `where uvx`.
+  3. Côté Blender : `uvx mcp-for-blender install-addon`, puis Edit › Preferences › Add-ons › activer « Interface: MCP for Blender ».
+  4. Dans Blender : touche N dans la vue 3D › onglet « MCP for Blender » › « Start MCP Server » (port 9876).
+- **Pièges** :
+  - État « Échec / Connection closed » : Blender n'est pas ouvert ou son serveur n'est pas démarré. Ouvrir Blender, démarrer le serveur, puis « Réessayer » dans Claude.
+  - Ne pas lancer la commande `uvx` soi-même dans un terminal ; ne pas utiliser Blender MCP depuis Cursor et Claude en même temps.
+  - Si ça échoue encore : redémarrer Claude Desktop (§0) et Blender.
+- **Statut dans ce projet** : non utilisé pour les vidéos (le globe est fait en HTML/Three.js, plus rapide et exact).
+
+---
+
+## 4. Metricool — statistiques TikTok, Instagram, Facebook, YouTube (branché le 23/12/2026)
+
+**À quoi ça sert** : Claude lit lui-même les statistiques des 4 réseaux, sans captures d'écran.
+
+- **Offre gratuite** : 1 marque, 1 profil par réseau, 30 jours d'historique ; les abonnés Instagram/TikTok ne sont comptés qu'à partir du jour de connexion.
+- **Ordre de connexion qui marche** :
+  1. Instagram en compte **professionnel** (Créateur) **lié à la Page Facebook** (Facebook › Paramètres › Comptes liés).
+  2. Dans Metricool, connecter **Facebook d'abord**. Dans la fenêtre d'autorisations Facebook, **garder cochée** « Afficher une liste des Pages que vous gérez » (sinon erreur « Advanced Permissions »), et garder la Page du projet cochée dans chaque section (on peut décocher les autres Pages).
+  3. Instagram ensuite (erreur « profile not Business/Creator » = Facebook pas encore connecté ou compte pas pro).
+  4. **TikTok** : choisir « Connect a TikTok business account » (plus de métriques), même avec un compte TikTok personnel ; rien à changer dans TikTok, la bibliothèque musicale est conservée.
+  5. **YouTube** : se connecter avec le compte Google qui possède la chaîne (vérifier dans l'appli YouTube › photo de profil › Changer de compte : l'email apparaît sous la chaîne).
+- **Côté Claude** : connecteur Metricool (claude.ai › connecteurs). Marque du projet : 9200394. Outils : `getAnalyticsDataByMetrics`, `getAnalyticsAvailableMetrics`, `getBrandSettings` ; publication possible avec `createScheduledPost`, **uniquement avec l'accord explicite de l'utilisateur**.
+- **Codes utiles** : Instagram reels `IGRE*`, Facebook reels `FBRE*`, TikTok `TKPO*`, YouTube `YTVP*`.
+- **Pièges** :
+  - Heures Facebook renvoyées en **UTC** (+1 h pour Paris l'hiver).
+  - TikTok et YouTube : données cumulées « jusqu'à hier », vides le jour de la connexion ; YouTube peut rester vide plus longtemps.
+  - `TKPO13` (taux de vidéo regardée en entier) **ne correspond pas à l'appli TikTok** : ne pas l'utiliser. Vues et temps moyen concordent.
+
+---
+
+## Modèle pour une nouvelle entrée
+
+```
+## N. <Outil> — <à quoi ça sert> (mis en place le JJ/MM/AAAA)
+- Projet / lien officiel, licence, coût
+- Installation : commandes exactes
+- Configuration : bloc exact (sans secret)
+- Vérification : comment savoir que ça marche
+- Utilisation par Claude : outils et paramètres
+- Pièges rencontrés et solutions
+- Licence / mention obligatoire
+```
