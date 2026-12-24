@@ -142,7 +142,8 @@ Pièges vus : fichier modifié mais serveur absent = mauvais fichier ou appli pa
   ```
   `cmd /c` évite l'erreur `spawn npx ENOENT` de Windows.
 - Outils : `pixabay_search_images`, `pixabay_get_image`, `pixabay_search_videos`, `pixabay_get_video`.
-- Téléchargement : l'environnement de Claude doit avoir `pixabay.com` et `cdn.pixabay.com` autorisés (Settings › Capabilities) ; sinon refus 403.
+- Téléchargement : l'environnement de Claude doit avoir `pixabay.com` et `cdn.pixabay.com` autorisés (Settings › Capabilities) ; sinon refus 403. Testé OK le 24/12/2026 à 20 h 45 (effet immédiat, sans nouvelle session).
+- Licence (résumé vérifié le 24/12/2026) : gratuit, sans crédit obligatoire, modification permise ; interdit : revendre ou diffuser la photo telle quelle seule, usage commercial avec marques ou logos visibles, usage trompeur ou immoral (surtout avec des personnes reconnaissables), usage comme marque. Pour nous : photo intégrée au montage, crédit « via Pixabay » dans le commentaire épinglé par politesse.
 - Pièges : les lieux précis sont mal couverts (recherche « Saint Nicholas church Demre » → cathédrales de Saint-Pétersbourg) : vérifier que la photo montre bien le bon lieu avant de l'utiliser.
 - Pexels : clé API non délivrée le 24/12/2026 (à retenter plus tard, même procédure avec `mcp-pexels`).
 
