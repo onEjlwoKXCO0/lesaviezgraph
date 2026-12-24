@@ -3680,6 +3680,57 @@
       "alt_text": "Globe satellite sur l'Alaska en orange, couvert par presque 3 silhouettes de la France. Une flèche part vers les États-Unis, un compteur monte à 7,2 millions de dollars, puis des barres comparent le prix au km² de la Louisiane et de l'Alaska. La caméra passe par le pôle Nord jusqu'à la Crimée, revient sur le Canada britannique, puis plonge sur le détroit de Béring où la Russie et l'Alaska sont à moins de 4 km.",
       "yt_title": "La Russie a vendu presque 3 France 🇷🇺🇺🇸",
       "reminded_at": "2026-12-23T22:08+00:00"
+    },
+    {
+      "id": "037",
+      "pillar": "echelle",
+      "series": "test-ouverture-question",
+      "status": "ready",
+      "verified": "24/12/2026",
+      "publish_at": "2026-12-24T19:00:00+01:00",
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "4 km… et *pas le même jour*",
+          "sub": "Îles Diomède"
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "hook_options": {
+        "chosen": "Ces deux îles sont à quatre kilomètres… mais pas le même jour. Comment c'est possible ? (question / mystère, objet à l'écran à 0 s)",
+        "others": [
+          "Deux îles : quatre kilomètres, et vingt et une heures d'écart. (Data-Driven, ancien test)",
+          "Sur l'une, c'est déjà demain. (sans objet clair)"
+        ]
+      },
+      "share_trigger": "NOUVEAU TEST (1re vidéo) : ouverture en QUESTION avec les 2 îles à l'écran (loupe) + « 4 km » + « pas le même jour ? » dès l'image 0 ; réponse (ligne de changement de date, 21 h) à 10-17 s. Boucles ouvertes = règle. Objectifs 72 h : FB vues de 3 s ≥ 46 % et ≥ 1 500 vues (publié le 25/12 vers 10 h, A/B) ; IG abandon < 33 % ; TikTok temps moyen ≥ 14 s.",
+      "pinned_comment": "Tu regardes depuis quel pays ? 🌍\n\n🧊 Bonus : l'écart est de 21 h en hiver mais de 20 h en été (l'Alaska change d'heure, pas la Chukotka). En hiver, un pont de glace relie souvent les deux îles, mais traverser est interdit. La Grande Diomède n'a plus d'habitants depuis que les Soviétiques ont déplacé ses habitants en 1948 ; seul un poste militaire y reste. La Petite Diomède compte environ 80 habitants.\n\n✓ Sources : NASA Earth Observatory · USGS · Britannica",
+      "sources": [
+        {
+          "label": "NASA Earth Observatory : 3,8 km entre la Grande et la Petite Diomède",
+          "url": "https://science.nasa.gov/earth/earth-observatory/yesterday-and-tomorrow-islands-91638/"
+        },
+        {
+          "label": "USGS : île de demain / île d'hier, 21 h d'avance, population 0 et 82",
+          "url": "https://www.usgs.gov/media/images/diomede-islands"
+        },
+        {
+          "label": "Snopes : 21 h en hiver, 20 h en été",
+          "url": "https://www.snopes.com/fact-check/russia-alaska-diomedes"
+        },
+        {
+          "label": "timeanddate : Noël orthodoxe le 7 janvier en Russie",
+          "url": "https://www.timeanddate.com/holidays/common/orthodox-christmas-day"
+        }
+      ],
+      "caption": "Ces deux îles sont à 4 km… mais pas le même jour. 🇷🇺🇺🇸 La Grande Diomède (Russie) et la Petite Diomède (Alaska, États-Unis) sont séparées par la ligne de changement de date : 21 heures d'écart en hiver. On les surnomme l'île de demain et l'île d'hier. En hiver, la mer gèle souvent entre les deux… mais le passage est interdit. Et sur l'île de demain, personne n'habite. En Russie, Noël se fête d'ailleurs le 7 janvier.\n\n👉 Tu regardes depuis quel pays ? 🌍\nDemain : le vrai Père Noël venait… de Turquie.\n\nSources : NASA · USGS · Britannica\n\n#geographie #russie #alaska #culturegenerale #lesaviezvous",
+      "caption_tiktok": "Ces deux îles sont à 4 km… mais pas le même jour 🇷🇺🇺🇸 21 h d'écart à cause de la ligne de changement de date. Tu regardes depuis quel pays ? 👇\n#geographie #russie #alaska #noel #culturegenerale #lesaviezvous",
+      "caption_facebook": "Ces deux îles sont à 4 km… mais pas le même jour. 🇷🇺🇺🇸 La Grande Diomède (Russie) et la Petite Diomède (Alaska, États-Unis) sont séparées par la ligne de changement de date : 21 heures d'écart en hiver. On les surnomme l'île de demain et l'île d'hier. En hiver, la mer gèle souvent entre les deux… mais le passage est interdit. Et sur l'île de demain, personne n'habite. En Russie, Noël se fête d'ailleurs le 7 janvier.\n\n👉 Tu regardes depuis quel pays ? 🌍\nDemain : le vrai Père Noël venait… de Turquie.",
+      "caption_facebook_b": "4 km… et pas le même jour. 🇷🇺🇺🇸",
+      "alt_text": "Globe satellite sur le détroit de Béring avec une loupe sur les deux îles Diomède, séparées par la ligne de changement de date en pointillés, « 4 km » et « pas le même jour ? ». La caméra recule pour montrer la ligne à travers le Pacifique et « 21 h d'écart », puis revient sur les îles : île de demain côté russe, île d'hier côté américain, la mer qui gèle, des pas d'une île à l'autre, « 0 habitant », puis la Russie et « Noël : 7 janvier », et enfin la Turquie.",
+      "yt_title": "4 km… et pas le même jour 🇷🇺🇺🇸"
     }
   ]
 }
