@@ -3736,6 +3736,52 @@
       "alt_text": "Globe satellite sur le détroit de Béring avec une loupe sur les deux îles Diomède, séparées par la ligne de changement de date en pointillés, « 4 km » et « pas le même jour ? ». La caméra recule pour montrer la ligne à travers le Pacifique et « 21 h d'écart », puis revient sur les îles : île de demain côté russe, île d'hier côté américain, la mer qui gèle, des pas d'une île à l'autre, « 0 habitant », puis la Russie et « Noël : 7 janvier », et enfin la Turquie.",
       "yt_title": "4 km… et pas le même jour 🇷🇺🇺🇸",
       "reminded_at": "2026-12-24T21:53+00:00"
+    },
+    {
+      "pillar": "echelle",
+      "series": "test-ouverture-question",
+      "status": "ready",
+      "id": "038",
+      "publish_at": "2026-12-25T21:00:00+01:00",
+      "hook_options": [
+        "D'où venait vraiment le Père Noël ? (gardée : question, test en cours)",
+        "Le Père Noël ne vient pas du pôle Nord. (casse-mythe)",
+        "Le Père Noël a 1 700 ans… et il vivait en Turquie. (chiffre)"
+      ],
+      "share_trigger": "Test ouverture en QUESTION (2e vidéo) + première vidéo avec drapeaux, 2 images satellite, photo réelle, bruitages SFX Brain, fort mouvement 0-3 s (plusieurs changements : effet de la question non isolable). Question d'identité en légende (6 ou 25 décembre ?) pour les commentaires. Objectifs 72 h : FB ≥ 700 vues ; IG abandon < 33 % et temps moyen ≥ 12 s ; TikTok temps moyen ≥ 13 s ; ≥ 3 commentaires au total.",
+      "pinned_comment": "🎁 Bonus : selon la légende, Nicolas jetait de l'or en cachette pour aider des jeunes filles pauvres à se marier. Selon la tradition, une relique aurait été rapportée de Bari en Lorraine en 1098. Et non, Coca-Cola n'a pas inventé son costume rouge.\nSources : Vatican News, Universalis, PBS, Toute l'Europe. Images satellite : Contains modified Copernicus Sentinel data 2023. Photo : Pixabay.",
+      "sources": [
+        {
+          "title": "PBS NewsHour — From St. Nick to Santa (Sinterklaas, New York 1773)",
+          "url": "https://www.pbs.org/newshour/world/from-st-nick-to-santa-to-kris-kringle"
+        },
+        {
+          "title": "Word Origins — Santa Claus",
+          "url": "https://wordorigins.org/big-list-entries/santa-claus"
+        },
+        {
+          "title": "Toute l'Europe — La Saint-Nicolas en Europe",
+          "url": "https://www.touteleurope.eu/societe/la-saint-nicolas-en-europe/"
+        },
+        {
+          "title": "RCF — Saint Nicolas, l'ancêtre du Père Noël",
+          "url": "https://www.rcf.fr/articles/vie-spirituelle/fete-de-saint-nicolas-lancetre-du-pere-noel"
+        },
+        {
+          "title": "History Hit — The history of Father Christmas",
+          "url": "https://www.historyhit.com/the-history-of-father-christmas/"
+        },
+        {
+          "title": "Copernicus Sentinel-2 (ESA) via Microsoft Planetary Computer",
+          "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a"
+        }
+      ],
+      "caption": "D'où venait vraiment le Père Noël ? 🎅 Pas du pôle Nord : de Turquie.\n\nNicolas était évêque de Myre (aujourd'hui Demre, en Turquie) il y a environ 1 700 ans. En 1087, des marins ont emporté ses reliques à Bari, en Italie, où elles sont toujours. Les Hollandais l'appelaient Sinterklaas… devenu Santa Claus à New York, une ancienne ville hollandaise.\n\nEt en Belgique, en Lorraine ou dans le Nord, on fête encore la Saint-Nicolas le 6 décembre.\n\n👉 Chez toi, il passe le 6 ou le 25 ?\n\nSources : Vatican News, Universalis, PBS, Toute l'Europe\n\n#perenoel #saintnicolas #noel #histoire #culturegenerale",
+      "caption_tiktok": "Le vrai Père Noël venait de Turquie 🇹🇷🎅 Saint Nicolas, Myre, Bari, Sinterklaas… Chez toi, il passe le 6 ou le 25 ? #perenoel #saintnicolas #noel #histoire #culturegenerale",
+      "caption_facebook": "D'où venait vraiment le Père Noël ? 🎅 Pas du pôle Nord : de Turquie.\n\nNicolas était évêque de Myre (aujourd'hui Demre, en Turquie) il y a environ 1 700 ans. En 1087, des marins ont emporté ses reliques à Bari, en Italie, où elles sont toujours. Les Hollandais l'appelaient Sinterklaas… devenu Santa Claus à New York, une ancienne ville hollandaise.\n\nEt en Belgique, en Lorraine ou dans le Nord, on fête encore la Saint-Nicolas le 6 décembre.\n\n👉 Chez toi, il passe le 6 ou le 25 ?\n\nSources : Vatican News, Universalis, PBS, Toute l'Europe",
+      "caption_facebook_b": "Le Père Noël ? Il vivait en Turquie. 🇹🇷🎅",
+      "yt_title": "Le vrai Père Noël venait de… Turquie 🇹🇷🎅",
+      "alt_text": "Globe animé : la question « D'où venait le Père Noël ? », la Turquie remplie de son drapeau, image satellite de Demre (Myre) et de Bari, trajet des reliques en bateau, puis vers les Pays-Bas et New York, et enfin la Belgique et la France pour la Saint-Nicolas du 6 décembre."
     }
   ]
 }

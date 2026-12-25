@@ -37,7 +37,7 @@
 - 035 · 2026-12-22 · Napoléon a vendu presque 4 France 🇫🇷
 - 036 · 2026-12-23 · La Russie a vendu presque 3 France 🇷🇺🇺🇸
 - 037 · 2026-12-24 · 4 km… et pas le même jour 🇷🇺🇺🇸
-- 038 · 2026-12-25 · Le vrai Père Noël venait de Turquie (saint Nicolas, Myre, Bari, Sinterklaas) — en production
+- 038 · 2026-12-25 · Le vrai Père Noël venait de Turquie (saint Nicolas, Myre, Bari, Sinterklaas) 
 
 Brouillons jamais publiés : 002 Cléopâtre plus proche de la Lune que des pyramides.
 
