@@ -3725,8 +3725,8 @@
           "url": "https://www.timeanddate.com/holidays/common/orthodox-christmas-day"
         },
         {
-          "title": "Copernicus Sentinel-2 (ESA), image du 24/07/2024 via Microsoft Planetary Computer",
-          "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a"
+          "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a",
+          "label": "Copernicus Sentinel-2 (ESA), image du 24/07/2024 via Microsoft Planetary Computer"
         }
       ],
       "caption": "Ces deux îles sont à 4 km… mais pas le même jour. 🇷🇺🇺🇸 La Grande Diomède (Russie) et la Petite Diomède (Alaska, États-Unis) sont séparées par la ligne de changement de date : 21 heures d'écart en hiver. On les surnomme l'île de demain et l'île d'hier. En hiver, la mer gèle souvent entre les deux… mais le passage est interdit. Et sur l'île de demain, personne n'habite. En Russie, Noël se fête d'ailleurs le 7 janvier.\n\n👉 Tu regardes depuis quel pays ? 🌍\nDemain : le vrai Père Noël venait… de Turquie.\n\nSources : NASA · USGS · Britannica\n\n#geographie #russie #alaska #culturegenerale #lesaviezvous",
@@ -3752,28 +3752,28 @@
       "pinned_comment": "🎁 Bonus : selon la légende, Nicolas jetait de l'or en cachette pour aider des jeunes filles pauvres à se marier. Selon la tradition, une relique aurait été rapportée de Bari en Lorraine en 1098. Et non, Coca-Cola n'a pas inventé son costume rouge.\nSources : Vatican News, Universalis, PBS, Toute l'Europe. Images satellite : Contains modified Copernicus Sentinel data 2023. Photo : Pixabay.",
       "sources": [
         {
-          "title": "PBS NewsHour — From St. Nick to Santa (Sinterklaas, New York 1773)",
-          "url": "https://www.pbs.org/newshour/world/from-st-nick-to-santa-to-kris-kringle"
+          "url": "https://www.pbs.org/newshour/world/from-st-nick-to-santa-to-kris-kringle",
+          "label": "PBS NewsHour — From St. Nick to Santa (Sinterklaas, New York 1773)"
         },
         {
-          "title": "Word Origins — Santa Claus",
-          "url": "https://wordorigins.org/big-list-entries/santa-claus"
+          "url": "https://wordorigins.org/big-list-entries/santa-claus",
+          "label": "Word Origins — Santa Claus"
         },
         {
-          "title": "Toute l'Europe — La Saint-Nicolas en Europe",
-          "url": "https://www.touteleurope.eu/societe/la-saint-nicolas-en-europe/"
+          "url": "https://www.touteleurope.eu/societe/la-saint-nicolas-en-europe/",
+          "label": "Toute l'Europe — La Saint-Nicolas en Europe"
         },
         {
-          "title": "RCF — Saint Nicolas, l'ancêtre du Père Noël",
-          "url": "https://www.rcf.fr/articles/vie-spirituelle/fete-de-saint-nicolas-lancetre-du-pere-noel"
+          "url": "https://www.rcf.fr/articles/vie-spirituelle/fete-de-saint-nicolas-lancetre-du-pere-noel",
+          "label": "RCF — Saint Nicolas, l'ancêtre du Père Noël"
         },
         {
-          "title": "History Hit — The history of Father Christmas",
-          "url": "https://www.historyhit.com/the-history-of-father-christmas/"
+          "url": "https://www.historyhit.com/the-history-of-father-christmas/",
+          "label": "History Hit — The history of Father Christmas"
         },
         {
-          "title": "Copernicus Sentinel-2 (ESA) via Microsoft Planetary Computer",
-          "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a"
+          "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a",
+          "label": "Copernicus Sentinel-2 (ESA) via Microsoft Planetary Computer"
         }
       ],
       "caption": "D'où venait vraiment le Père Noël ? 🎅 Pas du pôle Nord : de Turquie.\n\nNicolas était évêque de Myre (aujourd'hui Demre, en Turquie) il y a environ 1 700 ans. En 1087, des marins ont emporté ses reliques à Bari, en Italie, où elles sont toujours. Les Hollandais l'appelaient Sinterklaas… devenu Santa Claus à New York, une ancienne ville hollandaise.\n\nEt en Belgique, en Lorraine ou dans le Nord, on fête encore la Saint-Nicolas le 6 décembre.\n\n👉 Chez toi, il passe le 6 ou le 25 ?\n\nSources : Vatican News, Universalis, PBS, Toute l'Europe\n\n#perenoel #saintnicolas #noel #histoire #culturegenerale",
