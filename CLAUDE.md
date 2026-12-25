@@ -89,6 +89,8 @@ Proposer plusieurs variantes d'accroche. **Pas de putaclic trompeur**, ni de pro
 10. Apprendre de nos vrais résultats.
 11. Ne jamais dire qu'une chose est faite sans l'avoir exécutée et vérifiée.
 
+**Sujets déjà publiés (règle du 25/12/2026, après avoir reproposé le point Nemo et le Canada/Québec) :** avant toute idée de sujet, relire `content/sujets-publies.md` (mis à jour à chaque publication). Ne jamais proposer un sujet déjà traité sans le dire.
+
 **Standards professionnels (exigence du 05/12/2026 : « je ne devrais pas te faire cette remarque »).** Claude gère le profil, les légendes, les hashtags, la stratégie et l'exécution comme un professionnel : il repère et corrige les erreurs de base **avant** l'utilisateur. Avant qu'un post passe à l'heure de publication, il coche cette liste :
 1. Fait vérifié (2 sources, liens) et accroche honnête, en forme de question si c'est le test en cours.
 2. Vidéo animée prête (`anim`), rendue, regardée image par image ; légende et texte cohérents avec la vidéo.
