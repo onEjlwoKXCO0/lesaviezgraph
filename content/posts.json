@@ -3781,7 +3781,18 @@
       "caption_facebook": "D'où venait vraiment le Père Noël ? 🎅 Pas du pôle Nord : de Turquie.\n\nNicolas était évêque de Myre (aujourd'hui Demre, en Turquie) il y a environ 1 700 ans. En 1087, des marins ont emporté ses reliques à Bari, en Italie, où elles sont toujours. Les Hollandais l'appelaient Sinterklaas… devenu Santa Claus à New York, une ancienne ville hollandaise.\n\nEt en Belgique, en Lorraine ou dans le Nord, on fête encore la Saint-Nicolas le 6 décembre.\n\n👉 Chez toi, il passe le 6 ou le 25 ?\n\nSources : Vatican News, Universalis, PBS, Toute l'Europe",
       "caption_facebook_b": "Le Père Noël ? Il vivait en Turquie. 🇹🇷🎅",
       "yt_title": "Le vrai Père Noël venait de… Turquie 🇹🇷🎅",
-      "alt_text": "Globe animé : la question « D'où venait le Père Noël ? », la Turquie remplie de son drapeau, image satellite de Demre (Myre) et de Bari, trajet des reliques en bateau, puis vers les Pays-Bas et New York, et enfin la Belgique et la France pour la Saint-Nicolas du 6 décembre."
+      "alt_text": "Globe animé : la question « D'où venait le Père Noël ? », la Turquie remplie de son drapeau, image satellite de Demre (Myre) et de Bari, trajet des reliques en bateau, puis vers les Pays-Bas et New York, et enfin la Belgique et la France pour la Saint-Nicolas du 6 décembre.",
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Le vrai Père Noël venait de *Turquie*",
+          "sub": "Saint Nicolas de Myre"
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "verified": "24/12/2026"
     }
   ]
 }
