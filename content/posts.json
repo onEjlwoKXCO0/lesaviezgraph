@@ -3794,6 +3794,71 @@
       ],
       "verified": "24/12/2026",
       "reminded_at": "2026-12-25T21:52+00:00"
+    },
+    {
+      "pillar": "echelle",
+      "series": "test-ouverture-question",
+      "status": "ready",
+      "id": "039",
+      "publish_at": "2026-12-26T19:00:00+01:00",
+      "hook_options": [
+        "Le pays le moins visité du monde ? (gardée : question, test en cours)",
+        "3 000 touristes par an. La France : 102 millions. (chiffres)",
+        "Personne ne visite ce pays. En réalité, presque personne. (casse-mythe)"
+      ],
+      "share_trigger": "Test ouverture en QUESTION (3e vidéo) : image satellite réelle de l'atoll dès l'image 0 + devinettes à l'écran (recette Diomède), France = repère du spectateur, sans musique (bruitages seulement). Objectifs 72 h : FB ≥ 1 500 vues ; IG abandon < 36 % ; TikTok temps moyen ≥ 13 s ; YouTube ≥ 1 500 vues ; ≥ 3 commentaires au total.",
+      "pinned_comment": "🏝️ Bonus : les chiffres ne sont pas de la même année (Tuvalu 2023, France 2025). Selon une autre méthode, Nauru n'aurait eu que 237 touristes arrivés par avion en 2023. La projection pour 2050 suppose qu'aucune protection supplémentaire n'est construite.\nSources : Euronews (statistiques de Tuvalu), Atout France, Banque mondiale, PNUD, NASA. Images satellite : Contains modified Copernicus Sentinel data 2022 et 2024.",
+      "sources": [
+        {
+          "url": "https://euronews.com/2026/11/26/here-are-the-13-least-visited-countries-in-the-world-and-how-to-get-there-from-europe",
+          "label": "Euronews — Les 13 pays les moins visités (Tuvalu : 3 136 touristes en 2023)"
+        },
+        {
+          "url": "https://www.hostelworld.com/blog/the-13-least-visited-countries-in-the-world/",
+          "label": "Hostelworld — Least visited countries (Tuvalu Central Statistics Division)"
+        },
+        {
+          "url": "https://www.atout-france.fr/fr/actualites/bilan-touristique-de-lannee-2025-avec-102-millions-de-visiteurs-la-france-pays-le-plus",
+          "label": "Atout France — Bilan 2025 : 102 millions de visiteurs"
+        },
+        {
+          "url": "https://www.entreprises.gouv.fr/la-dge/actualites/bilan-touristique-2025-la-france-confirme-sa-place-de-premiere-destination",
+          "label": "DGE — Bilan touristique 2025"
+        },
+        {
+          "url": "https://www.worldbank.org/en/news/feature/2025/07/21/runway-to-resilience-how-long-term-commitment-local-leadership-and-engineering-innovation-kept-tuvalu-connected-to-the-w",
+          "label": "Banque mondiale — la piste de Funafuti, route, terrain de foot et aire de jeux"
+        },
+        {
+          "url": "https://www.undp.org/blog/notes-tuvalu-leading-way-adapting-sea-level-rise",
+          "label": "PNUD — d'ici 2050, la moitié de la capitale inondée par les marées"
+        },
+        {
+          "url": "https://sealevel.nasa.gov/news/265/nasa-un-partnership-gauges-sea-level-threat-to-tuvalu",
+          "label": "NASA Sea Level Change Team — Tuvalu"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a",
+          "label": "Copernicus Sentinel-2 (ESA) via Microsoft Planetary Computer"
+        }
+      ],
+      "caption": "Le pays le moins visité du monde ? 🏝️ Tuvalu.\n\nTuvalu, des petites îles au milieu du Pacifique, n'a reçu que 3 136 touristes en 2023. La France, pays le plus visité du monde, en a accueilli 102 millions en 2025 : autant que Tuvalu en un an… en 16 minutes.\n\nIl faut passer par les îles Fidji, avec quelques vols par semaine. Le reste du temps, la piste de l'aéroport sert de terrain de foot. Et d'ici 2050, la moitié de la capitale pourrait être inondée à chaque marée haute.\n\n👉 Tu avais déjà entendu parler de Tuvalu ?\n\nSources : Euronews, Atout France, Banque mondiale, PNUD, NASA\n\n#tuvalu #voyage #tourisme #geographie #culturegenerale",
+      "caption_tiktok": "Le pays le moins visité du monde 🏝️ Tuvalu : 3 000 touristes par an. La France : 102 millions. Tu avais déjà entendu parler de Tuvalu ? #tuvalu #voyage #tourisme #geographie #culturegenerale",
+      "caption_facebook": "Le pays le moins visité du monde ? 🏝️ Tuvalu.\n\nTuvalu, des petites îles au milieu du Pacifique, n'a reçu que 3 136 touristes en 2023. La France, pays le plus visité du monde, en a accueilli 102 millions en 2025 : autant que Tuvalu en un an… en 16 minutes.\n\nIl faut passer par les îles Fidji, avec quelques vols par semaine. Le reste du temps, la piste de l'aéroport sert de terrain de foot. Et d'ici 2050, la moitié de la capitale pourrait être inondée à chaque marée haute.\n\n👉 Tu avais déjà entendu parler de Tuvalu ?\n\nSources : Euronews, Atout France, Banque mondiale, PNUD, NASA",
+      "caption_facebook_b": "Le pays le moins visité du monde ? Tuvalu. 🏝️",
+      "yt_title": "Le pays le moins visité du monde 🏝️ (3 000 touristes par an)",
+      "alt_text": "Image satellite de l'atoll de Funafuti (Tuvalu) avec la question « Le pays le moins visité du monde ? » et trois devinettes, puis le globe : Tuvalu au milieu du Pacifique, la France remplie de son drapeau avec 102 millions de touristes, une horloge de 16 minutes, le vol depuis les îles Fidji, la piste de l'aéroport surlignée sur l'image satellite, une jauge « la moitié de la capitale sous l'eau en 2050 », et l'Espagne et la France pour le teaser.",
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Le pays le *moins visité* du monde ?",
+          "sub": "Tuvalu · 3 000 touristes par an"
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "verified": "26/12/2026"
     }
   ]
 }

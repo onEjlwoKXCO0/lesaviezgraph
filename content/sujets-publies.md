@@ -38,7 +38,8 @@
 - 036 · 2026-12-23 · La Russie a vendu presque 3 France 🇷🇺🇺🇸
 - 037 · 2026-12-24 · 4 km… et pas le même jour 🇷🇺🇺🇸
 - 038 · 2026-12-25 · Le vrai Père Noël venait de Turquie (saint Nicolas, Myre, Bari, Sinterklaas) 
+- 039 · 2026-12-26 · Le pays le moins visité du monde (Tuvalu) vs la France (102 M) 
 
 Brouillons jamais publiés : 002 Cléopâtre plus proche de la Lune que des pyramides.
 
-Thèmes déjà couverts : « Combien de France dans… » Groenland, Australie, Antarctique, Russie, Chine, Algérie, Polynésie, Québec (3 France) ; Afrique/Mercator ; Louisiane ; Alaska ; Diomède ; point Nemo ; fuseaux horaires France ; frontière France-Brésil ; Montréal plus au sud que Paris ; mammouths/pyramides ; Oxford/Aztèques ; Vénus ; requin du Groenland ; chat et sucré ; rennes femelles ; jean/denim ; bananes radioactives ; Grande Muraille ; arbres/étoiles ; éclair/Soleil ; cerveau ; cœur ; sommeil ; anniversaires ; effet IKEA ; heures de travail ; échecs/atomes.
+Thèmes déjà couverts : pays le plus / moins visité (Tuvalu, France) ; « Combien de France dans… » Groenland, Australie, Antarctique, Russie, Chine, Algérie, Polynésie, Québec (3 France) ; Afrique/Mercator ; Louisiane ; Alaska ; Diomède ; point Nemo ; fuseaux horaires France ; frontière France-Brésil ; Montréal plus au sud que Paris ; mammouths/pyramides ; Oxford/Aztèques ; Vénus ; requin du Groenland ; chat et sucré ; rennes femelles ; jean/denim ; bananes radioactives ; Grande Muraille ; arbres/étoiles ; éclair/Soleil ; cerveau ; cœur ; sommeil ; anniversaires ; effet IKEA ; heures de travail ; échecs/atomes.
