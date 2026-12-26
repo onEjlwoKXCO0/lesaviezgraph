@@ -39,6 +39,7 @@
 - 037 · 2026-12-24 · 4 km… et pas le même jour 🇷🇺🇺🇸
 - 038 · 2026-12-25 · Le vrai Père Noël venait de Turquie (saint Nicolas, Myre, Bari, Sinterklaas) 
 - 039 · 2026-12-26 · Le pays le moins visité du monde (Tuvalu) vs la France (102 M) 
+- 040 · 2026-12-26 · Quiz : 5 pays à reconnaître (Italie, Madagascar, Chili, Belgique, Lesotho)
 
 Brouillons jamais publiés : 002 Cléopâtre plus proche de la Lune que des pyramides.
 

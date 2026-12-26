@@ -3859,6 +3859,51 @@
         }
       ],
       "verified": "26/12/2026"
+    },
+    {
+      "pillar": "echelle",
+      "series": "quiz-format-b",
+      "status": "ready",
+      "id": "040",
+      "publish_at": "2026-12-26T21:30:00+01:00",
+      "hook_options": [
+        "Cinq pays. Combien tu en reconnais ? (gardée : défi/question)",
+        "Tu crois connaître la carte ? Prouve-le. (You're Losing)",
+        "Presque personne ne trouve le 5e pays. (écartée : invérifiable)"
+      ],
+      "share_trigger": "TEST FORMAT B n°1 (créneau 21 h 30 ce soir, puis 12 h 30) : quiz « 5 pays, combien tu en reconnais ? » = jeu, raison de répondre en commentaire (score). Une seule nouveauté : le format jeu (globe, voix, bruitages inchangés). Objectifs 72 h : ≥ 10 commentaires au total ; TikTok temps moyen ≥ 13 s ; IG abandon < 36 % ; FB ≥ 1 500 vues.",
+      "pinned_comment": "🌍 Bonus : il n'existe que 3 pays entièrement entourés par un seul autre : le Lesotho (Afrique du Sud), Saint-Marin et le Vatican (tous deux dans l'Italie). Le Lesotho est le plus grand des trois : 30 355 km².\nSources : CIA World Factbook, Guinness World Records.",
+      "sources": [
+        {
+          "url": "https://www.cia.gov/the-world-factbook/about/archives/2022/countries/lesotho",
+          "label": "CIA World Factbook — Lesotho, enclave de l'Afrique du Sud"
+        },
+        {
+          "url": "https://www.guinnessworldrecords.com/world-records/96111-largest-enclaved-country",
+          "label": "Guinness World Records — Largest enclaved country"
+        },
+        {
+          "url": "https://www.worldatlas.com/enclaves/countries-that-are-enclaves.html",
+          "label": "WorldAtlas — Les 3 pays enclavés"
+        }
+      ],
+      "caption": "Cinq pays. Combien tu en reconnais ? 🌍\n\n5 pays à reconnaître sur le globe, du plus facile au plus dur. Le dernier est l'un des 3 seuls pays au monde entièrement entourés par un autre : le Lesotho, au cœur de l'Afrique du Sud (les deux autres : Saint-Marin et le Vatican, dans l'Italie).\n\n👉 Alors, combien sur 5 ?\n\nSources : CIA World Factbook, Guinness World Records\n\n#quiz #géographie #carte #culturegenerale #pays",
+      "caption_tiktok": "Cinq pays. Combien tu en reconnais ? 🇮🇹🇲🇬🇨🇱🇧🇪🇱🇸 Ton score ? 👇 #quiz #géographie #apprendresurtiktok #carte #culturegenerale",
+      "caption_facebook": "Cinq pays. Combien tu en reconnais ? 🌍\n\n5 pays à reconnaître sur le globe, du plus facile au plus dur. Le dernier est l'un des 3 seuls pays au monde entièrement entourés par un autre : le Lesotho, au cœur de l'Afrique du Sud (les deux autres : Saint-Marin et le Vatican, dans l'Italie).\n\n👉 Alors, combien sur 5 ?\n\nSources : CIA World Factbook, Guinness World Records",
+      "caption_facebook_b": "Cinq pays. Combien tu en reconnais ? 🌍",
+      "yt_title": "Cinq pays : combien tu en reconnais ? 🌍",
+      "alt_text": "Quiz sur le globe : cinq pays s'allument en orange l'un après l'autre (Italie, Madagascar, Chili, Belgique, Lesotho), un compte à rebours de 3 secondes, puis le drapeau remplit le pays et son nom apparaît ; à la fin, « Combien sur 5 ? » avec les cinq drapeaux, puis l'Espagne et la France pour le teaser.",
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Cinq pays. Combien tu en *reconnais* ?",
+          "sub": "Quiz géographie"
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "verified": "26/12/2026"
     }
   ]
 }
