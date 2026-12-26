@@ -91,7 +91,11 @@
    "date": "2026-12-26",
    "time": "21:00",
    "format": "révélation",
-   "candidates": []
+   "candidates": [],
+   "post_id": "027",
+   "issue": 43,
+   "status": "manual",
+   "prepared_at": "2026-12-26T16:17+00:00"
   },
   {
    "date": "2027-01-01",
