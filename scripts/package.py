@@ -51,7 +51,8 @@ def when(p: dict) -> str:
 def fingerprint(p: dict) -> str:
     # les champs de texte de publication ne changent pas les images : les modifier ne relance pas le rendu
     TEXT_ONLY = {"caption", "caption_tiktok", "yt_title", "comment_q", "pinned_comment", "hook_options", "hook_decision", "share_trigger",
-                 "publish_at", "status", "reminded_at", "published_at", "fb_post_id", "alt_text", "verified"}
+                 "publish_at", "status", "reminded_at", "published_at", "fb_post_id", "alt_text", "verified",
+                 "caption_facebook", "caption_facebook_b", "yt_description"}
     core = {k: v for k, v in p.items() if k not in TEXT_ONLY}
     blob = json.dumps({"post": core, "brand": BRAND}, sort_keys=True, ensure_ascii=False)
     for f in ("scripts/render.py", "scripts/halftone.py", "scripts/reel.py", "scripts/anim.py"):
@@ -147,7 +148,9 @@ def index_page(posts: list[dict], hosted: bool = False) -> Path:
         if p.get("comment_q") and p["comment_q"] not in pin:
             pin += "\n" + p["comment_q"]
         ytt = p.get("yt_title") or re.sub(r"[*{}]|\bn\b", "", ((p.get("anim") or {}).get("captions") or [{}])[0].get("text", "")).strip()
-        fbcap = re.sub(r"\n+(#\w+\s*)+$", "", p.get("caption", "").rstrip())
+        fbcap = p.get("caption_facebook") or re.sub(r"\n+(#\w+\s*)+$", "", p.get("caption", "").rstrip())
+        fbb = (p.get("caption_facebook_b") or "").strip()   # légende B du test A/B Facebook (bouton affiché seulement si elle existe)
+        ytd = p.get("yt_description") or p.get("caption_tiktok", "")
         cards += f"""<section id="p{pid}" data-imgs='{json.dumps(jpgs)}' data-vid="{vid}" data-igvid="{'1' if voiced else ''}" data-when="{p.get('publish_at') or ''}" data-ttcap="{ttcap}"><h2>Nº{pid} · {html.escape(when(p))} <span class="b {p['status']}">{badge}</span></h2>
 <div class="strip">{imgs}</div>
 <div class="act share"><button class="btn big" data-share="ig">📲 Instagram</button><button class="btn big ghost" data-share="tt">🎵 TikTok</button></div>
@@ -158,16 +161,16 @@ def index_page(posts: list[dict], hosted: bool = False) -> Path:
 <a class="btn ghost" href="{pid}/a-publier/reel-boucle.mp4">Reel boucle</a>
 <a class="btn ghost" href="{vid}">⬇️ Vidéo{' avec voix' if voiced else ''} (Facebook, YouTube)</a></div>
 <div class="act"><button class="btn" onclick="cp('m{pid}',this)">💬 Commentaire à épingler</button>
-<button class="btn" onclick="cp('f{pid}',this)">📘 Légende Facebook</button>
+<button class="btn" onclick="cp('f{pid}',this)">📘 Légende Facebook{' A' if fbb else ''}</button>{f'<button class="btn" onclick="cp(&#39;g{pid}&#39;,this)">📘 Légende Facebook B</button>' if fbb else ''}
 <button class="btn" onclick="cp('y{pid}',this)">▶️ Titre YouTube</button>
 <button class="btn" onclick="cp('d{pid}',this)">▶️ Description YouTube</button></div>
 <p class="st" aria-live="polite"></p>
 <textarea id="c{pid}" readonly>{html.escape(p.get('caption', ''))}</textarea>
 <textarea id="a{pid}" readonly class="alt">{html.escape(alt_of(p))}</textarea>
 <textarea id="m{pid}" readonly class="alt">{html.escape(pin)}</textarea>
-<textarea id="f{pid}" readonly class="alt">{html.escape(fbcap)}</textarea>
+<textarea id="f{pid}" readonly class="alt">{html.escape(fbcap)}</textarea>{f'<textarea id="g{pid}" readonly class="alt">{html.escape(fbb)}</textarea>' if fbb else ''}
 <textarea id="y{pid}" readonly class="alt">{html.escape(ytt)}</textarea>
-<textarea id="d{pid}" readonly class="alt">{html.escape(p.get("caption_tiktok", ""))}</textarea>
+<textarea id="d{pid}" readonly class="alt">{html.escape(ytd)}</textarea>
 <details class="src" open><summary>Sources à vérifier ({len(p.get('sources', []))})</summary><ol>{src_list(p)}</ol></details></section>"""
     page = f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>À publier · {html.escape(BRAND['name'])}</title><style>
