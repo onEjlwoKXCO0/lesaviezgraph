@@ -148,7 +148,7 @@ def index_page(posts: list[dict], hosted: bool = False) -> Path:
         if p.get("comment_q") and p["comment_q"] not in pin:
             pin += "\n" + p["comment_q"]
         ytt = p.get("yt_title") or re.sub(r"[*{}]|\bn\b", "", ((p.get("anim") or {}).get("captions") or [{}])[0].get("text", "")).strip()
-        fbcap = p.get("caption_facebook") or re.sub(r"\n+(#\w+\s*)+$", "", p.get("caption", "").rstrip())
+        fbcap = p.get("caption", "")  # A = légende Instagram avec hashtags (comme pour nos records FB, décision du 26/12)
         fbb = (p.get("caption_facebook_b") or "").strip()   # légende B du test A/B Facebook (bouton affiché seulement si elle existe)
         ytd = p.get("yt_description") or p.get("caption_tiktok", "")
         cards += f"""<section id="p{pid}" data-imgs='{json.dumps(jpgs)}' data-vid="{vid}" data-igvid="{'1' if voiced else ''}" data-when="{p.get('publish_at') or ''}" data-ttcap="{ttcap}"><h2>Nº{pid} · {html.escape(when(p))} <span class="b {p['status']}">{badge}</span></h2>
