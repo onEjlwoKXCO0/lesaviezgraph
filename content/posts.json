@@ -3958,6 +3958,55 @@
       ],
       "verified": "27/12/2026",
       "reminded_at": "2026-12-27T16:33+00:00"
+    },
+    {
+      "pillar": "echelle",
+      "series": "bizarrerie-de-la-carte",
+      "status": "ready",
+      "id": "042",
+      "publish_at": "2026-12-27T21:00:00+01:00",
+      "hook_options": [
+        "Pourquoi cette ville espagnole est entourée par la France ? (gardée : question, test en cours)",
+        "Cette ville est en France… sauf qu'elle est espagnole. (Myth-Busting)",
+        "1 500 Espagnols encerclés par la France. (Data-Driven)"
+      ],
+      "share_trigger": "BIZARRERIE DE LA CARTE n°1 (créneau du soir, sortie tardive ~21 h : voix reçue à 20 h 10). Recette Diomède (question à 0 s + vraie image satellite dès l'image 0) + 2 boucles ouvertes (lignes 3 et 5). Objectifs 72 h : FB ≥ 1 500 vues ; IG abandon < 36 % ; TikTok temps moyen ≥ 13 s ; YouTube ≥ 1 000 vues ; ≥ 5 commentaires.",
+      "pinned_comment": "🏛️ Bonus : Llívia abrite la pharmacie Esteve, documentée depuis 1594 et considérée comme l'une des plus anciennes d'Europe (c'est aujourd'hui un musée). Et la route « neutre » (1,8 km) n'a plus de contrôle depuis l'espace Schengen en 1995.\nImage : contains modified Copernicus Sentinel data 2024.\nSources : Revue Conflits, Wikipédia (INE), Generalitat de Catalunya.",
+      "sources": [
+        {
+          "url": "https://www.revueconflits.com/llivia-le-village-espagnol-insere-en-france/",
+          "label": "Revue Conflits — Llívia, enclave née du mot « ville » (traité des Pyrénées, 1659)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Ll%C3%ADvia",
+          "label": "Wikipédia — Llívia (statut de ville, route neutre de 1,8 km, Schengen 1995)"
+        },
+        {
+          "url": "https://www.xataka.com/magnet/hay-ciudad-que-se-quedo-espana-palabra-hoy-trozo-territorio-espanol-rodeado-francia",
+          "label": "Xataka — 33 villages de Cerdagne cédés, Llívia « villa »"
+        },
+        {
+          "url": "https://patrimoni.gencat.cat/en/node/11913",
+          "label": "Generalitat de Catalunya — Pharmacie Esteve, l'une des plus anciennes d'Europe"
+        }
+      ],
+      "caption": "Pourquoi cette ville espagnole est entourée par la France ? 🇪🇸🇫🇷\n\nLlívia, environ 1 500 habitants, est une ville espagnole entièrement encerclée par la France, dans les Pyrénées. L'Espagne est à moins de 2 km… mais entre les deux, c'est la France : il a fallu une route « neutre » pour la relier.\n\nPourquoi ? En 1659, le traité des Pyrénées cède 33 villages à la France. Mais Llívia n'était pas un village : c'était une ville. Elle est donc restée espagnole.\n\n👉 Tu connaissais Llívia ?\n\nSources : Revue Conflits, Wikipédia, Xataka\n\n#geographie #espagne #france #culturegenerale #pyrenees",
+      "caption_tiktok": "Pourquoi cette ville espagnole est entourée par la France ? 🇪🇸🇫🇷 #géographie #espagne #france #culturegenerale #apprendresurtiktok",
+      "caption_facebook_b": "Une ville espagnole… entourée par la France. 🇪🇸🇫🇷",
+      "yt_title": "Une ville espagnole encerclée par la France ? 🇪🇸🇫🇷",
+      "yt_description": "Pourquoi cette ville espagnole est-elle entièrement entourée par la France ? 🇪🇸🇫🇷\n\nLlívia, environ 1 500 habitants, se trouve dans les Pyrénées, à moins de 2 km de l'Espagne… mais entourée par la France. Une route « neutre » la relie à l'Espagne.\n\nEn 1659, le traité des Pyrénées cède 33 villages à la France. Llívia n'était pas un village mais une ville : elle est restée espagnole.\n\nTu savais qu'une seule petite phrase d'un traité avait créé cette enclave ? 👀\n\nSources : Revue Conflits, Wikipédia, Xataka\nImage : contains modified Copernicus Sentinel data 2024\n\n#géographie #cultureg #apprendre #espagne #france",
+      "alt_text": "Image satellite de Llívia, dans les Pyrénées : la ville espagnole entourée d'un contour doré, avec des étiquettes « Espagne » et « France ». La caméra montre la frontière espagnole à moins de 2 km, puis une route « neutre » qui se dessine. Sur le globe, la France et l'Espagne avec leurs drapeaux, « 1659 » et un compteur « 33 villages → France ». Retour sur Llívia : « village ? » barré, puis « UNE VILLE » et le drapeau espagnol. À la fin, Point Roberts aux États-Unis avec un point d'interrogation.",
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Pourquoi cette ville espagnole est entourée par la *France* ?",
+          "sub": "Bizarrerie de la carte n°1"
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "verified": "27/12/2026"
     }
   ]
 }
