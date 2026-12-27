@@ -1,0 +1,29 @@
+{
+  "note": "Requêtes YouTube (shorts) suivies par l'indice d'explosion. Ajouter/retirer librement. 'angle' = notre version.",
+  "candidats": [
+    {"q": "combien de pays tiennent dans la France", "angle": "Combien de pays tiennent dans la France ?"},
+    {"q": "Iran taille réelle", "angle": "Combien de France dans l'Iran ?"},
+    {"q": "plus petit pays du monde", "angle": "Micronations / plus petit pays"},
+    {"q": "pays qui n'existent pas", "angle": "Pays non reconnus"},
+    {"q": "plus grands pays du monde", "angle": "Classement animé des géants"},
+    {"q": "quiz drapeaux combien sur 20", "angle": "Quiz drapeaux"},
+    {"q": "quiz pays du monde", "angle": "Quiz 5 pays"},
+    {"q": "île des Faisans", "angle": "Bizarrerie : l'île qui change de pays"},
+    {"q": "Point Roberts", "angle": "Bizarrerie : la ville coupée des États-Unis"},
+    {"q": "enclave pays", "angle": "Enclaves"},
+    {"q": "Baarle", "angle": "Baarle (Belgique / Pays-Bas)"},
+    {"q": "Kaliningrad", "angle": "Bizarrerie : la Russie coupée de la Russie"},
+    {"q": "combien de France dans", "angle": "Série Combien de France"},
+    {"q": "vraie taille des pays", "angle": "Carte de Mercator / vraie taille"},
+    {"q": "pays le plus étrange du monde", "angle": "Le pays le plus étrange"},
+    {"q": "frontière la plus bizarre", "angle": "Frontières absurdes"},
+    {"q": "île la plus isolée du monde", "angle": "Îles isolées"},
+    {"q": "Algérie plus grand pays d'Afrique", "angle": "Algérie (public)"},
+    {"q": "Belgique géographie", "angle": "Belgique (public)"},
+    {"q": "Suisse géographie", "angle": "Suisse (public)"},
+    {"q": "Québec géographie", "angle": "Québec (public)"},
+    {"q": "Groenland taille", "angle": "Groenland"},
+    {"q": "Antarctique taille", "angle": "Antarctique"},
+    {"q": "Russie taille", "angle": "Russie"}
+  ]
+}
