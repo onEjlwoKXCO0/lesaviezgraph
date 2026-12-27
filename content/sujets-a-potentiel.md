@@ -17,3 +17,12 @@
 | Tristan da Cunha | shorts récents de 200 à 7 400 vues | saturé | éviter pour l'instant |
 
 Biais : la recherche YouTube montre surtout des vidéos récentes ou populaires ; les vues ne disent pas pourquoi elles ont marché (chaîne, heure, son). On garde le mécanisme, jamais la copie.
+
+## Relevé du 27/12/2026, 21 h 40 (pays « chauds » proposés par l'utilisateur)
+
+| Sujet | Preuve | Verdict |
+|---|---|---|
+| **Iran, angle géographie / taille** | « Iran : combien de pays y tiennent ? (Taille réelle) » : 560 000 vues en 7 jours (FR) ; « True Size of Iran Will Shock You! » : 2,5 M en 1 an ; « La géographie de l'Iran vous surprendra » : 2,2 M | **priorité 1 bis** : « Combien de France dans l'Iran ? » (≈ 3 France : 1 648 195 km² / 543 940, à sourcer) ; géographie seulement, aucune politique |
+| Plus grands pays du monde (top 10) | « The 10 largest countries in the world » : 3,4 M en 1 an ; « Les 10 pays les plus grands au monde » : 90 000 | idée de classement animé |
+| Russie : 11 fuseaux horaires | shorts récents à 300-1 300 vues | saturé, éviter |
+| Ukraine, Israël | la recherche ne renvoie que de l'actualité de guerre (chaînes d'info) ; aucune demande « géographie » visible | **non** : sujet politique et de guerre, commentaires polarisés, et Meta a limité par défaut la recommandation du contenu politique en 2024 (réintroduit progressivement en 2025) |
