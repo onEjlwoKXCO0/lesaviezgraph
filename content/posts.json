@@ -3908,6 +3908,55 @@
       "verified": "26/12/2026",
       "yt_description": "Cinq pays sur le globe : combien tu en reconnais ? 🌍\n\nDu plus facile au plus dur : l'Italie, Madagascar, le Chili, la Belgique… et le Lesotho.\n\nLe Lesotho est l'un des 3 seuls pays au monde entièrement entourés par un autre : l'Afrique du Sud. Les deux autres, Saint-Marin et le Vatican, sont dans l'Italie.\n\nTu as eu combien sur 5 ? 👀\n\nSources : CIA World Factbook, Guinness World Records.\n\n#géographie #cultureg #apprendre #quiz #pays",
       "reminded_at": "2026-12-26T23:03+00:00"
+    },
+    {
+      "pillar": "echelle",
+      "series": "quiz-format-b",
+      "status": "ready",
+      "id": "041",
+      "publish_at": "2026-12-27T12:30:00+01:00",
+      "hook_options": [
+        "Cinq pays, partie 2. Combien tu en reconnais ? (gardée : défi/question, même formule que la partie 1)",
+        "Le 5e pays piège presque tout le monde. (écartée : invérifiable)",
+        "Tu crois connaître l'Afrique ? (écartée : 2 pays sur 5 seulement)"
+      ],
+      "share_trigger": "FORMAT B quiz n°2 (créneau 12 h 30, 1er jour du créneau B). Changements vs quiz 1, tous de montage (même variable « rythme » ; question, voix et format inchangés) : pays à deviner visible dès l'image 0 (Japon en silhouette + 1/5), 1re révélation à 3,9 s (au lieu de 6,2), caméra qui avance pendant les comptes à rebours + contour lumineux qui fait le tour du pays (aucun gel > 1,5 s). Objectifs 72 h : IG abandon < 36 % (quiz 1 : 41,4 %) ; TikTok temps moyen ≥ 13 s ; ≥ 10 commentaires au total ; FB ≥ 500 vues (médiane) ; YouTube ≥ 1 000 vues à 12 h.",
+      "pinned_comment": "🌍 Bonus : l'Algérie fait 2 381 741 km², environ 4 fois la France. La Gambie, elle, suit le fleuve Gambie sur plus de 300 km pour seulement 20 à 50 km de large : le plus petit pays d'Afrique continentale.\nSources : Universalis, Larousse, Union africaine.",
+      "sources": [
+        {
+          "url": "https://www.universalis.fr/encyclopedie/algerie/1-geographie/",
+          "label": "Universalis — Algérie, plus grand pays d'Afrique (2 381 741 km²)"
+        },
+        {
+          "url": "https://www.larousse.fr/encyclopedie/pays/wd/104806",
+          "label": "Larousse — Algérie, quatre fois plus vaste que la France"
+        },
+        {
+          "url": "https://www.larousse.fr/encyclopedie/pays/Gambie/120759",
+          "label": "Larousse — Gambie, enclavée dans le Sénégal, plus petit État continental d'Afrique"
+        },
+        {
+          "url": "https://organs.au.int/fr/node/137",
+          "label": "Union africaine — Gambie, entourée par le Sénégal sur trois côtés"
+        }
+      ],
+      "caption": "Cinq pays, partie 2. Combien tu en reconnais ? 🌍\n\n5 pays à reconnaître sur le globe, du plus facile au plus dur. Le Canada, l'Algérie, la Suisse… et le dernier, la Gambie, le plus petit pays d'Afrique continentale, presque entièrement entouré par le Sénégal.\n\n👉 Alors, combien sur 5 ? La partie 3 sort demain midi.\n\nSources : Universalis, Larousse, Union africaine\n\n#quiz #géographie #carte #culturegenerale #pays",
+      "caption_tiktok": "Cinq pays, partie 2. Combien tu en reconnais ? 🇯🇵🇨🇦🇩🇿🇨🇭🇬🇲 Ton score ? 👇 #quiz #géographie #apprendresurtiktok #carte #culturegenerale",
+      "caption_facebook_b": "Cinq pays, partie 2. Combien tu en reconnais ? 🌍",
+      "yt_title": "Cinq pays, partie 2 : combien tu en reconnais ? 🌍",
+      "yt_description": "Cinq pays sur le globe, partie 2 : combien tu en reconnais ? 🌍\n\nDu plus facile au plus dur : le Japon, le Canada, l'Algérie, la Suisse… et la Gambie.\n\nL'Algérie est le plus grand pays d'Afrique, environ 4 fois la France. La Gambie, plus petit pays d'Afrique continentale, est presque entièrement entourée par le Sénégal : seule sa côte donne sur l'Atlantique.\n\nTu savais que la Gambie suivait un fleuve sur plus de 300 km ? 👀\n\nSources : Universalis, Larousse, Union africaine\n\n#géographie #cultureg #apprendre #quiz #afrique",
+      "alt_text": "Quiz sur le globe : cinq pays s'allument en blanc l'un après l'autre (Japon, Canada, Algérie, Suisse, Gambie), un contour lumineux en fait le tour pendant un compte à rebours de 3 secondes, puis le drapeau remplit le pays et son nom apparaît ; à la fin, « Combien sur 5 ? » avec les cinq drapeaux, puis « Partie 3 · demain midi ».",
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Cinq pays, partie 2. Combien tu en *reconnais* ?",
+          "sub": "Quiz géographie"
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "verified": "27/12/2026"
     }
   ]
 }
