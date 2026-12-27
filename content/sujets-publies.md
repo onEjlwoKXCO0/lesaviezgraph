@@ -46,3 +46,7 @@ Brouillons jamais publiés : 002 Cléopâtre plus proche de la Lune que des pyra
 - 042 · 2026-12-27 · Llívia, ville espagnole entourée par la France (Bizarrerie de la carte n°1) 🇪🇸🇫🇷
 
 Thèmes déjà couverts : enclaves (Llívia) ; quiz 5 pays (Italie, Madagascar, Chili, Belgique, Lesotho ; Japon, Canada, Algérie, Suisse, Gambie) ; pays le plus / moins visité (Tuvalu, France) ; « Combien de France dans… » Groenland, Australie, Antarctique, Russie, Chine, Algérie, Polynésie, Québec (3 France) ; Afrique/Mercator ; Louisiane ; Alaska ; Diomède ; point Nemo ; fuseaux horaires France ; frontière France-Brésil ; Montréal plus au sud que Paris ; mammouths/pyramides ; Oxford/Aztèques ; Vénus ; requin du Groenland ; chat et sucré ; rennes femelles ; jean/denim ; bananes radioactives ; Grande Muraille ; arbres/étoiles ; éclair/Soleil ; cerveau ; cœur ; sommeil ; anniversaires ; effet IKEA ; heures de travail ; échecs/atomes.
+
+- 043 (28/12 9 h) · Combien de pays tiennent dans la France ? (9 pays + 2e Belgique)
+- 044 (28/12 12 h 30) · Quiz 5 pays, partie 3 (Australie, Égypte, Tunisie, Norvège, Bhoutan)
+- 045 (28/12 19 h) · Point Roberts, Bizarrerie n°2
