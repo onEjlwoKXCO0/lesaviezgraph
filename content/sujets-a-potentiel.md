@@ -1,0 +1,19 @@
+# Sujets à potentiel (avec preuves)
+
+À lire avant toute idée de sujet, avec `content/sujets-publies.md`. Une preuve = des vues réelles relevées sur une vidéo de la niche (date du relevé). Une seule vidéo reste un **indice**, pas une certitude.
+
+## Relevé du 27/12/2026 (recherche YouTube en français, shorts)
+
+| Sujet | Preuve (vues, âge de la vidéo) | Concurrence récente | Verdict |
+|---|---|---|---|
+| **Quels pays tiennent dans la France ?** (l'inverse de « Combien de France dans… ? » : Belgique, Suisse, Luxembourg… posés dans la France) | « Combien de pays tiennent dans la France ? (vraie taille) » : 213 000 vues en 4 jours | nos propres « Combien de France » font ~1 000-2 300 vues chez les petits comptes | **priorité 1** : notre série + fierté des pays de notre public (Belgique, Suisse) |
+| **Micronations / plus petit pays du monde** | « Le PLUS PETIT PAYS du monde · MICRONATION » : 1 million de vues en 21 h ; « The Smallest Countries in the World » : 286 000 en 1 mois ; « Les Plus Petits Pays Du Monde » : 37 000 en 5 mois | beaucoup de vidéos à ~1 000-2 000 vues | **priorité 2** (Sealand : satellite possible) |
+| **Pays qui n'existent pas officiellement** (Somaliland, Transnistrie…) | « Top 5 countries that don't officially exist » : 1,1 million en 7 mois ; « These countries don't exist according to the UN » : 59 000 en 6 mois | FR peu traité (~1 000 vues) | **priorité 3** (attention aux sujets politiques : faits seulement) |
+| **Quiz drapeaux « combien sur 20 ? »** | « So, how many out of 20? World flags quiz » : 279 000 en 1 mois ; César · Culture G : 11,2 M (capitales) | très concurrencé, petits comptes à ~1 000 | à tester dans le créneau quiz (variante drapeaux) |
+| **Le pays le plus étrange du monde** | « The strangest country in the world » : 737 000 en 10 mois | FR ~1 000-4 000 | angle de titre à réutiliser sur une bizarrerie |
+| **Le pays caché dans le nom de ton pays** | « Which country is hiding in your country's name? » : 33 000 en 10 h | rare en FR | idée de format jeu (pays du spectateur) |
+| **Île des Faisans** (change de pays tous les 6 mois, France/Espagne) | sujet très couvert par la presse FR (RTBF, Slate, Figaro, Public Sénat) ; shorts récents faibles (~150 vues) | peu de bons shorts | Bizarrerie n°3 (29/12) |
+| Enclaves (Baarle, Inde-Bangladesh) | beaucoup de shorts récents à ~1 000 vues | saturé ce mois-ci | après Llívia, attendre |
+| Tristan da Cunha | shorts récents de 200 à 7 400 vues | saturé | éviter pour l'instant |
+
+Biais : la recherche YouTube montre surtout des vidéos récentes ou populaires ; les vues ne disent pas pourquoi elles ont marché (chaîne, heure, son). On garde le mécanisme, jamais la copie.
