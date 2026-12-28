@@ -4098,7 +4098,8 @@
           "type": "sources"
         }
       ],
-      "verified": "27/12/2026"
+      "verified": "27/12/2026",
+      "reminded_at": "2026-12-28T19:07+00:00"
     },
     {
       "pillar": "echelle",
@@ -4147,7 +4148,8 @@
           "type": "sources"
         }
       ],
-      "verified": "27/12/2026"
+      "verified": "27/12/2026",
+      "reminded_at": "2026-12-28T19:07+00:00"
     }
   ]
 }
