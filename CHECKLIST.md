@@ -1,0 +1,22 @@
+# CHECKLIST — à suivre à CHAQUE texte et CHAQUE vidéo (aucune exception)
+
+> Créée le 28/12/2026 après la demande de l'utilisateur : « pourquoi je dois te le rappeler tous les jours ? ».
+> Les règles détaillées sont dans CLAUDE.md ; cette page est la version courte et obligatoire. Un ❌ = on corrige avant d'envoyer, ou on le dit clairement à l'utilisateur.
+
+## A. Avant d'écrire un texte
+1. Relever les chiffres des 7 derniers jours (Metricool TikTok/Instagram/Facebook, YouTube Studio : « Restés pour regarder », vues de la dernière heure) et écrire 3 lignes « Ce que nos derniers chiffres changent ».
+2. Relire dans CLAUDE.md : tableau « Leçons de nos résultats », « Contrôle obligatoire » 1-11, « Montage et animation ».
+3. Sujet : `content/sujets-publies.md` (pas de doublon), `reports/sujets-index.md` (haut du classement), `content/planning.json` (mettre à jour les créneaux).
+
+## B. Après avoir écrit le texte (dans content/textes/AAAA-MM-JJ.md)
+4. Lancer `python scripts/check_texte.py content/textes/AAAA-MM-JJ.md` → tout doit être ✅ (question à 0 s, 2 boucles dont la 1re entre 4 et 10,5 s, aucun « abonne / partage / commente », teaser = un créneau planifié, durée 15-45 s, sources).
+5. Vérifier à la main ce que le script ne voit pas : chaque chiffre a 2 sources ; la chute la plus forte est en dernier ; une notion inconnue hors de France est expliquée en 3-4 mots ; consignes de ton et de prononciation.
+6. Envoyer le texte complet + le tableau du contrôle.
+
+## C. Avant d'envoyer une vidéo
+7. Le sujet est à l'écran dès 0 s et l'action démarre tout de suite (pas d'introduction parlée sans image qui bouge : leçon de la courbe de 043, 28/12).
+8. Rythme mesuré (`geo-proto/mesure_rythme.py`) : indice 0-3 s ≥ 5, changements ≥ 12 / 10 s, plan fixe ≤ 1,5 s.
+9. Retranscription de la voix montée : aucun mot coupé ni manquant.
+10. Effets sonores +6 dB (pops ≈ -8 à -10 dB, tics ≈ -11 dB) car l'utilisateur ajoute une musique ; limiteur, voix à -16 LUFS.
+11. Pas de récapitulatif après la chute finale ; teaser tout de suite.
+12. posts.json complet : légendes par plateforme, `caption_facebook_b`, `yt_title`, `yt_description`, commentaire épinglé (YouTube et TikTok : « Écris ton pays… » quand le sujet s'y prête ; jamais de demande de commentaire sur Facebook), objectifs à 72 h.

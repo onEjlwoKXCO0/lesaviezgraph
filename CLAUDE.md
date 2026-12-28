@@ -1,6 +1,7 @@
 # CLAUDE.md — Le Saviez-Graph (@lesaviezgraph) · Fun facts vérifiés en infographie
 
 > Ce fichier est la mémoire technique du projet. Claude le lit avant chaque tâche dans ce repo.
+> **⚠️ OBLIGATOIRE avant tout texte ou vidéo : suivre `CHECKLIST.md` (une page) et lancer `python scripts/check_texte.py content/textes/<date>.md` ; on n'envoie un texte que si tout est ✅, avec le tableau du contrôle. Raison : le 28/12/2026, l'utilisateur a dû rappeler les mêmes règles chaque jour (« pourquoi je dois te le rappeler tous les jours ? »).**
 > **Mémoire des faits et décisions : `claude/journal.md` (doc du projet), à lire en premier et à mettre à jour dans le même tour à chaque info donnée par l'utilisateur.** Comptes et emails : onglet « Comptes » de la base éditoriale. Si une info manque après un résumé de conversation : relire l'historique complet (`read_conversation`, `conversation_id: "current"`) avant de répondre.
 > **Procédures techniques (MCP, connecteurs, outils) : `SOP-TECHNIQUE.md` (doc du projet `claude/sop-technique.md`).** Toute nouvelle mise en place technique y est ajoutée le jour même (étapes réelles, pièges, vérification).
 > Objectif : **faire grandir le compte le plus vite possible en organique sur TikTok, Instagram et Facebook** (§0), avec des fun facts **vérifiés** et **dessinés en infographie**, produits de façon automatisée et **100 % gratuite**.
