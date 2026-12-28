@@ -50,3 +50,6 @@ Thèmes déjà couverts : enclaves (Llívia) ; quiz 5 pays (Italie, Madagascar, 
 - 043 (28/12 9 h) · Combien de pays tiennent dans la France ? (9 pays + 2e Belgique)
 - 044 (28/12 12 h 30) · Quiz 5 pays, partie 3 (Australie, Égypte, Tunisie, Norvège, Bhoutan)
 - 045 (28/12 19 h) · Point Roberts, Bizarrerie n°2
+- 046 (29/12 12 h 30) · Quiz 5 pays, partie 4 niveau expert (Uruguay, Laos, Burkina Faso, Malawi, Kirghizistan)
+- 047 (29/12 16 h 30) · Combien de France tiennent dans l'Iran ? (3 France, ≈ 40 Suisse, ≈ 54 Belgique, l'Iran dans l'Algérie)
+- 048 (29/12 19 h) · Baarle, Bizarrerie n°3 (22 enclaves belges, 7 néerlandaises, règle de la porte)

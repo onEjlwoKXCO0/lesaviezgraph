@@ -4150,6 +4150,145 @@
       ],
       "verified": "27/12/2026",
       "reminded_at": "2026-12-28T19:07+00:00"
+    },
+    {
+      "pillar": "echelle",
+      "series": "quiz-format-b",
+      "status": "ready",
+      "id": "046",
+      "publish_at": "2026-12-29T12:30:00+01:00",
+      "hook_options": [
+        "Cinq pays, niveau expert. Combien tu en trouves ? (gardée : défi demandé en commentaire, sans le citer)",
+        "Le dernier, presque personne ne le trouve. (The Unexpected)",
+        "Tu trouves ces 5 pays sans leur nom ? (Data-Driven)"
+      ],
+      "share_trigger": "Quiz partie 4, niveau expert (défi demandé en commentaire TikTok). 3 boucles (« niveau facile », « et après, le boss final », « le boss final »), Afrique de l'Ouest citée (identité). Corrige le quiz 3 : rythme 10,8 → 17,3 changements/10 s ; ouverture en rotation (indice 0-3 s 2,3 → 3,4, cible 5 non atteinte). SFX +6 dB. Objectifs 72 h : YouTube ≥ 1 000 vues à 12 h et « restés » ≥ 60 % ; TikTok temps moyen ≥ 14 s ; ≥ 10 commentaires ; FB ≥ 500 ; IG abandon < 40 %.",
+      "pinned_comment": "🏔️ Bonus : le Kirghizistan a environ 90 % de son territoire au-dessus de 1 500 m, et le Laos est le seul pays d'Asie du Sud-Est sans accès à la mer.\nÉcris ton score sur 5 👇 La partie 5 sort demain midi.\nSources : Wikipédia (Kirghizistan, Laos), Library of Congress (étude Kirghizistan).",
+      "sources": [
+        {
+          "url": "https://fr.wikipedia.org/wiki/Kirghizistan",
+          "label": "Wikipédia — Kirghizistan (≈ 90 % au-dessus de 1 500 m)"
+        },
+        {
+          "url": "https://www.mongabay.com/reference/country_studies/kyrgyzstan/GEOGRAPHY.html",
+          "label": "Library of Congress, étude pays — géographie du Kirghizistan"
+        },
+        {
+          "url": "https://fr.wikipedia.org/wiki/Laos",
+          "label": "Wikipédia — Laos, seul pays enclavé d'Asie du Sud-Est"
+        }
+      ],
+      "caption": "Cinq pays, niveau expert. Combien tu en trouves ? 🌍\n\nUruguay, Laos, Burkina Faso, Malawi… et le boss final : le Kirghizistan, un pays presque entièrement en montagne.\n\n👉 Ton score sur 5 ?\n\nPartie 5 demain midi.\n\n#quiz #géographie #carte #culturegenerale #pays",
+      "caption_tiktok": "Cinq pays, niveau expert : combien tu en trouves ? 🇺🇾🇱🇦🇧🇫🇲🇼🇰🇬 Ton score ? 👇 #quiz #géographie #carte #culturegenerale #pays",
+      "caption_facebook_b": "Cinq pays, niveau expert. Combien tu en trouves ? 🌍",
+      "yt_title": "Cinq pays niveau expert : combien tu en trouves ? 🌍",
+      "yt_description": "Cinq pays, niveau expert : combien tu en trouves ? 🌍\n\nUn pays apparaît sur le globe, tu as 3 secondes pour trouver son nom avant la réponse. Uruguay, Laos, Burkina Faso, Malawi… et le boss final, le Kirghizistan, presque entièrement en montagne.\n\nLa partie 5 sort demain midi. Tu savais tous les placer ? 👀\n\nSources : Wikipédia, Library of Congress.\n\n#géographie #cultureg #apprendre #quiz #pays",
+      "alt_text": "Quiz sur le globe satellite : cinq pays apparaissent en silhouette blanche avec un compte à rebours, puis se remplissent de leur drapeau : Uruguay, Laos, Burkina Faso, Malawi et Kirghizistan. Fin : « Combien sur 5 ? » et « Partie 5 · demain midi ».",
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Cinq pays, niveau *expert*. Combien tu en trouves ?",
+          "sub": "Quiz"
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "verified": "28/12/2026"
+    },
+    {
+      "pillar": "echelle",
+      "series": "combien-de-france",
+      "status": "ready",
+      "id": "047",
+      "publish_at": "2026-12-29T16:30:00+01:00",
+      "hook_options": [
+        "Combien de France tiennent dans l'Iran ? (gardée : formule de la série, recherche « Combien de pays tiennent dans l'Iran » 560 K chez Map Contest)",
+        "L'Iran avale 3 France entières. (Data-Driven)",
+        "Personne ne devine combien de Belgique rentrent dans l'Iran. (The Unexpected)"
+      ],
+      "share_trigger": "Série « Combien de France ? » sur un grand pays à forte demande (indice d'explosion). Action dès 0 s (la France glisse dans l'Iran pendant la question), escalier France → Suisse → Belgique → Algérie qui avale l'Iran. Rythme : indice 0-3 s 5,0 (043 : 4,5), 18,0 changements/10 s (043 : 9,4), plan fixe max 0,7 s. SFX +6 dB. Objectifs 72 h : FB ≥ 1 500 (succès) ; YouTube ≥ 1 200 à 12 h et « restés » ≥ 65 % ; TikTok ≥ 400 et temps moyen ≥ 12 s ; IG abandon < 35 %.",
+      "pinned_comment": "🌍 Bonus : il resterait encore ≈ 730 000 km² de libre en Algérie une fois l'Iran posé dedans, plus que la France métropolitaine.\nÉcris ton pays 👇 je te dis combien de fois il rentre dans l'Iran.\nChiffres : Iran 1 648 195 km² (CIA), France métropolitaine 543 940 km² (Insee), Suisse 41 291 km², Belgique 30 528 km², Algérie 2 381 741 km² (CIA). Carte : Natural Earth / world-atlas.",
+      "sources": [
+        {
+          "url": "https://www.cia.gov/the-world-factbook/about/archives/2022/countries/iran",
+          "label": "CIA World Factbook — Iran : 1 648 195 km²"
+        },
+        {
+          "url": "https://www.insee.fr/fr/statistiques/2569312",
+          "label": "Insee — France métropolitaine : 543 940 km²"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+          "label": "Superficies des pays (ONU / CIA World Factbook)"
+        }
+      ],
+      "caption": "Combien de France tiennent dans l'Iran ? 🇮🇷\n\n3 France métropolitaines entières, presque 40 Suisse et plus de 50 Belgique. Et le plus fou : l'Iran tient lui-même dans l'Algérie, avec encore ≈ 730 000 km² de libre.\n\n👉 Tu aurais dit combien ?\n\nSources : CIA World Factbook, Insee.\n\n#géographie #carte #iran #culturegenerale #pays",
+      "caption_tiktok": "Combien de France tiennent dans l'Iran ? 🇮🇷 Et ton pays, combien de fois ? 👇 #géographie #carte #iran #culturegenerale #pays",
+      "caption_facebook_b": "Combien de France tiennent dans l'Iran ? 🇮🇷",
+      "yt_title": "Combien de France tiennent dans l'Iran ? 🇮🇷",
+      "yt_description": "Combien de France tiennent dans l'Iran ? 🇮🇷\n\nOn pose la France métropolitaine dans l'Iran : 3 fois entière. Puis presque 40 Suisse et plus de 50 Belgique. Et le plus fou : l'Iran rentre lui-même dans l'Algérie.\n\nEt ton pays, il rentre combien de fois ? Tu savais que l'Iran était aussi grand ? 👀\n\nSources : CIA World Factbook (Iran 1 648 195 km², Algérie 2 381 741 km²), Insee (France métropolitaine 543 940 km²).\n\n#géographie #cultureg #apprendre #iran #carte",
+      "alt_text": "Globe satellite centré sur l'Iran : trois France métropolitaines aux couleurs du drapeau tombent dedans et remplissent le pays, puis 40 cases suisses et 54 cases belges. La caméra file vers l'Algérie où la silhouette de l'Iran se pose, avec ≈ 730 000 km² encore libres. Fin sur Baarle, « Ce soir · 19 h ».",
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Combien de *France* tiennent dans l'Iran ?",
+          "sub": "Combien de France ?"
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "verified": "28/12/2026"
+    },
+    {
+      "pillar": "echelle",
+      "series": "bizarrerie-de-la-carte",
+      "status": "ready",
+      "id": "048",
+      "publish_at": "2026-12-29T19:00:00+01:00",
+      "hook_options": [
+        "Pourquoi ce village est un puzzle de deux pays ? (gardée : question + puzzle visible à 0 s)",
+        "Ici, la frontière traverse les maisons. (The Unexpected)",
+        "22 morceaux de Belgique perdus aux Pays-Bas. (Data-Driven)"
+      ],
+      "share_trigger": "Bizarrerie de la carte n° 3 (recette Diomède : question à 0 s + vraie image satellite dès l'image 0). Fierté belge (public BE). Escalier 22 enclaves → 7 contre-enclaves → règle de la porte → habitante qui change de pays. Rythme : indice 0-3 s 5,5 (045 : 5,5), 17,4 changements/10 s (045 : 16,4), plan fixe max 1,1 s. SFX +6 dB. Objectifs 72 h : FB ≥ 1 500 ; YouTube ≥ 1 000 à 12 h et « restés » ≥ 65 % ; TikTok temps moyen ≥ 13 s ; IG abandon < 35 % ; ≥ 1 partage.",
+      "pinned_comment": "🏠 Bonus : chaque maison de Baarle porte un numéro avec un petit drapeau belge ou néerlandais, selon le pays de sa porte d'entrée. En 1995, la frontière a été remesurée parcelle par parcelle.\nSources : Slate, La Libre, Journal du Net, Wikipédia, Euronews. Contours : © OpenStreetMap. Image : Contains modified Copernicus Sentinel data 2024.",
+      "sources": [
+        {
+          "url": "https://www.slate.fr/story/177654/europe-baarle-pays-bas-belgique-frontiere-enclaves",
+          "label": "Slate — la règle de la porte d'entrée et la porte déplacée"
+        },
+        {
+          "url": "https://www.lalibre.be/international/2015/08/04/aux-pays-bas-la-belgique-a-ses-parcelles-UZD3HRXE4BFYTPRWCPWAQMB7N4/",
+          "label": "La Libre — 22 enclaves belges, la porte établit la nationalité"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Baarle-Hertog",
+          "label": "Wikipédia — 22 enclaves belges, 7 contre-enclaves néerlandaises"
+        },
+        {
+          "url": "https://www.euronews.com/2018/03/21/this-is-the-world-s-most-complex-border-situation",
+          "label": "Euronews — 22 enclaves, 7 sous-enclaves"
+        }
+      ],
+      "caption": "Pourquoi ce village est un puzzle de deux pays ? 🇧🇪🇳🇱\n\nÀ Baarle, 22 morceaux de Belgique sont perdus au milieu des Pays-Bas… et 7 morceaux des Pays-Bas sont à l'intérieur. Quand la frontière coupe une maison, c'est la porte d'entrée qui décide du pays.\n\n👉 Tu habiterais de quel côté ?\n\nSources : Slate, La Libre, Wikipédia.\n\n#géographie #belgique #paysbas #frontière #culturegenerale",
+      "caption_tiktok": "Baarle : le village où la frontière traverse les maisons 🇧🇪🇳🇱 #géographie #belgique #paysbas #frontière #culturegenerale",
+      "caption_facebook_b": "Pourquoi ce village est un puzzle de deux pays ? 🇧🇪🇳🇱",
+      "yt_title": "Pourquoi ce village est un puzzle de deux pays ? 🇧🇪",
+      "yt_description": "Pourquoi ce village est un puzzle de deux pays ? 🇧🇪🇳🇱\n\nÀ Baarle, 22 morceaux de Belgique sont perdus au milieu des Pays-Bas, et 7 morceaux des Pays-Bas sont à l'intérieur : des enclaves dans les enclaves. Quand la frontière coupe une maison en deux, c'est la porte d'entrée qui décide du pays.\n\nUne habitante a même changé de pays en déplaçant sa porte. Tu savais que ça existait ? 👀\n\nSources : Slate, La Libre, Wikipédia, Euronews. Contours © OpenStreetMap. Contains modified Copernicus Sentinel data 2024.\n\n#géographie #cultureg #apprendre #belgique #frontière",
+      "alt_text": "Image satellite de Baarle : les 22 enclaves belges en jaune apparaissent une à une au milieu des Pays-Bas, puis 7 enclaves néerlandaises en orange à l'intérieur. Un schéma de maison coupée par une frontière en pointillés montre que la porte d'entrée décide du pays ; la porte glisse du côté belge et la maison devient belge. Fin : « Quiz partie 5 · demain midi ».",
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Pourquoi ce village est un *puzzle* de deux pays ?",
+          "sub": "Bizarrerie de la carte"
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "verified": "28/12/2026"
     }
   ]
 }
