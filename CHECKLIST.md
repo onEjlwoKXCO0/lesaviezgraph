@@ -10,7 +10,7 @@
 
 ## B. Après avoir écrit le texte (dans content/textes/AAAA-MM-JJ.md)
 4. Lancer `python scripts/check_texte.py content/textes/AAAA-MM-JJ.md` → tout doit être ✅ (question à 0 s, 2 boucles dont la 1re entre 4 et 10,5 s, aucun « abonne / partage / commente », teaser = un créneau planifié, durée 15-45 s, sources).
-5. Vérifier à la main ce que le script ne voit pas : chaque chiffre a 2 sources ; la chute la plus forte est en dernier ; une notion inconnue hors de France est expliquée en 3-4 mots ; consignes de ton et de prononciation.
+5. Vérifier à la main ce que le script ne voit pas : **l'accroche décrit exactement ce qu'on voit à l'image 0 et se comprend sans contexte par un inconnu (96 % de nos vues YouTube viennent de non-abonnés) ; pas de référence à un commentaire ou à une vidéo précédente dans la 1re phrase** (raté du 28/12 : « On m'a demandé plus dur », « traverser une maison » sans maison à l'écran) ; chaque chiffre a 2 sources ; la chute la plus forte est en dernier ; une notion inconnue hors de France est expliquée en 3-4 mots ; consignes de ton et de prononciation.
 6. Envoyer le texte complet + le tableau du contrôle.
 
 ## C. Avant d'envoyer une vidéo
