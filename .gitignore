@@ -4,3 +4,5 @@ __pycache__/
 .env
 .tiktok_refresh
 research_notes/
+moteur/node_modules/
+moteur/out/

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Saviez-Graph · moteur de globe</title>
+<!--
+  Standalone version of the rotating 3D Earth from VACATION WARS 4.
+  One file, no image assets: every texture (land, oceans, deserts, ice, city lights, clouds,
+  borders, highlights) is painted in code from real country outlines (Natural Earth via world-atlas).
+
+  URL options:
+    ?atlas=50m      sharper borders (default 110m; 50m is ~4x the data, best for close-ups / video)
+    ?tex=4096       texture width in px (default 2048; 4096 or 8192 for zoomed-in video shots)
+    ?focus=250      start facing a country (ISO 3166 numeric id, e.g. 250 = France, 180 = DR Congo)
+    ?capture        stop the live loop; drive frames yourself with window.globe.renderAt(seconds)
+-->
+<script type="importmap">
+{ "imports": {
+  "three": "/node_modules/three/build/three.module.js",
+  "three/addons/": "/node_modules/three/examples/jsm/",
+  "topojson-client": "/node_modules/topojson-client/src/index.js"
+} }
+</script>
+<style>
+  :root { --bg: #02030a; --ink: #e8eefc; --muted: #8b97b5; --gold: #f0c35a; --cyan: #5ff2ff; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; overflow: hidden; }
+  #stage { position: fixed; inset: 0; }
+  #stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  #labels { position: fixed; inset: 0; pointer-events: none; }
+  .label { position: absolute; transform: translate(-50%, -130%); font-weight: 700; font-size: 13px; color: #fff;
+           text-shadow: 0 0 6px #000, 0 0 2px #000; white-space: nowrap; }
+  #hud { position: fixed; left: 16px; bottom: 16px; color: var(--muted); font-size: 12px; pointer-events: none; }
+  #hud b { color: var(--gold); }
+  #loading { position: fixed; inset: 0; display: grid; place-items: center; color: var(--muted); }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="labels"></div>
+<div id="loading">Painting the Earth…</div>
+<div id="hud">Drag to spin · scroll / pinch to zoom · click a country · <b id="picked"></b></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { feature } from 'topojson-client';
+
+const Q = new URLSearchParams(location.search);
+const ATLAS = Q.get('atlas') === '50m' ? '50m' : '110m';
+const TEX_W = Math.min(8192, Math.max(1024, Number(Q.get('tex')) || 2048));
+const CAPTURE = Q.has('capture');
+
+// ───────────────────────── 1. Country geometry (lon/lat rings) ─────────────────────────
+const atlas = await (await fetch(`/node_modules/world-atlas/countries-${ATLAS}.json`)).json();
+const COUNTRIES = feature(atlas, atlas.objects.countries).features.filter((f) => f.geometry).map((f) => {
+  const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+  const rings = []; let best = null, bestArea = -1;
+  for (const poly of polys) {
+    rings.push(...poly.map(unwrapRing));
+    const a = Math.abs(ringArea(poly[0])); if (a > bestArea) { bestArea = a; best = poly[0]; }
+  }
+  return { id: f.id, name: f.properties.name, rings, centroid: ringCentroid(best) }; // centroid of the main landmass
+});
+const byId = new Map(COUNTRIES.map((c) => [c.id, c]));
+
+// rings that cross the date line are unwrapped so they can be drawn shifted by ±360°
+function unwrapRing(ring) {
+  const out = [ring[0].slice()];
+  for (let i = 1; i < ring.length; i++) {
+    let [lon, lat] = ring[i]; const prev = out[i - 1][0];
+    while (lon - prev > 180) lon -= 360; while (lon - prev < -180) lon += 360;
+    out.push([lon, lat]);
+  }
+  return out;
+}
+function ringArea(r) { let a = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) a += (r[j][0] + r[i][0]) * (r[j][1] - r[i][1]); return a / 2; }
+function ringCentroid(r) {
+  let x = 0, y = 0, a = 0;
+  for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const f = r[j][0] * r[i][1] - r[i][0] * r[j][1]; x += (r[j][0] + r[i][0]) * f; y += (r[j][1] + r[i][1]) * f; a += f; }
+  return Math.abs(a) < 1e-9 ? r[0] : [x / (3 * a), y / (3 * a)];
+}
+/** Draw a country into an equirectangular canvas (x = longitude, y = latitude). */
+function tracePath(ctx, c, w, h) {
+  ctx.beginPath();
+  for (const ring of c.rings) for (const shift of [0, 360, -360]) {
+    let mn = Infinity, mx = -Infinity; for (const p of ring) { mn = Math.min(mn, p[0] + shift); mx = Math.max(mx, p[0] + shift); }
+    if (mx < -180 || mn > 180) continue;
+    ring.forEach(([lon, lat], i) => { const x = ((lon + shift + 180) / 360) * w, y = ((90 - lat) / 180) * h; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+    ctx.closePath();
+  }
+}
+/** Which country is at lon/lat (even-odd point-in-polygon). */
+function hitTest(lon, lat) {
+  for (const c of COUNTRIES) {
+    let inside = false;
+    for (const ring of c.rings) for (const shift of [0, 360, -360]) {
+      const L = lon - shift;
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const [xi, yi] = ring[i], [xj, yj] = ring[j];
+        if ((yi > lat) !== (yj > lat) && L < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) inside = !inside;
+      }
+    }
+    if (inside) return c;
+  }
+  return null;
+}
+
+// ───────────────────────── 2. Procedural textures (no image files) ─────────────────────────
+function canvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d', { willReadFrequently: true })]; }
+function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+/** Smooth value noise with octaves (fractal Brownian motion). */
+function makeNoise(seed, size = 256) {
+  const r = rng(seed), v = new Float32Array(size * size).map(() => r());
+  const s = (t) => t * t * (3 - 2 * t);
+  const n = (x, y) => {
+    const xi = Math.floor(x), yi = Math.floor(y), xf = s(x - xi), yf = s(y - yi);
+    const at = (a, b) => v[((b & (size - 1)) * size) + (a & (size - 1))];
+    return (at(xi, yi) * (1 - xf) + at(xi + 1, yi) * xf) * (1 - yf) + (at(xi, yi + 1) * (1 - xf) + at(xi + 1, yi + 1) * xf) * yf;
+  };
+  return (x, y, oct = 5) => { let a = 0, amp = 0.5, f = 1; for (let o = 0; o < oct; o++) { a += amp * n(x * f, y * f); amp *= 0.5; f *= 2; } return a; };
+}
+
+function buildEarthTextures(W, H) {
+  // land mask: white where any country is
+  const [mask, mctx] = canvas(W, H);
+  mctx.fillStyle = '#000'; mctx.fillRect(0, 0, W, H); mctx.fillStyle = '#fff';
+  for (const c of COUNTRIES) { tracePath(mctx, c, W, H); mctx.fill('evenodd'); }
+  const m = mctx.getImageData(0, 0, W, H).data;
+  const fbm = makeNoise(7), r = rng(99);
+  const [day, dctx] = canvas(W, H); const img = dctx.createImageData(W, H), d = img.data;
+  const [night, nctx] = canvas(W, H); const nimg = nctx.createImageData(W, H), nd = nimg.data;
+  for (let y = 0; y < H; y++) {
+    const lat = 90 - (y / H) * 180, al = Math.abs(lat);
+    for (let x = 0; x < W; x++) {
+      const i = (y * W + x) * 4, nz = fbm((x / W) * 24, (y / H) * 12);
+      if (m[i] > 127) {
+        // biome by latitude + noise: tropics green, ~24° desert belts, temperate green, poles ice
+        const desert = Math.min(1, Math.max(0, 1 - Math.abs(al - 24) / 12) * (0.55 + nz * 0.9));
+        const ice = Math.min(1, Math.max(0, (al - 62) / 10));
+        let R = 52 + nz * 40, G = 98 + nz * 46, B = 44 + nz * 20;
+        if (al < 12) { R -= 14; G += 8; B -= 6; }
+        R = R * (1 - desert) + (196 + nz * 30) * desert; G = G * (1 - desert) + (164 + nz * 26) * desert; B = B * (1 - desert) + (112 + nz * 20) * desert;
+        R = R * (1 - ice) + 236 * ice; G = G * (1 - ice) + 240 * ice; B = B * (1 - ice) + 246 * ice;
+        d[i] = R; d[i + 1] = G; d[i + 2] = B; d[i + 3] = 255;
+        // city lights, denser in the northern temperate belt
+        const pop = (lat > 20 && lat < 60 ? 1 : lat > -40 && lat < 20 ? 0.55 : 0.15) * (al > 62 ? 0 : 1);
+        if (r() < 0.012 * pop * (0.4 + nz) * (2048 / W) ** 2) { nd[i] = 255; nd[i + 1] = 196 + r() * 50; nd[i + 2] = 110; nd[i + 3] = 255; }
+      } else {
+        const deep = 0.6 + nz * 0.5;
+        d[i] = 8 + 10 * deep; d[i + 1] = 38 + 34 * deep; d[i + 2] = 92 + 60 * deep; d[i + 3] = 255;
+        if (al > 72) { d[i] = 200; d[i + 1] = 214; d[i + 2] = 230; } // sea ice
+      }
+    }
+  }
+  dctx.putImageData(img, 0, 0);
+  nctx.putImageData(nimg, 0, 0);
+  const [glow, gctx] = canvas(W, H);
+  gctx.fillStyle = '#000'; gctx.fillRect(0, 0, W, H);
+  gctx.filter = `blur(${W / 1024}px)`; gctx.drawImage(night, 0, 0); gctx.filter = 'none';
+  gctx.globalCompositeOperation = 'lighter'; gctx.drawImage(night, 0, 0);
+  // borders and coastlines, dark and thin
+  dctx.globalCompositeOperation = 'source-atop';
+  dctx.strokeStyle = 'rgba(20,40,30,.35)'; dctx.lineWidth = 1.2 * (W / 2048);
+  for (const c of COUNTRIES) { tracePath(dctx, c, W, H); dctx.stroke(); }
+  return { day, night: glow, mask };
+}
+function buildClouds(W, H) {
+  const [c, ctx] = canvas(W, H); const fbm = makeNoise(31);
+  const img = ctx.createImageData(W, H), d = img.data;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const lat = Math.abs(90 - (y / H) * 180);
+    const band = 0.5 + 0.25 * Math.cos((lat / 90) * Math.PI * 3); // cloud belts
+    const v = fbm((x / W) * 16, (y / H) * 8, 6) * band * 1.6;
+    const i = (y * W + x) * 4; d[i] = d[i + 1] = d[i + 2] = 255; d[i + 3] = Math.max(0, Math.min(1, (v - 0.42) * 3)) * 210;
+  }
+  ctx.putImageData(img, 0, 0); return c;
+}
+/** Gold overlay for highlighted countries (winner = brighter). */
+function buildHighlight(ids, winner, W, H) {
+  const [c, ctx] = canvas(W, H);
+  for (const id of ids) {
+    const geo = byId.get(id); if (!geo) continue; const win = id === winner;
+    tracePath(ctx, geo, W, H);
+    ctx.fillStyle = win ? 'rgba(240,190,90,.45)' : 'rgba(220,180,90,.16)'; ctx.fill('evenodd');
+    ctx.strokeStyle = win ? 'rgba(255,230,170,.75)' : 'rgba(240,205,130,.45)'; ctx.lineWidth = (win ? 3 : 1.5) * (W / 2048); ctx.stroke();
+  }
+  return c;
+}
+
+const TEX_H = TEX_W / 2;
+const tex = { ...buildEarthTextures(TEX_W, TEX_H), clouds: buildClouds(Math.min(2048, TEX_W / 2), Math.min(1024, TEX_H / 2)) };
+// Le Saviez-Graph : vraie photo satellite (NASA Blue Marble et Black Marble, domaine public) + frontières fines
+const ldImg = (src) => new Promise((ok, ko) => { const im = new Image(); im.onload = () => ok(im); im.onerror = ko; im.src = src; });
+if (!Q.has('procedural')) {
+  const [bm, bn] = await Promise.all([ldImg('/textures/earth-blue-marble.jpg'), ldImg('/textures/earth-night.jpg')]);
+  const [d2, c2] = canvas(TEX_W, TEX_H); c2.drawImage(bm, 0, 0, TEX_W, TEX_H);
+  c2.strokeStyle = 'rgba(255,255,255,.30)'; c2.lineWidth = 1.1 * (TEX_W / 2048);
+  for (const c of COUNTRIES) { tracePath(c2, c, TEX_W, TEX_H); c2.stroke(); }
+  const [n2, c3] = canvas(TEX_W, TEX_H); c3.drawImage(bn, 0, 0, TEX_W, TEX_H);
+  tex.day = d2; tex.night = n2;
+}
+document.getElementById('loading').remove();
+
+// ───────────────────────── 3. Three.js scene ─────────────────────────
+const stage = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: CAPTURE });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
+stage.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#010208');
+const camera = new THREE.PerspectiveCamera(38, 1, 0.01, 200);
+let dist = 4.1, targetDist = 4.1;
+
+// stars: random points on a big shell
+{
+  const N = 5000, pos = new Float32Array(N * 3), col = new Float32Array(N * 3), r = rng(5);
+  for (let i = 0; i < N; i++) {
+    const v = new THREE.Vector3(r() * 2 - 1, r() * 2 - 1, r() * 2 - 1).normalize().multiplyScalar(40 + r() * 40);
+    pos.set([v.x, v.y, v.z], i * 3);
+    const c = new THREE.Color().setHSL(0.6 - r() * 0.5, 0.4, 0.7 + r() * 0.3); col.set([c.r, c.g, c.b], i * 3);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  scene.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 0.12, vertexColors: true, transparent: true, opacity: 0.95 })));
+}
+
+// Earth = tilt group (up/down) → spin group (rotation around the axis)
+const tilt = new THREE.Group(), spin = new THREE.Group(); tilt.add(spin); scene.add(tilt);
+const T = (c) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t; };
+const sunDir = new THREE.Vector3(-0.6, 0.35, 0.75).normalize();
+let hiTex = new THREE.CanvasTexture(buildHighlight([], null, TEX_W, TEX_H));
+const earthMat = new THREE.ShaderMaterial({
+  uniforms: { dayTex: { value: T(tex.day) }, nightTex: { value: T(tex.night) }, maskTex: { value: new THREE.CanvasTexture(tex.mask) }, hiTex: { value: hiTex }, sunDir: { value: sunDir }, pulse: { value: 0 } },
+  vertexShader: `varying vec2 vUv; varying vec3 vN; varying vec3 vP;
+    void main(){ vUv = uv; vN = normalize(mat3(modelMatrix) * normal); vec4 wp = modelMatrix * vec4(position,1.0); vP = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }`,
+  fragmentShader: `uniform sampler2D dayTex, nightTex, maskTex, hiTex; uniform vec3 sunDir; uniform float pulse;
+    varying vec2 vUv; varying vec3 vN; varying vec3 vP;
+    void main(){
+      vec3 n = normalize(vN); vec3 v = normalize(cameraPosition - vP);
+      float d = dot(n, sunDir); float dayMix = smoothstep(-0.18, 0.28, d);           // soft terminator
+      vec3 day = texture2D(dayTex, vUv).rgb; vec3 night = texture2D(nightTex, vUv).rgb;
+      float ocean = 1.0 - texture2D(maskTex, vUv).r;
+      vec3 lit = day * (0.06 + 1.05 * max(d, 0.0));
+      vec3 hv = normalize(sunDir + v); lit += vec3(1.0, 0.93, 0.8) * pow(max(dot(n, hv), 0.0), 90.0) * ocean * 0.02; // reflet du soleil sur l eau presque nul (sinon tache blanche floue avec le bloom)
+      vec3 col = mix(night * 1.6 + day * 0.025, lit, dayMix);                              // city lights on the night side
+      vec4 hi = texture2D(hiTex, vUv); col = mix(col, col * 0.75 + hi.rgb * 0.35, hi.a * (0.75 + 0.15 * pulse));
+      float fres = pow(1.0 - max(dot(n, v), 0.0), 3.0); col += vec3(0.25, 0.55, 1.0) * fres * 0.55 * (0.2 + 0.8 * dayMix); // blue rim
+      gl_FragColor = vec4(col, 1.0);
+      #include <colorspace_fragment>
+    }`,
+});
+const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 128, 96), earthMat); spin.add(earth);
+const clouds = new THREE.Mesh(new THREE.SphereGeometry(1.012, 96, 64), new THREE.MeshLambertMaterial({ map: new THREE.CanvasTexture(tex.clouds), transparent: true, opacity: 0.6, depthWrite: false }));
+spin.add(clouds);
+if (CAPTURE && !Q.has('clouds')) clouds.visible = false; // pas de nuages peints dans les vidéos
+// atmosphere: back-faces of a slightly bigger sphere, additive glow strongest at the edge
+tilt.add(new THREE.Mesh(new THREE.SphereGeometry(1.1, 64, 48), new THREE.ShaderMaterial({
+  uniforms: { sunDir: { value: sunDir } }, side: THREE.BackSide, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
+  vertexShader: `varying vec3 vN; varying vec3 vP; void main(){ vN = normalize(mat3(modelMatrix)*normal); vec4 wp = modelMatrix*vec4(position,1.); vP = wp.xyz; gl_Position = projectionMatrix*viewMatrix*wp; }`,
+  fragmentShader: `uniform vec3 sunDir; varying vec3 vN; varying vec3 vP; void main(){ vec3 v = normalize(cameraPosition - vP); float k = smoothstep(0.0, 0.42, -dot(vN, v)); float lit = 0.3 + 0.7 * smoothstep(-0.5, 0.5, dot(normalize(vP), sunDir)); gl_FragColor = vec4(vec3(0.35,0.62,1.0) * k * k * 0.9 * lit, 1.0); }`,
+})));
+const sun = new THREE.DirectionalLight('#fff4e0', 1.5); sun.position.copy(sunDir).multiplyScalar(10); scene.add(sun);
+scene.add(new THREE.AmbientLight('#334', 0.6));
+
+// lat/lon → point on the sphere (same convention as SphereGeometry's UVs)
+const toVec = (lat, lon, r = 1) => { const la = THREE.MathUtils.degToRad(lat), lo = THREE.MathUtils.degToRad(lon); return new THREE.Vector3(Math.cos(la) * Math.cos(lo) * r, Math.sin(la) * r, -Math.cos(la) * Math.sin(lo) * r); };
+
+// faint holographic graticule + two orbit rings
+{
+  const pts = [];
+  for (let lat = -60; lat <= 60; lat += 30) for (let lon = 0; lon < 360; lon += 3) { const a = toVec(lat, lon, 1.018), b = toVec(lat, lon + 3, 1.018); pts.push(a.x, a.y, a.z, b.x, b.y, b.z); }
+  for (let lon = 0; lon < 360; lon += 30) for (let lat = -84; lat < 84; lat += 3) { const a = toVec(lat, lon, 1.018), b = toVec(lat + 3, lon, 1.018); pts.push(a.x, a.y, a.z, b.x, b.y, b.z); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+  const grid = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: '#5ff2ff', transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false })); grid.visible = !CAPTURE; spin.add(grid);
+}
+const ringMat = (c, o) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false });
+const rings = new THREE.Group(); scene.add(rings);
+const ring1 = new THREE.Mesh(new THREE.RingGeometry(1.42, 1.425, 160), ringMat('#5ff2ff', 0.35)); ring1.rotation.x = Math.PI / 2.25;
+const ring2 = new THREE.Mesh(new THREE.RingGeometry(1.6, 1.603, 160), ringMat('#f0c35a', 0.25)); ring2.rotation.x = Math.PI / 1.8; ring2.rotation.y = 0.3;
+rings.add(ring1, ring2);
+if (CAPTURE) rings.visible = false;
+
+// bloom for the glow
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), 0.38, 0.45, 0.82); composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+let W = 1, H = 1;
+function resize() { W = stage.clientWidth || 1; H = stage.clientHeight || 1; renderer.setSize(W, H, false); composer.setSize(W, H); camera.aspect = W / H; camera.fov = W < 760 ? 52 : 38; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(stage); resize();
+
+// ───────────────────────── 4. Motion, interaction, labels ─────────────────────────
+let targetSpin = 0, targetTilt = 0.35, autoSpin = 0.03, selected = null;
+tilt.rotation.x = targetTilt;
+const label = document.createElement('div'); label.className = 'label'; document.getElementById('labels').appendChild(label);
+
+/** Rotate so a lon/lat faces the camera (the formula the game uses for its wheel reveals). */
+function faceAngles(lon, lat) { return { y: -Math.PI / 2 - THREE.MathUtils.degToRad(lon), x: THREE.MathUtils.degToRad(lat) * 0.9 }; }
+function focusCountry(id, { zoom = true } = {}) {
+  const c = byId.get(String(id).padStart(3, '0')); if (!c) return;
+  selected = c;
+  hiTex.dispose(); hiTex = new THREE.CanvasTexture(buildHighlight([c.id], c.id, TEX_W, TEX_H)); earthMat.uniforms.hiTex.value = hiTex;
+  const f = faceAngles(c.centroid[0], c.centroid[1]);
+  let ty = f.y; const cur = spin.rotation.y; while (ty - cur > Math.PI) ty -= Math.PI * 2; while (ty - cur < -Math.PI) ty += Math.PI * 2;
+  targetSpin = ty; targetTilt = f.x; autoSpin = 0; if (zoom) targetDist = 2.6;
+  label.textContent = c.name; document.getElementById('picked').textContent = c.name;
+}
+
+const dom = renderer.domElement, pointers = new Map(); let moved = 0, pinch = 0;
+dom.addEventListener('pointerdown', (e) => { pointers.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = 0; dom.setPointerCapture(e.pointerId); autoSpin = 0; });
+dom.addEventListener('pointermove', (e) => {
+  if (!pointers.has(e.pointerId)) return;
+  const p = pointers.get(e.pointerId); pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pointers.size === 2) { const [a, b] = [...pointers.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (pinch) targetDist = Math.max(1.6, Math.min(6, targetDist * (pinch / d))); pinch = d; return; }
+  const dx = e.clientX - p.x, dy = e.clientY - p.y; moved += Math.abs(dx) + Math.abs(dy);
+  spin.rotation.y += dx * 0.006 * (dist / 4); targetSpin = spin.rotation.y;
+  targetTilt = tilt.rotation.x = Math.max(-1.3, Math.min(1.3, tilt.rotation.x + dy * 0.005 * (dist / 4)));
+});
+const up = (e) => {
+  pointers.delete(e.pointerId); pinch = 0;
+  if (moved < 6 && pointers.size === 0) { // a click, not a drag → which country?
+    const r = dom.getBoundingClientRect(), ray = new THREE.Raycaster();
+    ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera);
+    const hit = ray.intersectObject(earth)[0];
+    if (hit) { const p = earth.worldToLocal(hit.point.clone()).normalize(); const c = hitTest(THREE.MathUtils.radToDeg(Math.atan2(-p.z, p.x)), THREE.MathUtils.radToDeg(Math.asin(p.y))); if (c) focusCountry(c.id, { zoom: false }); }
+  }
+};
+dom.addEventListener('pointerup', up); dom.addEventListener('pointercancel', up);
+dom.addEventListener('wheel', (e) => { e.preventDefault(); targetDist = Math.max(1.6, Math.min(6, targetDist * (1 + Math.sign(e.deltaY) * 0.12))); }, { passive: false });
+
+/** Advance the world by dt seconds and draw one frame. */
+function step(dt, now, draw = true) {
+  if (autoSpin) targetSpin += autoSpin * dt;
+  spin.rotation.y += (targetSpin - spin.rotation.y) * Math.min(1, dt * 2.2);
+  tilt.rotation.x += (targetTilt - tilt.rotation.x) * Math.min(1, dt * 2.2);
+  dist += (targetDist - dist) * Math.min(1, dt * 3);
+  camera.position.set(0, 0.12, dist);
+  clouds.rotation.y += dt * 0.012;
+  rings.rotation.z += dt * 0.05; ring2.rotation.z -= dt * 0.03;
+  earthMat.uniforms.pulse.value = 0.5 + 0.5 * Math.sin(now * 0.9);
+  if (!draw) return;
+  composer.render();
+  if (selected) { // keep the name over the country, hide it on the far side
+    const v = toVec(selected.centroid[1], selected.centroid[0], 1.02).applyMatrix4(earth.matrixWorld);
+    const facing = v.clone().normalize().dot(camera.position.clone().normalize());
+    v.project(camera);
+    label.style.left = `${(v.x * 0.5 + 0.5) * W}px`; label.style.top = `${(-v.y * 0.5 + 0.5) * H}px`; label.style.opacity = facing > 0.2 ? 1 : 0;
+  }
+}
+
+let last = performance.now();
+if (!CAPTURE) requestAnimationFrame(function loop(t) { requestAnimationFrame(loop); const dt = Math.min(0.05, (t - last) / 1000); last = t; step(dt, t / 1000); });
+
+// for video: call renderAt(0), renderAt(1/30), renderAt(2/30)… then grab renderer.domElement.toDataURL()
+let simT = 0;
+window.globe = {
+  focusCountry, byId, COUNTRIES, spin, tilt, camera, renderer,
+  // utilisés par les scènes vidéo (moteur/scenes/video*.js)
+  scene, composer, earthMat, earth, clouds, buildHighlight, tracePath, hitTest, TEX_W, TEX_H, toVec, step, antLine: null, nCopies: 1,
+  setAutoSpin: (v) => { autoSpin = v; }, setZoom: (d) => { targetDist = d; },
+  renderAt(seconds) { // deterministic: same seconds → same picture, whatever the machine speed
+    const dt = Math.max(0, seconds - simT); simT = seconds;
+    const k = Math.max(1, Math.ceil(dt / 0.02));
+    for (let i = 0; i < k; i++) step(dt / k, seconds, i === k - 1); // move in small steps, draw once
+    return renderer.domElement;
+  },
+};
+if (Q.get('focus')) focusCountry(Q.get('focus'));
+// scène vidéo : ?scene=videoXX.js (dans moteur/scenes/), qui définit window.seek(t) puis window.videoReady = true
+if (Q.get('scene')) { document.getElementById('hud').style.display = 'none'; await import(`/scenes/${Q.get('scene')}`); }
+window.globeReady = true;
+</script>
+</body>
+</html>
