@@ -3,6 +3,7 @@
 > Les idées gardées pour plus tard, avec leur statut et ce qui doit se passer pour qu'on les lance.
 > Claude relit ce fichier à chaque bilan (mercredi et dimanche) et quand l'indice d'explosion sort (tous les 3 jours).
 > Une idée ne passe en production que si sa condition de lancement est remplie. Sinon, elle attend.
+> Chaque relevé de l'indice d'explosion (tous les 3 jours) recopie le classement en bas de ce fichier, avec une priorité. Chaque scan de vidéos ajoute ici les nouvelles idées repérées. Claude choisit les sujets à produire dans ce classement, P1 d'abord.
 
 ## 1. Série « Le monde redimensionné » (cartogrammes)
 - **Idée de l'utilisateur, 29/12/2026.** Chaque pays prend une taille proportionnelle à une donnée (population, francophones…) au lieu de sa superficie, et se déforme sur le globe.

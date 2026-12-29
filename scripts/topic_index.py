@@ -66,6 +66,28 @@ def n(x):
     return f"{int(x):,}".replace(",", "\u202f")
 
 
+def write_idees(rows, today):
+    """Recopie le classement dans IDEES.md, entre deux marqueurs, avec une priorité par palier."""
+    path = os.path.join(ROOT, "IDEES.md")
+    if not os.path.exists(path):
+        return
+    txt = open(path, encoding="utf-8").read()
+    A, B = "<!-- classement-auto:debut -->", "<!-- classement-auto:fin -->"
+    lines = [A, f"## Classement automatique des idées (indice d'explosion du {today})", "",
+             "Priorité : P1 = top 3 (à produire dans les 3 jours), P2 = rangs 4 à 8 (à planifier), P3 = le reste (en attente). "
+             "Avant de lancer une idée : vérifier `content/sujets-publies.md` et la condition de lancement de sa fiche ci-dessus.", "",
+             "| Priorité | # | Idée | Requête | Indice | Vitesse (vues/j) | Saturation |", "|---|---|---|---|---|---|---|"]
+    for i, r in enumerate(rows, 1):
+        pr = "P1" if i <= 3 else ("P2" if i <= 8 else "P3")
+        lines.append(f"| {pr} | {i} | {r['angle']} | {r['q']} | {n(r['indice'])} | {n(r['vitesse'])} | {int(r['saturation']*100)} % |")
+    block = "\n".join(lines + [B])
+    if A in txt and B in txt:
+        txt = txt[:txt.index(A)] + block + txt[txt.index(B) + len(B):]
+    else:
+        txt = txt.rstrip() + "\n\n" + block + "\n"
+    open(path, "w", encoding="utf-8").write(txt)
+
+
 def main():
     cands = json.load(open(os.path.join(ROOT, "content", "sujets-candidats.json")))["candidats"]
     today = dt.date.today().isoformat()
@@ -102,6 +124,7 @@ def main():
             age = f"{b[2]*24:.0f} h" if b and b[2] < 1 else (f"{b[2]:.0f} j" if b else "")
             bt = f"{b[0][:60].replace('|', '/')} ({n(b[1])} vues, {age})" if b else "—"
             f.write(f"| {i} | {r['q']} | {r['angle']} | {n(r['indice'])} | {n(r['vitesse'])} | {n(r['demande'])} | {int(r['saturation']*100)} % | {bt} |\n")
+    write_idees(rows, today)
     path = os.path.join(ROOT, "data", "sujets-index.csv")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     new = not os.path.exists(path)
