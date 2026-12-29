@@ -14,7 +14,7 @@ if __name__ == '__main__':
     st = assemble(f'{tmp}/v.wav', SEGS, f'{tmp}/voice.wav')
     print('départs :', st)
     if len(sys.argv) > 3:
-        frames, out = sys.argv[2:4]; DUR = 39.6
+        frames, out = sys.argv[2:4]; DUR = 40.6
         A = [st[1], st[3], st[5], st[7], st[9]]                       # réponses (Équateur, Cambodge, Bénin, Paraguay, Népal)
         C = [0.0, st[3] - CD, st[5] - CD, st[7] - CD, st[9] - CD]     # débuts des comptes à rebours
         cues = []
