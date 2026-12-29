@@ -2162,15 +2162,16 @@ document.querySelectorAll(can ? '.how-hold' : '.how-share').forEach(e => e.remov
 let done = new Set(), showAll = false;
 try { done = new Set(JSON.parse(localStorage.getItem('lsg-done') || '[]')); } catch (e) {}
 const save = () => { try { localStorage.setItem('lsg-done', JSON.stringify([...done])); } catch (e) {} };
+const key = s => s.id + '|' + (s.dataset.vid || '');   // masquage lié à la version : une vidéo refaite revient dans la liste
 const isOld = s => s.dataset.when && Date.now() - Date.parse(s.dataset.when) > 24 * 3600e3;
 function refresh() {
   let n = 0;
   document.querySelectorAll('section[data-imgs]').forEach(s => {
-    const off = done.has(s.id) || isOld(s);
+    const off = done.has(key(s)) || isOld(s);
     if (off) n++;
     s.hidden = off && !showAll;
     const b = s.querySelector('[data-done]');
-    if (b) b.textContent = done.has(s.id) ? '↩︎ Remettre dans la liste' : '✓ Publié partout : masquer';
+    if (b) b.textContent = done.has(key(s)) ? '↩︎ Remettre dans la liste' : '✓ Publié partout : masquer';
   });
   const t = document.getElementById('tog');
   t.textContent = showAll ? 'Masquer les vidéos déjà publiées' : 'Voir les vidéos déjà publiées (' + n + ')';
@@ -2178,7 +2179,7 @@ function refresh() {
 }
 document.getElementById('tog').onclick = () => { showAll = !showAll; refresh(); };
 document.querySelectorAll('[data-done]').forEach(b => b.onclick = () => {
-  const id = b.closest('section').id; done.has(id) ? done.delete(id) : done.add(id); save(); refresh();
+  const id = key(b.closest('section')); done.has(id) ? done.delete(id) : done.add(id); save(); refresh();
 });
 refresh();
 // Téléchargement avec progression (les vidéos font 20-35 Mo)
