@@ -21,7 +21,7 @@
 9. Retranscription de la voix montée : aucun mot coupé ni manquant.
 10. Effets sonores +6 dB (pops ≈ -8 à -10 dB, tics ≈ -11 dB) car l'utilisateur ajoute une musique ; limiteur, voix à -16 LUFS.
 11. Pas de récapitulatif après la chute finale ; teaser tout de suite.
-12. posts.json complet : légendes par plateforme, `caption_facebook_b`, `yt_title`, `yt_description`, commentaire épinglé (YouTube et TikTok : « Écris ton pays… » quand le sujet s'y prête ; jamais de demande de commentaire sur Facebook), objectifs à 72 h.
+12. posts.json complet : légendes par plateforme, `caption_facebook_b`, `yt_title`, `yt_description`, commentaire épinglé (YouTube et TikTok ; **toujours en 1re ligne « Depuis quel pays regardes-tu ? 🌍 » + une question engageante liée à la vidéo** : un choix à faire, un chiffre à deviner, « écris ton pays, je te dis… » ; puis le Bonus, les chiffres et sources, les crédits d'image ; règle de l'utilisateur du 29/12/2026 ; jamais de demande de commentaire sur Facebook), objectifs à 72 h.
 
 ## D. Fin de session (obligatoire)
 1. Tout ce qui a servi à fabriquer la vidéo (scène, moteur, données, sons, textures, mixage) est dans le dépôt (`moteur/`), commité et poussé. Pas de voix brute, pas de secrets.
