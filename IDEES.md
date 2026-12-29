@@ -7,7 +7,8 @@
 
 ## 1. Série « Le monde redimensionné » (cartogrammes)
 - **Idée de l'utilisateur, 29/12/2026.** Chaque pays prend une taille proportionnelle à une donnée (population, francophones…) au lieu de sa superficie, et se déforme sur le globe.
-- **Statut :** en attente jusqu'au 16/01/2027 (échéance des 100 000 vues).
+- **Statut : LANCÉE le 29/12/2026 (condition remplie).** L'indice du 29/12 la classe n° 1 : un short français « Et si chaque pays avait une taille proportionnelle à sa population » a fait 156 000 vues en 1 jour (saturation 48 %). Épisode 1 (population) à produire en priorité dès que le moteur de déformation est prêt.
+- Ancien statut : en attente jusqu'au 16/01/2027.
 - **Pourquoi pas maintenant :**
   - aucune preuve récente en vidéo courte, seulement des articles de 2015 à 2018 (NPR, Forum économique mondial, Our World in Data) ;
   - l'image 0 se comprend moins bien sans le son qu'une forme posée dans une autre (leçon 3) ;
