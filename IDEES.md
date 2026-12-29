@@ -29,3 +29,41 @@
 ## 3. Le spectateur dans l'histoire
 - Exemple : « Tu es Napoléon. Tu as besoin d'argent. » (recherche du 18/12).
 - **Statut :** idée pour janvier, après l'échéance.
+
+<!-- classement-auto:debut -->
+## Classement automatique des idées (indice d'explosion du 2026-12-29)
+
+Priorité : P1 = top 3 (à produire dans les 3 jours), P2 = rangs 4 à 8 (à planifier), P3 = le reste (en attente). Avant de lancer une idée : vérifier `content/sujets-publies.md` et la condition de lancement de sa fiche ci-dessus.
+
+| Priorité | # | Idée | Requête | Indice | Vitesse (vues/j) | Saturation |
+|---|---|---|---|---|---|---|
+| P1 | 1 | Le monde redimensionné par la population | si la taille des pays dépendait de leur population | 118 560 | 156 000 | 48 % |
+| P1 | 2 | Antarctique | Antarctique taille | 92 932 | 141 000 | 68 % |
+| P1 | 3 | Suisse (public) | Suisse géographie | 85 455 | 94 000 | 18 % |
+| P2 | 4 | Belgique (public) | Belgique géographie | 73 733 | 110 600 | 67 % |
+| P2 | 5 | Quiz drapeaux | quiz drapeaux combien sur 20 | 54 269 | 83 000 | 69 % |
+| P2 | 6 | Série Combien de France | combien de France dans | 41 650 | 59 500 | 60 % |
+| P2 | 7 | Combien de France dans l'Iran ? | Iran taille réelle | 40 347 | 64 556 | 75 % |
+| P2 | 8 | Le monde redimensionné par la population (EN) | world map if countries were sized by population | 34 960 | 46 000 | 48 % |
+| P3 | 9 | Bizarrerie : la Russie coupée de la Russie | Kaliningrad | 34 438 | 38 000 | 19 % |
+| P3 | 10 | Combien de pays tiennent dans la France ? | combien de pays tiennent dans la France | 34 106 | 44 600 | 47 % |
+| P3 | 11 | Carte de Mercator / vraie taille | vraie taille des pays | 29 077 | 36 000 | 38 % |
+| P3 | 12 | Québec (public) | Québec géographie | 23 683 | 40 600 | 83 % |
+| P3 | 13 | Baarle (Belgique / Pays-Bas) | Baarle | 22 604 | 38 750 | 83 % |
+| P3 | 14 | Le pays le plus étrange | pays le plus étrange du monde | 19 833 | 34 000 | 83 % |
+| P3 | 15 | Russie | Russie taille | 15 000 | 21 000 | 56 % |
+| P3 | 16 | Quiz 5 pays | quiz pays du monde | 11 059 | 15 667 | 59 % |
+| P3 | 17 | Algérie (public) | Algérie plus grand pays d'Afrique | 9 891 | 13 000 | 48 % |
+| P3 | 18 | Groenland | Groenland taille | 8 970 | 13 800 | 70 % |
+| P3 | 19 | Lune contre Australie (EN) | Australia wider than the moon | 8 293 | 15 143 | 90 % |
+| P3 | 20 | Micronations / plus petit pays | plus petit pays du monde | 5 720 | 9 533 | 80 % |
+| P3 | 21 | Bizarrerie : l'île qui change de pays | île des Faisans | 2 723 | 3 857 | 59 % |
+| P3 | 22 | Le monde redimensionné par les budgets militaires (YouTube seulement) | dépenses militaires par pays carte | 2 125 | 3 500 | 79 % |
+| P3 | 23 | Lune contre Australie | Australie plus large que la Lune | 1 726 | 2 900 | 81 % |
+| P3 | 24 | Le monde redimensionné par les francophones | carte du monde nombre de francophones | 1 704 | 2 633 | 71 % |
+| P3 | 25 | Enclaves | enclave pays | 1 133 | 2 000 | 87 % |
+| P3 | 26 | Classement animé des géants | plus grands pays du monde | 1 000 | 1 636 | 78 % |
+| P3 | 27 | Bizarrerie : la ville coupée des États-Unis | Point Roberts | 695 | 1 200 | 84 % |
+| P3 | 28 | Pays non reconnus | pays qui n'existent pas | 675 | 1 200 | 88 % |
+| P3 | 29 | Îles isolées | île la plus isolée du monde | 317 | 529 | 80 % |
+<!-- classement-auto:fin -->
