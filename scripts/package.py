@@ -245,7 +245,8 @@ async function files(sec, kind, onp) {{
     const urls = (kind === 'ig' && !sec.dataset.igvid) ? JSON.parse(sec.dataset.imgs) : [sec.dataset.vid];
     const pr = Promise.all(urls.map(async (u, i) => {{
       const b = await grab(u, urls.length === 1 ? onp : null);
-      return new File([b], u.split('/').pop(), {{type: b.type || (u.endsWith('.mp4') ? 'video/mp4' : 'image/jpeg')}});
+      const nm = u.split('/').pop().split('?')[0];   // sans « ?v=… » : sinon Android ne reconnaît pas la vidéo et ne propose que « Copier »
+      return new File([b], nm, {{type: nm.endsWith('.mp4') ? 'video/mp4' : (b.type || 'image/jpeg')}});
     }}));
     pr.then(() => ready.add(key), () => cache.delete(key));
     cache.set(key, pr);
