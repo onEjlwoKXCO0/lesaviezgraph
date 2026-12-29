@@ -182,3 +182,8 @@ Pièges vus : fichier modifié mais serveur absent = mauvais fichier ou appli pa
 - `pip install --break-system-packages faster-whisper` ; modèle `small`, `device="cpu", compute_type="int8"` (≈ 1 min pour 30 s d'audio).
 - Piège : la version d'`av` installée refuse l'argument `metadata_errors` → ne pas passer un chemin de fichier : convertir en wav 16 kHz mono (ffmpeg), le lire avec soundfile (`dtype="float32"`) et passer le tableau à `transcribe`.
 - Contrôle : chaque phrase du texte doit apparaître dans l'ordre (la ponctuation et l'orthographe des noms propres de Whisper ne comptent pas).
+
+## Photo du globe en haute définition (29/12/2026)
+- Source : NASA Blue Marble Next Generation (domaine public, crédit « NASA Earth Observatory »), 21 600 × 10 800 px, https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/july/world.topo.bathy.200407.3x21600x10800.jpg (domaine autorisé par l'utilisateur dans claude.ai › Paramètres › Capacités).
+- Réduite à 8192 × 4096 (`moteur/textures/earth-bm-8k.jpg`, Pillow LANCZOS, qualité 92) ; `capture.py` utilise TEX=8192 par défaut ; `globe.html` charge ce fichier dès que TEX > 4096.
+- Piège : 16 384 px fait planter Chrome (mémoire : le globe crée plusieurs images de cette taille ; 7 Go disponibles). 2 rendus 8K en parallèle passent, 3 c'est la limite.

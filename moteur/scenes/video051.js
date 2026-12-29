@@ -10,20 +10,23 @@ document.getElementById('src').style.top = '300px';
 // temps de la voix (mix.py) : voir temps.json
 const T = { canada: 3.80, russie: 4.72, australie: 6.26, asie: 8.24, inde: 9.98, bangladesh: 12.78, barres: 13.88, plusgrand: 16.40, teaser: 17.78 }, DUR = 21.0;
 const REF = 175.7e6 / 148460; // densité du Bangladesh (hab./km²)
-const SPECIAL = { '124': { t0: -0.8, du: 3.4, col: '#8EC5EA' }, '643': { t0: 1.0, du: 3.7, col: '#8EC5EA' }, '036': { t0: 3.0, du: 3.3, col: '#8EC5EA' },
-  '356': { t0: 3.6, du: 3.0, col: '#FF8A3D' }, '050': { t0: 3.6, du: 3.0, col: '#FF4F1F' }, '156': { t0: 3.6, du: 3.0, col: '#F3D9A4' } };
+const SPECIAL = { '124': { t0: -0.8, du: 3.4, col: '#8EC5EA' }, '643': { t0: 3.3, du: 1.9, col: '#8EC5EA' }, '036': { t0: 3.0, du: 3.3, col: '#8EC5EA' },
+  '356': { t0: 7.0, du: 2.0, col: '#FF8A3D' }, '050': { t0: 7.0, du: 2.0, col: '#FF4F1F' }, '156': { t0: 7.0, du: 2.0, col: '#F3D9A4' } };
+// centres corrigés : la Russie traverse l'antiméridien (son centre calculé tombe dans le Pacifique)
+const CENTRE = { '643': [96, 62] };
 // pays : anneaux en coordonnées locales autour du centre de la masse principale
 const LIST = [];
-for (const c of G.COUNTRIES) { const d = POP[c.id]; if (!d) continue; const f = Math.min(1.15, Math.sqrt((d[0] / d[1]) / REF)); const Fr = frameAt(...c.centroid);
+for (const c of G.COUNTRIES) { const d = POP[c.id]; if (!d) continue; const f = Math.min(1.15, Math.sqrt((d[0] / d[1]) / REF)); const ctr = CENTRE[c.id] || c.centroid; const Fr = frameAt(...ctr);
   const rings = c.rings.filter((r) => r.length > 3).map((r) => r.map(([lo, la]) => local(Fr, lo, la)));
-  const sp = SPECIAL[c.id] || { t0: 1.4 + ((c.centroid[0] + 180) % 360) / 360 * 1.6, du: 2.6, col: '#EFE6D2' }; LIST.push({ id: c.id, c, f, Fr, rings, ...sp }); }
+  const asia = c.centroid[0] > 60 && c.centroid[0] < 150 && c.centroid[1] > -12 && c.centroid[1] < 50;
+  const sp = SPECIAL[c.id] || (asia ? { t0: 7.0, du: 2.2, col: '#EFE6D2' } : { t0: 1.4 + ((c.centroid[0] + 180) % 360) / 360 * 1.6, du: 2.6, col: '#EFE6D2' }); LIST.push({ id: c.id, c, ctr, f, Fr, rings, ...sp }); }
 const kOf = (o, t) => ease((t - o.t0) / o.du);
 function drawCountry(o, t, alpha = 1, glow = 0) { const k = kOf(o, t), sc = lerp(1, o.f, k); X.beginPath(); let any = false;
   for (const r of o.rings) { let pen = false; for (const [x, y] of r) { const [px, py, v] = proj(onSphere(o.Fr, x * sc, y * sc, 1.006)); if (!v) { pen = false; continue; } any = true; if (pen) X.lineTo(px, py); else { X.moveTo(px, py); pen = true; } } X.closePath(); }
-  if (!any) return; X.save(); X.globalAlpha = alpha; if (glow) { X.shadowColor = o.col; X.shadowBlur = 16 * glow; } X.fillStyle = o.col; X.fill(); X.shadowBlur = 0; X.lineWidth = 0.8; X.strokeStyle = 'rgba(20,24,30,.55)'; X.stroke(); X.restore(); }
+  if (!any) return; X.save(); X.globalAlpha = alpha; if (glow) { X.shadowColor = o.col; X.shadowBlur = 16 * glow; } X.fillStyle = (o.id === '356' || o.id === '050') && t < T.asie ? '#EFE6D2' : o.col; X.fill(); X.shadowBlur = 0; X.lineWidth = 0.8; X.strokeStyle = 'rgba(20,24,30,.55)'; X.stroke(); X.restore(); }
 const byIdL = Object.fromEntries(LIST.map((o) => [o.id, o]));
 // étiquette attachée à un pays (au centre de sa forme rétrécie)
-function tag(id, txt, t, a, col = 'rgba(12,14,20,.85)', fg = '#fff', big = false, popAt = null) { if (a <= 0) return; const o = byIdL[id]; const [x, y, v] = P(...o.c.centroid, 1.01); if (!v) return;
+function tag(id, txt, t, a, col = 'rgba(12,14,20,.85)', fg = '#fff', big = false, popAt = null) { if (a <= 0) return; const o = byIdL[id]; const [x, y, v] = P(...o.ctr, 1.01); if (!v) return;
   if (popAt !== null) { pill(X, x, y - 34, txt, col, fg, big ? 19 : 14, pop(t - popAt) || 1, a); return; }
   X.save(); X.globalAlpha = a; X.font = `900 ${big ? 17 : 13}px Archivo`; X.textAlign = 'center'; X.textBaseline = 'middle'; const w = X.measureText(txt).width + 18; X.translate(0, (1 - a) * 10); X.fillStyle = col; X.beginPath(); X.roundRect(x - w / 2, y - 46, w, 26, 9); X.fill(); X.fillStyle = fg; X.fillText(txt, x, y - 33); X.restore(); }
 // comparaison du bas : surface (Bangladesh < Tunisie), puis habitants (Bangladesh > Russie) ; les barres montent pendant la phrase
@@ -37,14 +40,15 @@ function compare(t) { const a = win(t, T.barres - 0.2, T.teaser + 0.4, 0.35, 0.5
 
 // ── caméra : Canada → Russie (par l'Arctique) → Australie → Asie du Sud → recul ──
 const unwrap = (() => { let p = null; return (l) => { if (p !== null) { while (l - p > 180) l -= 360; while (l - p < -180) l += 360; } p = l; return l; }; })();
-const CA = face(unwrap(-98), 56), RU = face(unwrap(92), 60), AU = face(unwrap(134), -24), SA = face(unwrap(84), 22), BD = face(unwrap(90), 24), AS = face(unwrap(92), 40), END = face(unwrap(40), 20);
+const CA = face(unwrap(-98), 56), RU = face(unwrap(96), 74), AU = face(unwrap(134), -24), SA = face(unwrap(84), 22), BD = face(unwrap(90), 24), AS = face(unwrap(92), 40), END = face(unwrap(40), 20);
 const cam = makeCam([
-  { t: 0, ...CA, d: 2.55, p: 0.14, y: -0.18 }, { t: 3.8, s: CA.s + 0.1, ti: CA.ti, d: 2.35, p: 0.2, y: -0.05 },
-  { t: 4.9, ...RU, d: 2.7, p: 0.18, y: 0.05 }, { t: 5.6, s: RU.s - 0.05, ti: RU.ti, d: 2.65, p: 0.2, y: 0.08 },
-  { t: 6.4, ...AU, d: 2.45, p: 0.2, y: 0.1 }, { t: 7.3, s: AU.s - 0.04, ti: AU.ti, d: 2.4, p: 0.22, y: 0.12 },
-  { t: 8.5, ...SA, d: 2.25, p: 0.24, y: 0.08 }, { t: 11.6, s: SA.s - 0.06, ti: SA.ti, d: 2.1, p: 0.28, y: 0.02 },
-  { t: 13.0, ...BD, d: 1.85, p: 0.32, y: -0.04 }, { t: 15.4, s: BD.s - 0.03, ti: BD.ti, d: 1.9, p: 0.3, y: -0.08 },
-  { t: 16.6, ...AS, d: 2.6, p: 0.18, y: -0.1 }, { t: DUR, ...END, d: 3.0, p: 0.1, y: 0.05 },
+  { t: 0, ...CA, d: 3.3, p: 0.1, y: -0.6 }, { t: 3.8, s: CA.s + 0.15, ti: CA.ti, d: 2.2, p: 0.3, y: 0.1 },
+  { t: 4.9, ...RU, d: 2.4, p: 0.2, y: 0.05 }, { t: 5.6, s: RU.s - 0.08, ti: RU.ti, d: 2.3, p: 0.24, y: 0.25 },
+  { t: 6.4, ...AU, d: 2.15, p: 0.22, y: -0.2 }, { t: 7.3, s: AU.s - 0.06, ti: AU.ti, d: 2.05, p: 0.26, y: 0.2 },
+  { t: 8.5, ...SA, d: 2.0, p: 0.3, y: -0.3 }, { t: 10.0, s: SA.s + 0.08, ti: SA.ti + 0.02, d: 1.75, p: 0.4, y: 0.25 },
+  { t: 11.6, s: SA.s - 0.08, ti: SA.ti, d: 1.95, p: 0.26, y: -0.3 },
+  { t: 13.0, ...BD, d: 1.6, p: 0.38, y: 0.1 }, { t: 15.4, s: BD.s - 0.06, ti: BD.ti, d: 1.75, p: 0.3, y: -0.35 },
+  { t: 16.6, ...AS, d: 2.3, p: 0.2, y: 0.2 }, { t: DUR, ...END, d: 2.6, p: 0.12, y: -0.2 },
 ]);
 
 function drawFx(t) {

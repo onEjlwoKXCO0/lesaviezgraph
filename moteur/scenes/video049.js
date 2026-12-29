@@ -22,10 +22,11 @@ const unwrap = (() => { let prev = null; return (lon) => { if (prev !== null) { 
 const L = Q.map((q) => unwrap(q.at[0]));
 const F = Q.map((q, i) => face(L[i], q.at[1]));
 const K = [];
-Q.forEach((q, i) => { const f = F[i], t0 = i === 0 ? 0 : [0, 6.0, 14.2, 20.9, 27.7][i];
-  K.push({ t: t0, s: f.s - 0.05, ti: f.ti - 0.02, d: 2.05, p: 0.18, y: -0.12 });
-  K.push({ t: ANS[i], s: f.s - 0.01, ti: f.ti, d: 1.78, p: 0.26, y: 0.0 });
-  const tEnd = [3.6, 11.2, 18.1, 25.2, 33.6][i]; K.push({ t: tEnd, s: f.s + 0.015, ti: f.ti + 0.01, d: 1.84, p: 0.3, y: 0.08 }); });
+// chaque question : arrivée large et en biais, plongée pendant le compte à rebours, la caméra continue de tourner autour du pays après la réponse
+Q.forEach((q, i) => { const f = F[i], t0 = i === 0 ? 0 : [0, 6.0, 14.2, 20.9, 27.7][i], sg = i % 2 ? -1 : 1;
+  K.push({ t: t0, s: f.s - 0.14 * sg, ti: f.ti - 0.04, d: i === 0 ? 3.3 : 2.4, p: 0.1, y: -0.8 * sg });
+  K.push({ t: ANS[i], s: f.s - 0.01 * sg, ti: f.ti, d: 1.62, p: 0.3, y: 0.0 });
+  const tEnd = [3.6, 11.2, 18.1, 25.2, 33.6][i]; K.push({ t: tEnd, s: f.s + 0.1 * sg, ti: f.ti + 0.03, d: 1.9, p: 0.4, y: 0.75 * sg }); });
 const SP = face(unwrap(-60), -78);
 K.push({ t: 36.2, s: F[4].s + 0.05, ti: F[4].ti, d: 2.7, p: 0.15, y: 0.1 });
 K.push({ t: 40.6, s: SP.s, ti: SP.ti, d: 2.35, p: 0.25, y: 0.2 });

@@ -28,7 +28,7 @@ let tot = 0;
 for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { if (px[(y * N + x) * 4] < 128) continue; const dx = x - N / 2, dy = y - N / 2, r = Math.hypot(dx, dy) / K; if (r < 0.01) continue; const c = r * D, w = Math.sin(c) / c;
   const th = (Math.atan2(dx, dy) / D + 360) % 360; const b = Math.floor(th * 4) % NB; bins[b] += w; bx[b] += w * dx; by[b] += w * dy; tot += w; }
 const pxKm = (1 / K) * 111.2; const measured = tot * pxKm * pxKm; // contrôle : surface mesurée de la carte
-const TH0 = 40; // début du 1er secteur (degrés de longitude)
+const TH0 = 317; // début du 1er secteur (degrés de longitude)
 let acc = 0, b0 = Math.round(TH0 * 4) % NB; const SECT = [];
 for (const p of [...C, { n: 'reste', km2: TOT - C.reduce((s, q) => s + q.km2, 0) }]) { const target = (p.km2 / TOT) * tot; let s = 0, sx = 0, sy = 0, b = b0, n = 0; while (s < target && n < NB) { s += bins[b]; sx += bx[b]; sy += by[b]; b = (b + 1) % NB; n++; }
   const r = Math.hypot(sx, sy) / s / K; const lon = Math.atan2(sx, sy) / D; SECT.push({ lon0: b0 / 4, lon1: b / 4, centre: [lon, -90 + r] }); b0 = b; }
@@ -50,20 +50,23 @@ function flagShape(i, at, sc, a) { if (a <= 0) return; const F = frameAt(...at),
   X.save(); X.globalAlpha = a; X.beginPath(); xy.forEach(([x, y], k) => (k ? X.lineTo(x, y) : X.moveTo(x, y))); X.closePath(); X.save(); X.clip(); const im = FLI[C[i].c], w = x1 - x0, h = y1 - y0, r = im.width / im.height; let W = w, H = w / r; if (H < h) { H = h; W = h * r; }
   X.drawImage(im, (x0 + x1) / 2 - W / 2, (y0 + y1) / 2 - H / 2, W, H); X.restore(); X.strokeStyle = '#fff'; X.lineWidth = 1.4; X.stroke(); X.restore(); }
 function drop(i, t) { const p = C[i], s = SECT[i]; const u = (t - (p.land - p.fall)) / p.fall; if (u < 0) return; const k = easeOut(u);
-  const out = (1 - k) * 9; const at = [s.centre[0], s.centre[1] + out]; const melt = clamp((t - p.land - 0.35) / 0.6);
-  flagShape(i, at, 1 + 0.3 * (1 - k), clamp(u * 2.2 + (i === 0 ? 0.75 : 0)) * (1 - 0.9 * melt));
+  const out = (1 - k) * 26; const at = [s.centre[0], s.centre[1] + out]; const melt = clamp((t - p.land - 0.35) / 0.6);
+  flagShape(i, at, 1 + 1.1 * (1 - k), clamp(u * 2.2 + (i === 0 ? 0.75 : 0)) * (1 - 0.9 * melt));
   sectorFill(i, melt, 1 - melt); if (t > p.land) ringAt(X, s.centre, (t - p.land) / 0.9, '#FFFFFF', 60, 3); }
 
 // ── caméra : vue sous le pôle Sud, orbite continue (la Terre tourne sous nous), plongée puis recul pour le teaser ──
 const S0 = face(25, -88).s, TI = -88 * D * 0.9;
 const cam = makeCam([
-  { t: 0, s: S0, ti: TI, d: 3.15, p: 0.08, y: -0.25 },
-  { t: 1.4, s: S0 + 0.10, ti: TI, d: 2.9, p: 0.12, y: -0.15 },
-  { t: 6.2, s: S0 + 0.42, ti: TI + 0.02, d: 2.7, p: 0.2, y: 0.05 },
-  { t: 12.3, s: S0 + 0.80, ti: TI + 0.03, d: 2.76, p: 0.18, y: 0.15 },
-  { t: 15.6, s: S0 + 1.00, ti: TI + 0.02, d: 2.6, p: 0.24, y: 0.22 },
-  { t: 17.2, s: S0 + 1.10, ti: TI + 0.01, d: 2.68, p: 0.2, y: 0.25 },
-  { t: DUR, s: S0 + 1.55, ti: -40 * D * 0.9, d: 3.3, p: 0.1, y: 0.12 },
+  { t: 0, s: S0, ti: TI, d: 3.6, p: 0.05, y: -0.55 },
+  { t: 1.5, s: S0 + 1.1, ti: TI, d: 2.35, p: 0.12, y: -0.2 },
+  { t: 3.4, s: S0 + 2.2, ti: TI + 0.04, d: 2.1, p: 0.42, y: 0.15 },
+  { t: 6.2, s: S0 + 3.7, ti: TI + 0.01, d: 2.3, p: 0.08, y: 0.35 },
+  { t: 8.4, s: S0 + 4.9, ti: TI + 0.05, d: 2.05, p: 0.44, y: 0.1 },
+  { t: 11.0, s: S0 + 6.3, ti: TI + 0.01, d: 2.25, p: 0.1, y: -0.2 },
+  { t: 12.3, s: S0 + 6.9, ti: TI + 0.03, d: 2.18, p: 0.24, y: -0.25 },
+  { t: 15.6, s: S0 + 8.4, ti: TI + 0.04, d: 2.02, p: 0.38, y: 0.1 },
+  { t: 17.2, s: S0 + 9.1, ti: TI + 0.01, d: 2.2, p: 0.18, y: 0.25 },
+  { t: DUR, s: S0 + 12.0, ti: -40 * D * 0.9, d: 2.75, p: 0.1, y: 0.12 },
 ]);
 
 // jauge du bas : la surface de l'Antarctique se remplit pays après pays
