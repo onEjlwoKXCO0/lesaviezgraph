@@ -13,6 +13,8 @@
 5. Vérifier à la main ce que le script ne voit pas : **l'accroche décrit exactement ce qu'on voit à l'image 0 et se comprend sans contexte par un inconnu (96 % de nos vues YouTube viennent de non-abonnés) ; pas de référence à un commentaire ou à une vidéo précédente dans la 1re phrase** (raté du 28/12 : « On m'a demandé plus dur », « traverser une maison » sans maison à l'écran) ; chaque chiffre a 2 sources ; la chute la plus forte est en dernier ; une notion inconnue hors de France est expliquée en 3-4 mots ; consignes de ton et de prononciation.
 6. Envoyer le texte complet + le tableau du contrôle.
 
+**B8. Première récompense visuelle avant 1,5 s** (exigence du 29/12/2026, courbes de rétention) : le 1er drapeau qui se pose, la 1re réponse ou la 1re déformation doit tomber avant 1,5 s, pendant la question, et 3 récompenses avant ~4 s. Preuve : 043 a perdu 42 % avant 3 s et a chuté jusqu'au 1er drapeau (≈ 5 s), puis est resté stable (36 % à 6 s, 21 % à 29 s) ; le quiz 3 a perdu 59 % avant 3 s, sa 1re réponse arrivait à 6,6 s. Dans le texte, écrire pour chaque vidéo « 1re récompense à ≈ X s ».
+
 ## C. Avant d'envoyer une vidéo
 7. Le sujet est à l'écran dès 0 s et l'action démarre tout de suite (pas d'introduction parlée sans image qui bouge : leçon de la courbe de 043, 28/12).
 8. Rythme mesuré (`geo-proto/mesure_rythme.py`) : indice 0-3 s ≥ 5, changements ≥ 12 / 10 s, plan fixe ≤ 1,5 s.
