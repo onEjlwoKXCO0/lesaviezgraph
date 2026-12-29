@@ -26,3 +26,9 @@ Biais : la recherche YouTube montre surtout des vidéos récentes ou populaires 
 | Plus grands pays du monde (top 10) | « The 10 largest countries in the world » : 3,4 M en 1 an ; « Les 10 pays les plus grands au monde » : 90 000 | idée de classement animé |
 | Russie : 11 fuseaux horaires | shorts récents à 300-1 300 vues | saturé, éviter |
 | Ukraine, Israël | la recherche ne renvoie que de l'actualité de guerre (chaînes d'info) ; aucune demande « géographie » visible | **non** : sujet politique et de guerre, commentaires polarisés, et Meta a limité par défaut la recommandation du contenu politique en 2024 (réintroduit progressivement en 2025) |
+
+## Série « Le monde redimensionné » (idée de l'utilisateur du 29/12/2026)
+Taille de chaque pays = une donnée au lieu de sa superficie (cartogramme). Les pays enflent ou fondent sur le globe, sur place.
+- Preuve de demande : la carte du monde redimensionnée par la population a été reprise par NPR, le World Economic Forum et Our World in Data (cartogramme de Max Roser, 2018). Vues en Shorts : à mesurer avec l'indice avant production.
+- Épisode 1 : population (Canada et Russie fondent, Inde, Chine et Nigeria enflent). Épisode 2 : nombre de francophones (fierté, Afrique). Autres pistes à vérifier : Coupes du monde gagnées, prix Nobel, café bu par habitant.
+- Exclu : armes et dépenses militaires (sujet de guerre, règle §0).
