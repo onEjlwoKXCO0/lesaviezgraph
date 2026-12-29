@@ -17,7 +17,7 @@
 
 ## C. Avant d'envoyer une vidéo
 7. Le sujet est à l'écran dès 0 s et l'action démarre tout de suite (pas d'introduction parlée sans image qui bouge : leçon de la courbe de 043, 28/12).
-8. Rythme mesuré (`geo-proto/mesure_rythme.py`) : indice 0-3 s ≥ 5, changements ≥ 12 / 10 s, plan fixe ≤ 1,5 s.
+8. Rythme mesuré (`moteur/mesure_rythme.py`) : indice 0-3 s ≥ 5, changements ≥ 12 / 10 s, plan fixe ≤ 1,5 s. **Mais le rythme vient du mouvement (caméra, pays qui bougent, jauges, déformations), pas des pastilles : 1 seule pastille qui rebondit par phrase, sur le mot clé** (retour du 29/12 sur 047-048). Vidéo regardée en vitesse réelle : un passage qui clignote est corrigé même si le chiffre baisse.
 9. Retranscription de la voix montée : aucun mot coupé ni manquant.
 10. Effets sonores +6 dB (pops ≈ -8 à -10 dB, tics ≈ -11 dB) car l'utilisateur ajoute une musique ; limiteur, voix à -16 LUFS.
 11. Pas de récapitulatif après la chute finale ; teaser tout de suite.
