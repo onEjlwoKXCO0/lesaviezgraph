@@ -1,0 +1,584 @@
+{
+ "whoosh-fast-hard": {
+  "sync": 0.092,
+  "dur": 0.2515,
+  "cat": "whooshes",
+  "name": "Whoosh, fast and hard"
+ },
+ "whoosh-fast-medium": {
+  "sync": 0.096,
+  "dur": 0.2515,
+  "cat": "whooshes",
+  "name": "Whoosh, fast and medium"
+ },
+ "whoosh-fast-soft": {
+  "sync": 0.099,
+  "dur": 0.25,
+  "cat": "whooshes",
+  "name": "Whoosh, fast and soft"
+ },
+ "whoosh-medium-hard": {
+  "sync": 0.201,
+  "dur": 0.55,
+  "cat": "whooshes",
+  "name": "Whoosh, medium and hard"
+ },
+ "whoosh-medium-medium": {
+  "sync": 0.209,
+  "dur": 0.5165,
+  "cat": "whooshes",
+  "name": "Whoosh, medium and medium"
+ },
+ "whoosh-medium-soft": {
+  "sync": 0.229,
+  "dur": 0.5425,
+  "cat": "whooshes",
+  "name": "Whoosh, medium and soft"
+ },
+ "whoosh-slow-hard": {
+  "sync": 0.403,
+  "dur": 1.016,
+  "cat": "whooshes",
+  "name": "Whoosh, slow and hard"
+ },
+ "whoosh-slow-medium": {
+  "sync": 0.438,
+  "dur": 1.0018,
+  "cat": "whooshes",
+  "name": "Whoosh, slow and medium"
+ },
+ "whoosh-slow-soft": {
+  "sync": 0.452,
+  "dur": 1.0485,
+  "cat": "whooshes",
+  "name": "Whoosh, slow and soft"
+ },
+ "swipe-fast-firm": {
+  "sync": 0,
+  "dur": 0.1985,
+  "cat": "swipes",
+  "name": "Swipe, fast and firm"
+ },
+ "swipe-fast-soft": {
+  "sync": 0,
+  "dur": 0.206,
+  "cat": "swipes",
+  "name": "Swipe, fast and soft"
+ },
+ "swipe-medium-firm": {
+  "sync": 0,
+  "dur": 0.2785,
+  "cat": "swipes",
+  "name": "Swipe, medium and firm"
+ },
+ "swipe-medium-soft": {
+  "sync": 0,
+  "dur": 0.293,
+  "cat": "swipes",
+  "name": "Swipe, medium and soft"
+ },
+ "swipe-slow-firm": {
+  "sync": 0,
+  "dur": 0.414,
+  "cat": "swipes",
+  "name": "Swipe, slow and firm"
+ },
+ "swipe-slow-soft": {
+  "sync": 0,
+  "dur": 0.4305,
+  "cat": "swipes",
+  "name": "Swipe, slow and soft"
+ },
+ "faller-1s-soft": {
+  "sync": 0.01,
+  "dur": 0.8609,
+  "cat": "risers-and-fallers",
+  "name": "Faller, 1 s, soft"
+ },
+ "faller-1s-strong": {
+  "sync": 0.015,
+  "dur": 0.88,
+  "cat": "risers-and-fallers",
+  "name": "Faller, 1 s, strong"
+ },
+ "faller-2s-soft": {
+  "sync": 0.011,
+  "dur": 1.8294,
+  "cat": "risers-and-fallers",
+  "name": "Faller, 2 s, soft"
+ },
+ "faller-2s-strong": {
+  "sync": 0.034,
+  "dur": 1.8792,
+  "cat": "risers-and-fallers",
+  "name": "Faller, 2 s, strong"
+ },
+ "faller-4s-soft": {
+  "sync": 0.07,
+  "dur": 3.8572,
+  "cat": "risers-and-fallers",
+  "name": "Faller, 4 s, soft"
+ },
+ "faller-4s-strong": {
+  "sync": 0.01,
+  "dur": 3.8662,
+  "cat": "risers-and-fallers",
+  "name": "Faller, 4 s, strong"
+ },
+ "riser-1s-soft": {
+  "sync": 0.982,
+  "dur": 1.19,
+  "cat": "risers-and-fallers",
+  "name": "Riser, 1 s, soft"
+ },
+ "riser-1s-strong": {
+  "sync": 0.984,
+  "dur": 1.2155,
+  "cat": "risers-and-fallers",
+  "name": "Riser, 1 s, strong"
+ },
+ "riser-2s-soft": {
+  "sync": 1.994,
+  "dur": 2.1885,
+  "cat": "risers-and-fallers",
+  "name": "Riser, 2 s, soft"
+ },
+ "riser-2s-strong": {
+  "sync": 1.978,
+  "dur": 2.1945,
+  "cat": "risers-and-fallers",
+  "name": "Riser, 2 s, strong"
+ },
+ "riser-4s-soft": {
+  "sync": 3.945,
+  "dur": 4.1835,
+  "cat": "risers-and-fallers",
+  "name": "Riser, 4 s, soft"
+ },
+ "riser-4s-strong": {
+  "sync": 3.977,
+  "dur": 4.191,
+  "cat": "risers-and-fallers",
+  "name": "Riser, 4 s, strong"
+ },
+ "impact-deep-firm": {
+  "sync": 0.01,
+  "dur": 1.1331,
+  "cat": "impacts",
+  "name": "Impact, deep, on a firm surface"
+ },
+ "impact-deep-hard": {
+  "sync": 0.01,
+  "dur": 1.1809,
+  "cat": "impacts",
+  "name": "Impact, deep, on a hard surface"
+ },
+ "impact-deep-soft": {
+  "sync": 0.045,
+  "dur": 1.2634,
+  "cat": "impacts",
+  "name": "Impact, deep, on a soft surface"
+ },
+ "impact-heavy-firm": {
+  "sync": 0.011,
+  "dur": 0.2882,
+  "cat": "impacts",
+  "name": "Impact, heavy, on a firm surface"
+ },
+ "impact-heavy-hard": {
+  "sync": 0.01,
+  "dur": 0.282,
+  "cat": "impacts",
+  "name": "Impact, heavy, on a hard surface"
+ },
+ "impact-heavy-soft": {
+  "sync": 0.018,
+  "dur": 0.3034,
+  "cat": "impacts",
+  "name": "Impact, heavy, on a soft surface"
+ },
+ "impact-light-firm": {
+  "sync": 0.011,
+  "dur": 0.0985,
+  "cat": "impacts",
+  "name": "Impact, light, on a firm surface"
+ },
+ "impact-light-hard": {
+  "sync": 0.01,
+  "dur": 0.0865,
+  "cat": "impacts",
+  "name": "Impact, light, on a hard surface"
+ },
+ "impact-light-soft": {
+  "sync": 0.012,
+  "dur": 0.1655,
+  "cat": "impacts",
+  "name": "Impact, light, on a soft surface"
+ },
+ "impact-medium-firm": {
+  "sync": 0.012,
+  "dur": 0.1724,
+  "cat": "impacts",
+  "name": "Impact, medium, on a firm surface"
+ },
+ "impact-medium-hard": {
+  "sync": 0.01,
+  "dur": 0.1551,
+  "cat": "impacts",
+  "name": "Impact, medium, on a hard surface"
+ },
+ "impact-medium-soft": {
+  "sync": 0.013,
+  "dur": 0.2026,
+  "cat": "impacts",
+  "name": "Impact, medium, on a soft surface"
+ },
+ "pop-large-bubble": {
+  "sync": 0.011,
+  "dur": 0.208,
+  "cat": "pops",
+  "name": "Bubble pop, large"
+ },
+ "pop-large-in": {
+  "sync": 0.011,
+  "dur": 0.1115,
+  "cat": "pops",
+  "name": "Pop in, large"
+ },
+ "pop-large-out": {
+  "sync": 0.012,
+  "dur": 0.1095,
+  "cat": "pops",
+  "name": "Pop out, large"
+ },
+ "pop-medium-bubble": {
+  "sync": 0.011,
+  "dur": 0.126,
+  "cat": "pops",
+  "name": "Bubble pop, medium"
+ },
+ "pop-medium-in": {
+  "sync": 0.011,
+  "dur": 0.06,
+  "cat": "pops",
+  "name": "Pop in, medium"
+ },
+ "pop-medium-out": {
+  "sync": 0.012,
+  "dur": 0.0685,
+  "cat": "pops",
+  "name": "Pop out, medium"
+ },
+ "pop-small-bubble": {
+  "sync": 0.01,
+  "dur": 0.0805,
+  "cat": "pops",
+  "name": "Bubble pop, small"
+ },
+ "pop-small-in": {
+  "sync": 0.01,
+  "dur": 0.0395,
+  "cat": "pops",
+  "name": "Pop in, small"
+ },
+ "pop-small-out": {
+  "sync": 0.011,
+  "dur": 0.0505,
+  "cat": "pops",
+  "name": "Pop out, small"
+ },
+ "appear-burst": {
+  "sync": 0.01,
+  "dur": 0.9867,
+  "cat": "appear-and-vanish",
+  "name": "Burst"
+ },
+ "appear-dissolve": {
+  "sync": 0,
+  "dur": 1.1428,
+  "cat": "appear-and-vanish",
+  "name": "Dissolve"
+ },
+ "appear-flip-quick": {
+  "sync": 0.155,
+  "dur": 0.178,
+  "cat": "appear-and-vanish",
+  "name": "Flip, quick"
+ },
+ "appear-flip-slow": {
+  "sync": 0.407,
+  "dur": 0.437,
+  "cat": "appear-and-vanish",
+  "name": "Flip, slow"
+ },
+ "appear-materialise": {
+  "sync": 0.026,
+  "dur": 1.209,
+  "cat": "appear-and-vanish",
+  "name": "Materialise"
+ },
+ "appear-poof": {
+  "sync": 0.026,
+  "dur": 0.6195,
+  "cat": "appear-and-vanish",
+  "name": "Poof"
+ },
+ "writing-chalk-draw": {
+  "sync": 0,
+  "dur": 1.008,
+  "cat": "writing-and-drawing",
+  "name": "Chalk drawing"
+ },
+ "writing-chalk-tick": {
+  "sync": 0.165,
+  "dur": 0.238,
+  "cat": "writing-and-drawing",
+  "name": "Chalk tick"
+ },
+ "writing-chalk-write": {
+  "sync": 0,
+  "dur": 1.372,
+  "cat": "writing-and-drawing",
+  "name": "Chalk writing"
+ },
+ "writing-eraser": {
+  "sync": 0,
+  "dur": 0.764,
+  "cat": "writing-and-drawing",
+  "name": "Eraser"
+ },
+ "writing-highlighter": {
+  "sync": 0,
+  "dur": 0.3805,
+  "cat": "writing-and-drawing",
+  "name": "Highlighter"
+ },
+ "writing-marker-draw": {
+  "sync": 0,
+  "dur": 1.063,
+  "cat": "writing-and-drawing",
+  "name": "Whiteboard marker drawing"
+ },
+ "writing-marker-tick": {
+  "sync": 0.15,
+  "dur": 0.2425,
+  "cat": "writing-and-drawing",
+  "name": "Whiteboard marker tick"
+ },
+ "writing-marker-write": {
+  "sync": 0,
+  "dur": 1.3405,
+  "cat": "writing-and-drawing",
+  "name": "Whiteboard marker writing"
+ },
+ "writing-pen-draw": {
+  "sync": 0,
+  "dur": 1.2685,
+  "cat": "writing-and-drawing",
+  "name": "Pen drawing"
+ },
+ "writing-pen-tick": {
+  "sync": 0.155,
+  "dur": 0.242,
+  "cat": "writing-and-drawing",
+  "name": "Pen tick"
+ },
+ "writing-pen-write": {
+  "sync": 0,
+  "dur": 1.328,
+  "cat": "writing-and-drawing",
+  "name": "Pen writing"
+ },
+ "writing-pencil-draw": {
+  "sync": 0,
+  "dur": 1.4475,
+  "cat": "writing-and-drawing",
+  "name": "Pencil drawing"
+ },
+ "writing-pencil-tick": {
+  "sync": 0.157,
+  "dur": 0.2415,
+  "cat": "writing-and-drawing",
+  "name": "Pencil tick"
+ },
+ "writing-pencil-write": {
+  "sync": 0,
+  "dur": 1.1905,
+  "cat": "writing-and-drawing",
+  "name": "Pencil writing"
+ },
+ "writing-scribble": {
+  "sync": 0,
+  "dur": 0.9965,
+  "cat": "writing-and-drawing",
+  "name": "Scribble"
+ },
+ "writing-wipe": {
+  "sync": 0.001,
+  "dur": 0.736,
+  "cat": "writing-and-drawing",
+  "name": "Whiteboard wipe"
+ },
+ "shimmer-long-bright": {
+  "sync": 0.01,
+  "dur": 2.0678,
+  "cat": "shimmers",
+  "name": "Shimmer, long, bright"
+ },
+ "shimmer-long-soft": {
+  "sync": 0.01,
+  "dur": 1.9166,
+  "cat": "shimmers",
+  "name": "Shimmer, long, soft"
+ },
+ "shimmer-long-sparkle": {
+  "sync": 0.01,
+  "dur": 1.8495,
+  "cat": "shimmers",
+  "name": "Shimmer, long, sparkle"
+ },
+ "shimmer-medium-bright": {
+  "sync": 0.011,
+  "dur": 1.1037,
+  "cat": "shimmers",
+  "name": "Shimmer, medium, bright"
+ },
+ "shimmer-medium-soft": {
+  "sync": 0.011,
+  "dur": 1.1251,
+  "cat": "shimmers",
+  "name": "Shimmer, medium, soft"
+ },
+ "shimmer-medium-sparkle": {
+  "sync": 0.011,
+  "dur": 1.0976,
+  "cat": "shimmers",
+  "name": "Shimmer, medium, sparkle"
+ },
+ "shimmer-short-bright": {
+  "sync": 0.013,
+  "dur": 0.5054,
+  "cat": "shimmers",
+  "name": "Shimmer, short, bright"
+ },
+ "shimmer-short-soft": {
+  "sync": 0.012,
+  "dur": 0.4725,
+  "cat": "shimmers",
+  "name": "Shimmer, short, soft"
+ },
+ "shimmer-short-sparkle": {
+  "sync": 0.012,
+  "dur": 0.5282,
+  "cat": "shimmers",
+  "name": "Shimmer, short, sparkle"
+ },
+ "time-alarm": {
+  "sync": 0,
+  "dur": 2.314,
+  "cat": "time",
+  "name": "Alarm clock"
+ },
+ "time-clock": {
+  "sync": 0,
+  "dur": 3.0365,
+  "cat": "time",
+  "name": "Clock ticking"
+ },
+ "time-clock-fast": {
+  "sync": 0,
+  "dur": 2.534,
+  "cat": "time",
+  "name": "Fast ticking"
+ },
+ "time-countdown": {
+  "sync": 0,
+  "dur": 3.6035,
+  "cat": "time",
+  "name": "3-2-1 countdown"
+ },
+ "time-stopwatch": {
+  "sync": 0,
+  "dur": 1.628,
+  "cat": "time",
+  "name": "Stopwatch"
+ },
+ "time-timer": {
+  "sync": 0.139,
+  "dur": 1.102,
+  "cat": "time",
+  "name": "Timer done"
+ },
+ "data-bar-grow": {
+  "sync": 0.328,
+  "dur": 0.35,
+  "cat": "data",
+  "name": "Bar growing"
+ },
+ "data-chart-reveal": {
+  "sync": 0.007,
+  "dur": 0.8325,
+  "cat": "data",
+  "name": "Chart reveal"
+ },
+ "data-countup-long": {
+  "sync": 0,
+  "dur": 2.219,
+  "cat": "data",
+  "name": "Count-up, long"
+ },
+ "data-countup-medium": {
+  "sync": 0,
+  "dur": 1.2215,
+  "cat": "data",
+  "name": "Count-up, medium"
+ },
+ "data-countup-short": {
+  "sync": 0,
+  "dur": 0.621,
+  "cat": "data",
+  "name": "Count-up, short"
+ },
+ "data-decrease-long": {
+  "sync": 0,
+  "dur": 2.221,
+  "cat": "data",
+  "name": "Count-down, long"
+ },
+ "data-decrease-medium": {
+  "sync": 0,
+  "dur": 1.221,
+  "cat": "data",
+  "name": "Count-down, medium"
+ },
+ "data-decrease-short": {
+  "sync": 0,
+  "dur": 0.6195,
+  "cat": "data",
+  "name": "Count-down, short"
+ },
+ "data-number-land": {
+  "sync": 0.011,
+  "dur": 0.233,
+  "cat": "data",
+  "name": "Number landing"
+ },
+ "data-progress-long": {
+  "sync": 0.008,
+  "dur": 1.9755,
+  "cat": "data",
+  "name": "Progress fill, long"
+ },
+ "data-progress-short": {
+  "sync": 0.007,
+  "dur": 0.992,
+  "cat": "data",
+  "name": "Progress fill, short"
+ },
+ "data-tick": {
+  "sync": 0.008,
+  "dur": 0.018,
+  "cat": "data",
+  "name": "Count tick"
+ }
+}

@@ -169,3 +169,10 @@ Pièges vus : fichier modifié mais serveur absent = mauvais fichier ou appli pa
 - Pièges rencontrés et solutions
 - Licence / mention obligatoire
 ```
+
+## Moteur de globe (reconstruit le 29/12/2026)
+- Tout est dans `moteur/` (voir `moteur/README.md`) : `npm ci` dans `moteur/`, puis `python moteur/capture.py <scène> stills:… | video:DUREE <dossier>`.
+- Piège 1 : Chrome sans écran tente de joindre accounts.google.com (refusé) → options `--no-first-run --disable-sync --disable-background-networking` dans `capture.py`.
+- Piège 2 : avec le bloom, le reflet du soleil sur l'océan fait une tache blanche floue → reflet ramené à 0,02 dans `globe.html` ; nuages peints masqués en mode capture.
+- Piège 3 : huggingface.co est refusé → pas de modèle Whisper pour l'instant (retranscription à faire autrement).
+- Vérification faite : la scène Mercator rendue par le nouveau moteur donne la même image que la vidéo 034 publiée ; `mesure_rythme.py` retrouve les mesures d'origine de 043 à 048 (écart ≤ 0,6).

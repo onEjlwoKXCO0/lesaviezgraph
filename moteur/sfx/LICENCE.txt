@@ -1,0 +1,1 @@
+Sons : SFX Kit by Wyzowl (CC0), via sfx-brain-kit 1.0.1 (npm). Fichiers convertis en mono 48 kHz. sfx.json : sync = décalage du point d'impact (placer le son à t − sync).
