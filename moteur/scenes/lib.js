@@ -77,15 +77,19 @@ export const P = (lon, lat, r = 1.006) => proj(toVec(lat, lon, r));
 export function frameAt(lon, lat) { const C = toVec(lat, lon, 1).normalize(); const E = new THREE.Vector3(0, 1, 0).cross(C).normalize(); const Nn = C.clone().cross(E).normalize(); return { C, E, Nn }; }
 export function onSphere(F, x, y, r = 1.007) { const rr = Math.hypot(x, y) || 1e-9; return F.C.clone().multiplyScalar(Math.cos(rr)).add(F.E.clone().multiplyScalar(x / rr * Math.sin(rr))).add(F.Nn.clone().multiplyScalar(y / rr * Math.sin(rr))).normalize().multiplyScalar(r); }
 export function local(F, lon, lat) { const v = toVec(lat, lon, 1).normalize(); const c = clamp(v.dot(F.C), -1, 1); const ang = Math.acos(c); const e = v.dot(F.E), n = v.dot(F.Nn); const h = Math.hypot(e, n) || 1e-9; return [e / h * ang, n / h * ang]; }
+// ajoute des points sur les longs côtés droits (49e parallèle, 141e méridien…) : sinon le trait coupe le globe en ligne droite (bande noire, 29/12)
+export function densify() { if (G.__dense || !byId.size) return; G.__dense = true; const STEP = 0.75;
+  for (const c of byId.values()) c.rings = c.rings.map((r) => { const o = []; for (let i = 0; i < r.length; i++) { const p = r[i], q = r[(i + 1) % r.length]; o.push(p); const dl = q[0] - p[0], da = q[1] - p[1]; if (Math.abs(dl) > 180) continue; const n = Math.floor(Math.max(Math.abs(dl), Math.abs(da)) / STEP); for (let k = 1; k < n; k++) o.push([p[0] + dl * k / n, p[1] + da * k / n]); } return o; }); }
+densify();
 export const mainRing = (c) => c.rings.reduce((a, r) => { const ar = Math.abs(r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + (p[0] * q[1] - q[0] * p[1]); }, 0)); return ar > a.ar ? { r, ar } : a; }, { r: null, ar: -1 }).r;
 // forme « vraie taille » d'un pays (anneau principal) en coordonnées locales (radians) autour de son centre
-export function trueShape(id) { const c = byId.get(id); const F = frameAt(...c.centroid); return mainRing(c).map(([lo, la]) => local(F, lo, la)); }
+export function trueShape(id) { densify(); const c = byId.get(id); const F = frameAt(...c.centroid); return mainRing(c).map(([lo, la]) => local(F, lo, la)); }
 // dessine une forme locale posée en (lon, lat), échelle sc, rotation rot (rad)
 export function shape(X, pts, [lo, la], sc, a, fill, stroke, glow = 6, rot = 0, r = 1.008) { if (a <= 0 || sc <= 0) return; const F = frameAt(lo, la); const cr = Math.cos(rot), sr = Math.sin(rot);
   X.save(); X.globalAlpha = a; X.fillStyle = fill; X.strokeStyle = stroke; X.lineWidth = 1.4; X.shadowColor = stroke; X.shadowBlur = glow; X.beginPath(); let pen = false;
   for (const [x0, y0] of pts) { const x = (x0 * cr - y0 * sr) * sc, y = (x0 * sr + y0 * cr) * sc; const [px, py, v] = proj(onSphere(F, x, y, r)); if (!v) { pen = false; continue; } if (pen) X.lineTo(px, py); else { X.moveTo(px, py); pen = true; } } X.closePath(); X.fill(); X.stroke(); X.restore(); }
 // remplit un pays réel (tous ses anneaux)
-export function fillC(X, id, col, a, stroke = 'rgba(255,255,255,.9)', w = 1.2, glow = 0) { const c = byId.get(id); if (!c || a <= 0) return; X.save(); X.globalAlpha = a; X.fillStyle = col; X.strokeStyle = stroke; X.lineWidth = w; X.shadowColor = stroke; X.shadowBlur = glow;
+export function fillC(X, id, col, a, stroke = 'rgba(255,255,255,.9)', w = 1.2, glow = 0) { densify(); const c = byId.get(id); if (!c || a <= 0) return; X.save(); X.globalAlpha = a; X.fillStyle = col; X.strokeStyle = stroke; X.lineWidth = w; X.shadowColor = stroke; X.shadowBlur = glow;
   for (const ring of c.rings) { if (ring.length < 3) continue; X.beginPath(); let pen = false, any = false; for (const [lo, la] of ring) { const [x, y, v] = P(lo, la); if (!v) { pen = false; continue; } any = true; if (pen) X.lineTo(x, y); else { X.moveTo(x, y); pen = true; } } if (any) { X.closePath(); X.fill(); X.stroke(); } } X.restore(); }
 export function ringAt(X, [lo, la], u, col, maxR = 60, w = 3) { if (u < 0 || u > 1) return; const [x, y, v] = P(lo, la, 1.008); if (!v) return; X.save(); X.globalAlpha = 1 - u; X.strokeStyle = col; X.lineWidth = w; X.shadowColor = col; X.shadowBlur = 12; X.beginPath(); X.arc(x, y, 6 + maxR * easeOut(u), 0, 7); X.stroke(); X.restore(); }
 

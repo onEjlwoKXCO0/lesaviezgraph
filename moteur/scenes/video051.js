@@ -21,7 +21,9 @@ for (const c of G.COUNTRIES) { const d = POP[c.id]; if (!d) continue; const f = 
   const asia = c.centroid[0] > 60 && c.centroid[0] < 150 && c.centroid[1] > -12 && c.centroid[1] < 50;
   const sp = SPECIAL[c.id] || (asia ? { t0: 7.0, du: 2.2, col: '#EFE6D2' } : { t0: 1.4 + ((c.centroid[0] + 180) % 360) / 360 * 1.6, du: 2.6, col: '#EFE6D2' }); LIST.push({ id: c.id, c, ctr, f, Fr, rings, ...sp }); }
 const kOf = (o, t) => ease((t - o.t0) / o.du);
-function drawCountry(o, t, alpha = 1, glow = 0) { const k = kOf(o, t), sc = lerp(1, o.f, k); X.beginPath(); let any = false;
+function ghost(o, t) { const k = kOf(o, t); if (k < 0.01 || Math.abs(1 - o.f) < 0.03) return; X.save(); X.globalAlpha = Math.min(1, k * 4); X.strokeStyle = 'rgba(243,238,227,.55)'; X.lineWidth = 1; X.setLineDash([4, 4]); X.beginPath();
+  for (const r of o.rings) { let pen = false; for (const [x, y] of r) { const [px, py, v] = proj(onSphere(o.Fr, x, y, 1.005)); if (!v) { pen = false; continue; } if (pen) X.lineTo(px, py); else { X.moveTo(px, py); pen = true; } } } X.fillStyle = 'rgba(243,238,227,.26)'; X.fill(); X.stroke(); X.restore(); }
+function drawCountry(o, t, alpha = 1, glow = 0) { ghost(o, t); const k = kOf(o, t), sc = lerp(1, o.f, k); X.beginPath(); let any = false;
   for (const r of o.rings) { let pen = false; for (const [x, y] of r) { const [px, py, v] = proj(onSphere(o.Fr, x * sc, y * sc, 1.006)); if (!v) { pen = false; continue; } any = true; if (pen) X.lineTo(px, py); else { X.moveTo(px, py); pen = true; } } X.closePath(); }
   if (!any) return; X.save(); X.globalAlpha = alpha; if (glow) { X.shadowColor = o.col; X.shadowBlur = 16 * glow; } X.fillStyle = (o.id === '356' || o.id === '050') && t < T.asie ? '#EFE6D2' : o.col; X.fill(); X.shadowBlur = 0; X.lineWidth = 0.8; X.strokeStyle = 'rgba(20,24,30,.55)'; X.stroke(); X.restore(); }
 const byIdL = Object.fromEntries(LIST.map((o) => [o.id, o]));
@@ -42,13 +44,12 @@ function compare(t) { const a = win(t, T.barres - 0.2, T.teaser + 0.4, 0.35, 0.5
 const unwrap = (() => { let p = null; return (l) => { if (p !== null) { while (l - p > 180) l -= 360; while (l - p < -180) l += 360; } p = l; return l; }; })();
 const CA = face(unwrap(-98), 56), RU = face(unwrap(96), 74), AU = face(unwrap(134), -24), SA = face(unwrap(84), 22), BD = face(unwrap(90), 24), AS = face(unwrap(92), 40), END = face(unwrap(40), 20);
 const cam = makeCam([
-  { t: 0, ...CA, d: 3.3, p: 0.1, y: -0.6 }, { t: 3.8, s: CA.s + 0.15, ti: CA.ti, d: 2.2, p: 0.3, y: 0.1 },
-  { t: 4.9, ...RU, d: 2.4, p: 0.2, y: 0.05 }, { t: 5.6, s: RU.s - 0.08, ti: RU.ti, d: 2.3, p: 0.24, y: 0.25 },
-  { t: 6.4, ...AU, d: 2.15, p: 0.22, y: -0.2 }, { t: 7.3, s: AU.s - 0.06, ti: AU.ti, d: 2.05, p: 0.26, y: 0.2 },
-  { t: 8.5, ...SA, d: 2.0, p: 0.3, y: -0.3 }, { t: 10.0, s: SA.s + 0.08, ti: SA.ti + 0.02, d: 1.75, p: 0.4, y: 0.25 },
-  { t: 11.6, s: SA.s - 0.08, ti: SA.ti, d: 1.95, p: 0.26, y: -0.3 },
-  { t: 13.0, ...BD, d: 1.6, p: 0.38, y: 0.1 }, { t: 15.4, s: BD.s - 0.06, ti: BD.ti, d: 1.75, p: 0.3, y: -0.35 },
-  { t: 16.6, ...AS, d: 2.3, p: 0.2, y: 0.2 }, { t: DUR, ...END, d: 2.6, p: 0.12, y: -0.2 },
+  { t: 0, ...CA, d: 4.0, p: 0.05, y: -0.8 }, { t: 1.7, ...CA, d: 2.6, p: 0.22, y: -0.25 }, { t: 3.8, ...CA, d: 2.1, p: 0.42, y: 0.4 },
+  { t: 4.9, ...RU, d: 2.3, p: 0.15, y: -0.3 }, { t: 5.7, ...RU, d: 2.15, p: 0.35, y: 0.4 },
+  { t: 6.4, ...AU, d: 2.1, p: 0.18, y: -0.4 }, { t: 7.4, ...AU, d: 1.95, p: 0.4, y: 0.4 },
+  { t: 8.5, ...SA, d: 2.0, p: 0.12, y: -0.7 }, { t: 10.8, ...SA, d: 1.8, p: 0.3, y: 0.0 }, { t: 12.9, ...SA, d: 1.65, p: 0.45, y: 0.7 },
+  { t: 13.6, ...BD, d: 1.55, p: 0.42, y: 0.6 }, { t: 16.2, ...BD, d: 1.5, p: 0.2, y: -0.5 },
+  { t: 17.2, ...AS, d: 2.3, p: 0.2, y: -0.3 }, { t: DUR, ...END, d: 2.6, p: 0.12, y: 0.4 },
 ]);
 
 function drawFx(t) {

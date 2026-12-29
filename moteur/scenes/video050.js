@@ -2,7 +2,7 @@
 // Chaque pays tombe à sa vraie taille sur l'Antarctique, puis devient un secteur de même surface (partage calculé ici, en projection polaire).
 // Rythme par le mouvement : orbite continue autour du pôle, chutes, jauge qui se remplit. Une pastille qui rebondit : « + la France ! ».
 import { G, scene, camera, composer, byId, clamp, ease, easeOut, lerp, D, face, win, makeCam, applyCam, overlay, captions, P, proj, trueShape, frameAt, onSphere, ringAt, pop, pill, viewOffset } from './lib.js';
-G.setAutoSpin(0); viewOffset(-35);
+G.setAutoSpin(0); viewOffset(60);
 const TOT = 14200000; // Antarctique, CIA World Factbook
 const C = [ // ordre autour du pôle ; surfaces : CIA / Universalis ; France métropolitaine : Insee
   { id: '356', c: 'in', n: 'Inde', km2: 3287263, land: 1.30, fall: 1.36 },
@@ -59,7 +59,7 @@ const S0 = face(25, -88).s, TI = -88 * D * 0.9;
 const cam = makeCam([
   { t: 0, s: S0, ti: TI, d: 3.6, p: 0.05, y: -0.55 },
   { t: 1.5, s: S0 + 1.1, ti: TI, d: 2.35, p: 0.12, y: -0.2 },
-  { t: 3.4, s: S0 + 2.2, ti: TI + 0.04, d: 2.1, p: 0.42, y: 0.15 },
+  { t: 3.4, s: S0 + 2.2, ti: TI + 0.02, d: 2.25, p: 0.1, y: 0.15 },
   { t: 6.2, s: S0 + 3.7, ti: TI + 0.01, d: 2.3, p: 0.08, y: 0.35 },
   { t: 8.4, s: S0 + 4.9, ti: TI + 0.05, d: 2.05, p: 0.44, y: 0.1 },
   { t: 11.0, s: S0 + 6.3, ti: TI + 0.01, d: 2.25, p: 0.1, y: -0.2 },

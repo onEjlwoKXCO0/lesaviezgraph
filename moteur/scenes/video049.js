@@ -1,7 +1,7 @@
 // 049 Quiz 5 « niveau expert » (30/12/2026). Voix : piste 143 découpée par videos/049/mix.py (départs ci-dessous).
 // Règle du 29/12 : le rythme vient du mouvement (la caméra vole d'un pays à l'autre, l'anneau du compte à rebours se vide en continu,
 // le drapeau remplit le pays puis glisse dans sa case) ; une seule pastille qui rebondit par réponse (le nom du pays).
-import { G, scene, camera, composer, byId, clamp, ease, easeOut, lerp, D, face, win, makeCam, applyCam, overlay, captions, P, ringAt, pop, pill, loadFlags, viewOffset } from './lib.js';
+import { G, scene, camera, composer, byId, clamp, ease, easeOut, lerp, D, face, win, makeCam, applyCam, overlay, captions, P, ringAt, pop, pill, loadFlags, viewOffset, mainRing } from './lib.js';
 G.setAutoSpin(0); viewOffset(-60);
 const Q = [ // id ISO, code drapeau, nom, centre [lon, lat]
   { id: '218', c: 'ec', n: 'Équateur', at: [-78.4, -1.6] },
@@ -24,7 +24,8 @@ const F = Q.map((q, i) => face(L[i], q.at[1]));
 const K = [];
 // chaque question : arrivée large et en biais, plongée pendant le compte à rebours, la caméra continue de tourner autour du pays après la réponse
 Q.forEach((q, i) => { const f = F[i], t0 = i === 0 ? 0 : [0, 6.0, 14.2, 20.9, 27.7][i], sg = i % 2 ? -1 : 1;
-  K.push({ t: t0, s: f.s - 0.14 * sg, ti: f.ti - 0.04, d: i === 0 ? 3.3 : 2.4, p: 0.1, y: -0.8 * sg });
+  if (i === 0) { K.push({ t: t0, s: f.s - 0.45, ti: f.ti - 0.1, d: 4.6, p: 0.02, y: -1.2 }); K.push({ t: 1.4, s: f.s - 0.12, ti: f.ti - 0.03, d: 2.3, p: 0.18, y: -0.45 }); }
+  else K.push({ t: t0, s: f.s - 0.14 * sg, ti: f.ti - 0.04, d: 2.4, p: 0.1, y: -0.8 * sg });
   K.push({ t: ANS[i], s: f.s - 0.01 * sg, ti: f.ti, d: 1.62, p: 0.3, y: 0.0 });
   const tEnd = [3.6, 11.2, 18.1, 25.2, 33.6][i]; K.push({ t: tEnd, s: f.s + 0.1 * sg, ti: f.ti + 0.03, d: 1.9, p: 0.4, y: 0.75 * sg }); });
 const SP = face(unwrap(-60), -78);
@@ -34,7 +35,7 @@ const cam = makeCam(K);
 
 // pays : silhouette lumineuse pendant la question, drapeau dans la forme à la réponse
 function path(id) { const c = byId.get(id); X.beginPath(); let any = false; for (const ring of c.rings) { if (ring.length < 3) continue; let pen = false; for (const [lo, la] of ring) { const [x, y, v] = P(lo, la); if (!v) { pen = false; continue; } any = true; if (pen) X.lineTo(x, y); else { X.moveTo(x, y); pen = true; } } X.closePath(); } return any; }
-function bbox(id) { const c = byId.get(id); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const r of c.rings) for (const [lo, la] of r) { const [x, y, v] = P(lo, la); if (!v) continue; x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); } return [x0, y0, x1, y1]; }
+function bbox(id) { const c = byId.get(id); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const r of [mainRing(c)]) for (const [lo, la] of r) { const [x, y, v] = P(lo, la); if (!v) continue; x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); } return [x0, y0, x1, y1]; }
 function silhouette(q, a, glow) { if (a <= 0) return; X.save(); X.globalAlpha = a; if (!path(q.id)) { X.restore(); return; } X.shadowColor = '#FFFFFF'; X.shadowBlur = 18 + 10 * glow; X.fillStyle = 'rgba(255,250,240,.96)'; X.fill(); X.shadowBlur = 0; X.lineWidth = 1.6; X.strokeStyle = '#fff'; X.stroke(); X.restore(); }
 function flagIn(q, k, a = 1) { if (k <= 0 || a <= 0) return; X.save(); X.globalAlpha = a; if (!path(q.id)) { X.restore(); return; } X.clip(); const [x0, y0, x1, y1] = bbox(q.id); const w = x1 - x0, h = y1 - y0, im = FL[q.c];
   // le drapeau monte du bas de la forme (balayage), il ne surgit pas
