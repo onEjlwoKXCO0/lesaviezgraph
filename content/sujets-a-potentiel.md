@@ -27,7 +27,8 @@ Biais : la recherche YouTube montre surtout des vidéos récentes ou populaires 
 | Russie : 11 fuseaux horaires | shorts récents à 300-1 300 vues | saturé, éviter |
 | Ukraine, Israël | la recherche ne renvoie que de l'actualité de guerre (chaînes d'info) ; aucune demande « géographie » visible | **non** : sujet politique et de guerre, commentaires polarisés, et Meta a limité par défaut la recommandation du contenu politique en 2024 (réintroduit progressivement en 2025) |
 
-## Série « Le monde redimensionné » (idée de l'utilisateur du 29/12/2026)
+## Série « Le monde redimensionné » (idée de l'utilisateur du 29/12/2026) — EN ATTENTE, pas prioritaire avant le 16/01
+Décision du 29/12 (Claude, après remise en question) : on ne la produit pas avant l'échéance des 100 K, sauf si l'indice d'explosion la classe dans le top 3. Raisons : pas de preuve en vidéo courte (seulement des articles de 2015-2018), image 0 moins lisible sans le son qu'une forme posée dans une autre, nouveau moteur de déformation à construire (des jours de travail) alors que le moteur de base est à reconstruire.
 Taille de chaque pays = une donnée au lieu de sa superficie (cartogramme). Les pays enflent ou fondent sur le globe, sur place.
 - Preuve de demande : la carte du monde redimensionnée par la population a été reprise par NPR, le World Economic Forum et Our World in Data (cartogramme de Max Roser, 2018). Vues en Shorts : à mesurer avec l'indice avant production.
 - Épisode 1 : population (Canada et Russie fondent, Inde, Chine et Nigeria enflent). Épisode 2 : nombre de francophones (fierté, Afrique). Autres pistes à vérifier : Coupes du monde gagnées, prix Nobel, café bu par habitant.
