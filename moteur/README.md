@@ -29,7 +29,7 @@ pip install --break-system-packages playwright opencv-python-headless soundfile 
 | `mixlib.py` | voix, bruitages (+6 dB, règle du 28/12), limiteur, encodage |
 | `flags.py`, `flags/` | drapeaux PNG (flag-icons, MIT) |
 | `sfx/` | 97 bruitages CC0 (SFX Kit by Wyzowl, via sfx-brain-kit) + `sfx.json` (point d'impact) |
-| `textures/` | NASA Blue Marble et Black Marble (domaine public), 4096×2048 |
+| `textures/` | NASA Blue Marble Next Generation juillet 2004, 8192×4096 (`earth-bm-8k.jpg`, par défaut depuis le 29/12, tiré du 21 600 px de assets.science.nasa.gov ; crédit « NASA Earth Observatory ») ; ancienne 4096 et Black Marble (domaine public). 16 384 = mémoire insuffisante (7 Go) |
 | `scenes/` | une scène par vidéo (`videoPF.js` Polynésie, `videoMC.js` Mercator : récupérées ; les autres sont à refaire) |
 | `data/` | données préparées (contours OSM, découpages, images satellite Sentinel-2 converties) |
 | `fonts` | lien vers `assets/fonts` (Archivo, Space Grotesk, Inter, OFL) |

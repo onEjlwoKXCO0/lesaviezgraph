@@ -49,7 +49,7 @@ def main():
     scene, mode, out = sys.argv[1], sys.argv[2], sys.argv[3]
     os.makedirs(out, exist_ok=True)
     port = serve()
-    url = f"http://127.0.0.1:{port}/globe.html?capture&atlas={os.environ.get('ATLAS', '50m')}&tex={os.environ.get('TEX', '4096')}&scene={scene}"
+    url = f"http://127.0.0.1:{port}/globe.html?capture&atlas={os.environ.get('ATLAS', '50m')}&tex={os.environ.get('TEX', '8192')}&scene={scene}"
     with sync_playwright() as p:
         exe = os.environ.get("CHROME", "/usr/bin/google-chrome")
         b = p.chromium.launch(executable_path=exe if os.path.exists(exe) else None,

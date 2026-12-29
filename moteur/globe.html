@@ -197,7 +197,7 @@ const tex = { ...buildEarthTextures(TEX_W, TEX_H), clouds: buildClouds(Math.min(
 // Le Saviez-Graph : vraie photo satellite (NASA Blue Marble et Black Marble, domaine public) (sans frontières par défaut)
 const ldImg = (src) => new Promise((ok, ko) => { const im = new Image(); im.onload = () => ok(im); im.onerror = ko; im.src = src; });
 if (!Q.has('procedural')) {
-  const [bm, bn] = await Promise.all([ldImg('/textures/earth-blue-marble.jpg'), ldImg('/textures/earth-night.jpg')]);
+  const [bm, bn] = await Promise.all([ldImg(TEX_W > 4096 ? '/textures/earth-bm-8k.jpg' : '/textures/earth-blue-marble.jpg'), ldImg('/textures/earth-night.jpg')]);
   const [d2, c2] = canvas(TEX_W, TEX_H); c2.drawImage(bm, 0, 0, TEX_W, TEX_H);
   // pas de frontières par défaut, comme l'ancien moteur (046 : photo satellite nette, seul le pays choisi s'allume ; retour utilisateur du 29/12) ; ?borders pour les tracer
   if (Q.has('borders')) { c2.strokeStyle = 'rgba(255,255,255,.13)'; c2.lineWidth = 0.9 * (TEX_W / 2048); for (const c of COUNTRIES) { tracePath(c2, c, TEX_W, TEX_H); c2.stroke(); } }
