@@ -134,7 +134,7 @@ def index_page(posts: list[dict], hosted: bool = False) -> Path:
         vid = f"{pid}/a-publier/" + ("tiktok.mp4" if (OUT / pid / "a-publier" / "tiktok.mp4").exists() else "reel-revelation.mp4")
         voiced = (OUT / "voix" / f"{pid}.mp4").exists()   # vidéo avec voix off montée à part (output/voix/<id>.mp4)
         if voiced:
-            vid = f"voix/{pid}.mp4"
+            vid = f"voix/{pid}.mp4?v={(OUT / 'voix' / f'{pid}.mp4').stat().st_size}"   # adresse unique par version : le téléphone ne montre jamais une copie périmée
         ttcap = html.escape(p.get("caption_tiktok", ""), quote=True)
         # commentaire à épingler (sources + question), titre et description YouTube, légende Facebook (sans hashtags)
         # sources du commentaire = la ligne « Sources : » de la légende (déjà rédigée, sans doublon), sinon générée et dédoublonnée

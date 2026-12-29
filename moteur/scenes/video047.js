@@ -47,6 +47,8 @@ let LCUT = 25; { const cells = []; for (let la = 18.9; la <= 37.2; la += 0.1) fo
 function flagShape(pts, at, sc, a, code, rot = 0, glow = 6) { if (a <= 0 || sc <= 0) return; const F = frameAt(...at); const cr = Math.cos(rot), sr = Math.sin(rot); const xy = [];
   for (const [x0, y0] of pts) { const [px, py, v] = proj(onSphere(F, (x0 * cr - y0 * sr) * sc, (x0 * sr + y0 * cr) * sc, 1.009)); if (v) xy.push([px, py]); }
   if (xy.length < 3) return; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const [x, y] of xy) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+  // relief : épaisseur sombre sous la forme (comme l'ancien moteur), la forme paraît posée et nette
+  X.save(); X.globalAlpha = a * 0.85; X.fillStyle = 'rgba(20,14,10,.75)'; X.beginPath(); xy.forEach(([x, y], i) => (i ? X.lineTo(x, y + 4.5) : X.moveTo(x, y + 4.5))); X.closePath(); X.fill(); X.restore();
   X.save(); X.globalAlpha = a; X.beginPath(); xy.forEach(([x, y], i) => (i ? X.lineTo(x, y) : X.moveTo(x, y))); X.closePath();
   X.shadowColor = 'rgba(0,0,0,.55)'; X.shadowBlur = glow; X.fillStyle = '#fff'; X.fill(); X.shadowBlur = 0;
   X.save(); X.clip(); flagImg(code, x0, y0, x1 - x0, y1 - y0); X.restore(); X.strokeStyle = 'rgba(255,255,255,.95)'; X.lineWidth = 1.2; X.stroke(); X.restore(); }
