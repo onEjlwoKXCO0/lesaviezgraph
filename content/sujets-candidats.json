@@ -116,6 +116,14 @@
     {
       "q": "carte du monde nombre de francophones",
       "angle": "Le monde redimensionné par les francophones"
+    },
+    {
+      "q": "dépenses militaires par pays carte",
+      "angle": "Le monde redimensionné par les budgets militaires (YouTube seulement)"
+    },
+    {
+      "q": "world map sized by military spending",
+      "angle": "Le monde redimensionné par les budgets militaires (EN)"
     }
   ]
 }
