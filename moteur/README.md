@@ -38,4 +38,4 @@ pip install --break-system-packages playwright opencv-python-headless soundfile 
 Sentinel-2 via le MCP `gis-mcp` sur le PC de l'utilisateur (`download_satellite_imagery`, Documents\lsg-satellite), récupérées par `device_stage_files`, converties en JPG dans `data/` avec leur géoréférence. Mention obligatoire à l'écran et dans le commentaire épinglé : « Contains modified Copernicus Sentinel data [année] ».
 
 ## Manque connu (29/12/2026)
-- **Retranscription de la voix** : le modèle Whisper vient de huggingface.co, refusé par le réseau de cet espace. Il faut que l'utilisateur autorise ce domaine (claude.ai › Paramètres › Capacités), ou trouver une autre source de modèle.
+- Retranscription de la voix : faster-whisper, voir SOP-TECHNIQUE.md (nécessite *.hf.co autorisé).

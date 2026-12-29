@@ -176,3 +176,9 @@ Pièges vus : fichier modifié mais serveur absent = mauvais fichier ou appli pa
 - Piège 2 : avec le bloom, le reflet du soleil sur l'océan fait une tache blanche floue → reflet ramené à 0,02 dans `globe.html` ; nuages peints masqués en mode capture.
 - Piège 3 : huggingface.co est refusé → pas de modèle Whisper pour l'instant (retranscription à faire autrement).
 - Vérification faite : la scène Mercator rendue par le nouveau moteur donne la même image que la vidéo 034 publiée ; `mesure_rythme.py` retrouve les mesures d'origine de 043 à 048 (écart ≤ 0,6).
+
+## Retranscription de la voix (29/12/2026)
+- Réseau : l'utilisateur a autorisé `huggingface.co` puis `*.hf.co` (claude.ai › Paramètres › Capacités) ; le modèle se télécharge depuis cas-server/cas-bridge.xethub.hf.co.
+- `pip install --break-system-packages faster-whisper` ; modèle `small`, `device="cpu", compute_type="int8"` (≈ 1 min pour 30 s d'audio).
+- Piège : la version d'`av` installée refuse l'argument `metadata_errors` → ne pas passer un chemin de fichier : convertir en wav 16 kHz mono (ffmpeg), le lire avec soundfile (`dtype="float32"`) et passer le tableau à `transcribe`.
+- Contrôle : chaque phrase du texte doit apparaître dans l'ordre (la ponctuation et l'orthographe des noms propres de Whisper ne comptent pas).
