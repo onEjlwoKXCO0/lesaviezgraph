@@ -24,7 +24,7 @@ def ff(*args):
 
 def prep_voice(src, out, start=0.0, dur=None):
     """Coupe le début (start, en s), normalise à -16 LUFS, mono 48 kHz, complète par du silence jusqu'à dur."""
-    af = f"atrim=start={start},asetpts=PTS-STARTPTS,loudnorm=I=-16:TP=-1.5:LRA=11,apad"
+    af = f"atrim=start={start},asetpts=PTS-STARTPTS,loudnorm=I=-16:TP=-1.5:LRA=11" + (",apad" if dur else "")  # apad sans durée = sans fin
     ff("-i", src, "-af", af, *(["-t", str(dur)] if dur else []), "-ac", "1", "-ar", str(SR), out)
 
 
@@ -71,7 +71,10 @@ def mix(voice_wav, cues, dur, out, limit=0.89):
             fx[i:i + len(y)] += y[:len(fx) - i]
     pre = out + ".pre.wav"
     sf.write(pre, v + fx, SR, subtype="FLOAT")
-    ff("-i", pre, "-af", f"alimiter=limit={limit}:attack=2:release=60:level=disabled", "-ar", str(SR), out)
+    # gain pour amener l'ensemble à -16 LUFS (règle du 28/12), puis limiteur
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", pre, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+    I = float([l for l in r.splitlines() if l.strip().startswith("I:")][-1].split()[1])
+    ff("-i", pre, "-af", f"volume={-16 - I:.2f}dB,alimiter=limit={limit}:attack=2:release=60:level=disabled", "-ar", str(SR), out)
     os.remove(pre)
     return len(cues)
 
