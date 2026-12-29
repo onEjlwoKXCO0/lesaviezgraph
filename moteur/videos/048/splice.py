@@ -19,8 +19,18 @@ for i in range(int(A * FPS), int(B * FPS)):
 print('images remplacées :', n)
 # 2. son : vidéo publiée hors du passage ; dans le passage, voix recalée + nouveaux bruitages
 ff('-i', orig, '-vn', '-ac', '1', '-ar', str(SR), f'{tmp}/orig.wav'); a, _ = sf.read(f'{tmp}/orig.wav')
-prep_voice(track, f'{tmp}/v.wav', start=1.5); v, _ = sf.read(f'{tmp}/v.wav'); v = np.pad(v, (0, max(0, len(a) - len(v))))[:len(a)]
-k = int(A * SR); g = float(np.dot(a[:k], v[:k]) / np.dot(v[:k], v[:k])); print(f'gain voix (moindres carrés sur 0-15,8 s) : {g:.3f}')
+prep_voice(track, f'{tmp}/v.wav', start=0.0); v0, _ = sf.read(f'{tmp}/v.wav')
+# décalage exact (à l'échantillon) : corrélation des formes d'onde autour de 1,5 s, sur le passage
+ka, kb = int(A * SR), int(B * SR); best, lag = -1e18, 0
+for L in range(int(1.42 * SR), int(1.58 * SR), 8):
+    c = float(np.dot(a[ka:kb:4], v0[ka + L:kb + L:4]))
+    if abs(c) > best: best, lag = abs(c), L
+for L in range(lag - 8, lag + 9):
+    c = float(np.dot(a[ka:kb], v0[ka + L:kb + L]))
+    if abs(c) >= best: best, lag = abs(c), L
+v = v0[lag:]; v = np.pad(v, (0, max(0, len(a) - len(v))))[:len(a)]
+g = float(np.dot(a[ka:kb], v[ka:kb]) / np.dot(v[ka:kb], v[ka:kb]))
+print(f"décalage voix : {lag / SR:.4f} s ; gain : {g:.3f}")
 CUES = [('whoosh-slow-soft', 15.85, -13), ('swipe-slow-soft', 16.30, -14), ('writing-marker-draw', 18.60, -12), ('impact-light-soft', 20.10, -11),
         ('shimmer-short-soft', 21.00, -16), ('pop-medium-in', 22.60, -9), ('swipe-medium-soft', 25.20, -12), ('pop-medium-in', 26.45, -9), ('whoosh-medium-soft', 27.00, -14)]
 seg = g * v.copy()

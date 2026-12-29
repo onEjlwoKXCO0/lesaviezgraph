@@ -84,7 +84,7 @@ function house(x, split, wallTint) { const g = new THREE.Group(); g.position.set
   else { const m = brickMat(W, H); m.color.set(wallTint); g.add(box(W, H, Dp, m, 0, H / 2 + 0.3, 0)); walls.push(m); }
   g.add(box(W + 0.12, 0.42, Dp + 0.12, mat.plinth, 0, 0.21, 0));
   const top = new THREE.Group(); top.position.y = 0.3; g.add(top); roofOn(top, W, Dp, H, rh);
-  windowOn(g, -1.75, 2.75, Dp / 2 + 0.02); windowOn(g, 1.75, 2.75, Dp / 2 + 0.02);
+  windowOn(g, -1.75, 2.3, Dp / 2 + 0.02, 1.15, 1.0); windowOn(g, 1.75, 2.3, Dp / 2 + 0.02, 1.15, 1.0);
   if (!split) { const d = doorGroup(); d.position.set(0, 0, Dp / 2); d.scale.set(0.9, 0.9, 0.9); g.add(d); }
   g.add(box(W - 0.4, 0.9, 0.7, mat.hedge, 0, 0.45, -Dp / 2 - 1.2));
   houses.push({ g, walls }); return g; }

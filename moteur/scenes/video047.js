@@ -10,7 +10,7 @@ const X = overlay('✓ Iran 1 648 195 km² (CIA) · France métropolitaine 543 9
 // ── caméra : drone qui ne s'arrête jamais ──
 const IR = face(53.5, 32.5), DZ = face(3, 28), BA = face(4.93, 51.44);
 const cam = makeCam([
-  { t: 0, s: IR.s - 0.06, ti: IR.ti - 0.01, d: 2.28, p: 0.16, y: -0.28 },
+  { t: 0, s: IR.s - 0.08, ti: IR.ti - 0.015, d: 2.40, p: 0.15, y: -0.34 },
   { t: 1.4, s: IR.s - 0.07, ti: IR.ti, d: 1.96, p: 0.24, y: -0.20 },
   { t: 3.4, s: IR.s - 0.02, ti: IR.ti, d: 1.80, p: 0.32, y: -0.04 },
   { t: 5.0, s: IR.s + 0.00, ti: IR.ti + 0.01, d: 1.62, p: 0.40, y: 0.08 },
