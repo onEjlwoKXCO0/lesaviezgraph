@@ -229,20 +229,23 @@ document.querySelectorAll('[data-done]').forEach(b => b.onclick = () => {{
   const id = key(b.closest('section')); done.has(id) ? done.delete(id) : done.add(id); save(); refresh();
 }});
 refresh();
-// Téléchargement avec progression (les vidéos font 20-35 Mo)
-async function grab(u, onp) {{
-  const r = await fetch(u);
-  if (!r.ok) throw new Error('erreur ' + r.status);
-  const n = +r.headers.get('content-length') || 0, rd = r.body.getReader(), parts = [];
-  let got = 0;
-  for (;;) {{ const x = await rd.read(); if (x.done) break; parts.push(x.value); got += x.value.length; if (onp) onp(got, n); }}
-  return new Blob(parts, {{type: r.headers.get('content-type') || ''}});
+// Téléchargement avec progression (les vidéos font 20-60 Mo). XHR en « blob » : Chrome garde le fichier sur le disque
+// au lieu de le copier 3 fois en mémoire (morceaux + Blob + File), ce qui faisait planter Chrome Android (29/12/2026).
+function grab(u, onp) {{
+  return new Promise((ok, ko) => {{
+    const x = new XMLHttpRequest(); x.open('GET', u); x.responseType = 'blob';
+    x.onprogress = (e) => {{ if (onp) onp(e.loaded, e.lengthComputable ? e.total : 0); }};
+    x.onload = () => x.status === 200 ? ok(x.response) : ko(new Error('erreur ' + x.status));
+    x.onerror = () => ko(new Error('réseau')); x.send();
+  }});
 }}
 const cache = new Map();
 async function files(sec, kind, onp) {{
   const key = sec.id + kind;
+  const isVid = !(kind === 'ig' && !sec.dataset.igvid);
+  if (isVid) for (const k of [...cache.keys()]) if (k !== key && k.endsWith('#v')) {{ cache.delete(k); cache.delete(k.slice(0, -2)); ready.delete(k.slice(0, -2)); }}  // une seule vidéo en mémoire
   if (!cache.has(key)) {{
-    const urls = (kind === 'ig' && !sec.dataset.igvid) ? JSON.parse(sec.dataset.imgs) : [sec.dataset.vid];
+    const urls = isVid ? [sec.dataset.vid] : JSON.parse(sec.dataset.imgs);
     const pr = Promise.all(urls.map(async (u, i) => {{
       const b = await grab(u, urls.length === 1 ? onp : null);
       const nm = u.split('/').pop().split('?')[0];   // sans « ?v=… » : sinon Android ne reconnaît pas la vidéo et ne propose que « Copier »
@@ -250,6 +253,7 @@ async function files(sec, kind, onp) {{
     }}));
     pr.then(() => ready.add(key), () => cache.delete(key));
     cache.set(key, pr);
+    if (isVid) cache.set(key + '#v', pr);
   }}
   return cache.get(key);
 }}
