@@ -10,19 +10,19 @@ const X = overlay('✓ Iran 1 648 195 km² (CIA) · France métropolitaine 543 9
 // ── caméra : drone qui ne s'arrête jamais ──
 const IR = face(53.5, 32.5), DZ = face(3, 28), BA = face(4.93, 51.44);
 const cam = makeCam([
-  { t: 0, s: IR.s - 0.08, ti: IR.ti - 0.015, d: 2.40, p: 0.15, y: -0.34 },
+  { t: 0, s: IR.s - 0.14, ti: IR.ti - 0.03, d: 2.75, p: 0.12, y: -0.46 },
   { t: 1.4, s: IR.s - 0.07, ti: IR.ti, d: 1.96, p: 0.24, y: -0.20 },
   { t: 3.4, s: IR.s - 0.02, ti: IR.ti, d: 1.80, p: 0.32, y: -0.04 },
-  { t: 5.0, s: IR.s + 0.00, ti: IR.ti + 0.01, d: 1.62, p: 0.40, y: 0.08 },
-  { t: 6.7, s: IR.s + 0.02, ti: IR.ti + 0.02, d: 1.48, p: 0.47, y: 0.18 },
+  { t: 5.0, s: IR.s + 0.00, ti: IR.ti + 0.01, d: 1.68, p: 0.40, y: 0.08 },
+  { t: 6.7, s: IR.s + 0.02, ti: IR.ti + 0.02, d: 1.58, p: 0.45, y: 0.18 },
   { t: 8.6, s: IR.s + 0.05, ti: IR.ti + 0.01, d: 1.84, p: 0.38, y: 0.30 },
   { t: 10.4, s: IR.s + 0.08, ti: IR.ti, d: 1.68, p: 0.30, y: 0.12 },
   { t: 12.8, s: IR.s + 0.12, ti: IR.ti, d: 1.96, p: 0.24, y: -0.12 },
   { t: 15.0, s: DZ.s - 0.02, ti: DZ.ti, d: 2.12, p: 0.30, y: -0.04 },
   { t: 17.2, s: DZ.s + 0.02, ti: DZ.ti + 0.01, d: 1.98, p: 0.40, y: 0.10 },
   { t: 19.4, s: BA.s, ti: BA.ti, d: 1.60, p: 0.42, y: 0.10 },
-  { t: 21.0, s: BA.s + 0.01, ti: BA.ti, d: 1.24, p: 0.58, y: 0.22 },
-  { t: 22.4, s: BA.s + 0.015, ti: BA.ti, d: 1.16, p: 0.62, y: 0.26 },
+  { t: 21.0, s: BA.s + 0.01, ti: BA.ti, d: 1.46, p: 0.52, y: 0.20 },
+  { t: 22.4, s: BA.s + 0.015, ti: BA.ti, d: 1.40, p: 0.56, y: 0.24 },
 ]);
 
 // ── formes vraie taille ──
