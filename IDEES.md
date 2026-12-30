@@ -47,6 +47,13 @@
 - Autres sujets possibles du même type (une seule source chacun, à trouver) : plus belle capitale, plus beau pays, meilleure cuisine, hymne préféré. Éviter tout ce qui touche à la politique ou à la guerre.
 - Condition de lancement : relever le classement Ranker du jour (ou JetPunk) avec sa date, vérifier les 10 premiers, et le placer après le test « jumeau à l'envers ».
 
+## 6. « Je transforme la carte » (fusionner, échanger, supprimer, recoller des pays) : P1 pour le format, ajouté le 30/12/2026
+- Preuve (capture de l'utilisateur, compte Instagram FR whatsonearth2026, 83 publications, 8 640 abonnés, 30/12) : « Je viens de recoller tous les continents » **753 K vues** ; « Je viens de fusionner la Russie avec la France » 63,2 K ; « …la France avec la Chine » 44,9 K ; « 24 h en Turquie sous terre » 37,9 K ; « 24 h au Brésil, île interdite » 18,3 K ; « Renvoyé au temps des dinosaures » 13,9 K. Bio : « 1 fait réel par jour · Je supprime des pays · J'échange des pays ».
+- Pourquoi ça marche (mécanisme, pas à copier) : (1) un verbe d'action à la 1re personne (« je viens de… ») = une transformation promise dès l'image 0 ; (2) la France dans presque chaque vidéo (identité) ; (3) titre énorme en haut + sous-titre en pastille de couleur, formes de pays qui remplissent l'écran ; (4) mascotte (Français en marinière qui crie « TOI ! »). Et surtout : ça marche **sur Instagram**, notre plateforme bloquée à 100-150 vues → notre problème Instagram est l'ouverture, pas la plateforme (hypothèse).
+- Ce qu'on peut faire avec notre moteur (nos faits vérifiés, notre style) : l'Italie retournée sur la Nouvelle-Zélande (déjà prévu le 31/12) ; « J'ai mis la France à la place de… » (vraie taille + climat à cette latitude) ; échanger deux pays ; la Pangée (continents recollés : données de reconstruction à trouver, ex. GPlates, licence à vérifier).
+- Test (une variable) : accroche « action à la 1re personne » contre notre accroche en question, même format et même type de sujet ; jugé sur l'abandon des 3 s Instagram et les vues IG à 72 h.
+- Condition : finir d'abord le test d'ouverture en cours ; Pangée seulement si des données libres et exactes existent.
+
 ## Classement automatique des idées (indice d'explosion du 2026-12-29)
 
 Priorité : P1 = top 3 (à produire dans les 3 jours), P2 = rangs 4 à 8 (à planifier), P3 = le reste (en attente). Avant de lancer une idée : vérifier `content/sujets-publies.md` et la condition de lancement de sa fiche ci-dessus.
