@@ -54,8 +54,8 @@
 - Points communs : verbe d'action à la 1re personne, la France dans presque chaque vidéo, titre énorme en haut + pastille, 2 Reels par jour. Ils demandent « dis-le en commentaire » (risque Meta pour nous : on garde la question dans le contenu et le commentaire épinglé YouTube/TikTok).
 - **Ce qu'on en fait (nos règles : faits vérifiés, aucun personnage protégé, aucune photo de personne réelle)** :
   1. Série « … de chaque pays » en texte + drapeaux sur notre globe, sujets vérifiables : prénom le plus donné de chaque pays (statistiques nationales), plat national, animal national, sport le plus pratiqué, mot le plus long, boisson nationale. Pas de dessins animés, chanteurs ni marques (droits et visages).
-  2. « Je transforme la carte » uniquement avec des chiffres calculables et sourcés : pont France-New York (distance, heures de route), Italie retournée sur la Nouvelle-Zélande (31/12), la France à la place de l'Australie (vraie taille, climat à cette latitude). Pas de scénario inventé (« le pire arrive à la fin ») qu'on ne peut pas prouver.
-- Test : accroche « action à la 1re personne » contre « question » (une variable), jugée sur l'abandon IG des 3 s et les vues IG à 72 h.
+  2. **[EN PAUSE, P3, décision de l'utilisateur du 30/12 : « pas trop fan »]** « Je transforme la carte » uniquement avec des chiffres calculables et sourcés : pont France-New York (distance, heures de route), Italie retournée sur la Nouvelle-Zélande (31/12), la France à la place de l'Australie (vraie taille, climat à cette latitude). Pas de scénario inventé (« le pire arrive à la fin ») qu'on ne peut pas prouver.
+- Test « action à la 1re personne » : en pause avec le point 2. Condition pour le rouvrir : si la série « … de chaque pays » ne dépasse pas 2× notre médiane sur 3 épisodes, ou si on n'a toujours pas de vidéo à 100 K au 10/01/2027 (ce format a 7 Reels ≥ 180 K chez whatsonearth2026).
 
 ## Classement automatique des idées (indice d'explosion du 2026-12-29)
 
