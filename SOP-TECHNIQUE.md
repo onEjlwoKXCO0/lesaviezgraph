@@ -194,3 +194,10 @@ Pièges vus : fichier modifié mais serveur absent = mauvais fichier ou appli pa
 3. Zone plus grande qu'un téléchargement : 2 boîtes qui se chevauchent, puis `rasterio.merge` (même projection UTM).
 4. Couleurs : étirement 2-98 %, saturation ×1,15, JPEG 10 m/px. Bords : élargir l'image de 700 px couleur mer et fondre (flou 60 px) pour que la caméra puisse dézoomer sans bord visible.
 5. Mention « Contains modified Copernicus Sentinel data 2025 » à l'écran et dans le commentaire épinglé.
+
+## Courbes de rétention seconde par seconde (30/12/2026)
+- **Facebook : oui, sans rien installer.** Navigateur intégré (déjà connecté à Meta) › https://business.facebook.com/latest/insights/content › clic sur le reel › `get_page_text` : la section « Rétention de l'audience » donne la série « Primary » (% restants à chaque seconde), + vues comparées aux vues types (P25/P75), âge/genre, régions, pays, part des recommandations. Enregistrer dans `data/retention/fb-<id>-<date>.csv`.
+- **Instagram :** Business Suite ne donne que la durée moyenne (pas de courbe). La courbe existe dans l'appli Instagram (Statistiques du reel › Rétention, depuis août 2025) → captures de l'utilisateur.
+- **YouTube :** YouTube Studio › Contenu › vidéo › Statistiques › Rétention de l'audience. Il faut que l'utilisateur se connecte lui-même à Google dans le navigateur intégré (Claude ne se connecte jamais à Google), sinon captures.
+- **TikTok :** TikTok Studio (web ou appli) › Analytics › vidéo › Taux de rétention ; connexion par l'utilisateur, sinon captures.
+- Metricool ne donne que des moyennes (FB durée moyenne, IG rétention moyenne et taux d'abandon 3 s, TikTok % vidéo complète).
