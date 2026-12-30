@@ -83,5 +83,5 @@ def encode(frames_dir, audio, dur, out, fps=30):
     """Images f%05d.jpg + son → MP4 1080×1920 H.264 (veryfast, CRF 18), prêt à publier."""
     ff("-framerate", str(fps), "-i", os.path.join(frames_dir, "f%05d.jpg"), "-i", audio,
        "-filter_complex", "[0:v]scale=1080:1920,unsharp=5:5:0.45:5:5:0,format=yuv420p[v];[1:a]apad[a]", "-map", "[v]", "-map", "[a]",
-       "-t", str(dur), "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "aac", "-b:a", "160k",
+       "-t", str(dur), "-c:v", "libx264", "-b:v", "4500k", "-maxrate", "6000k", "-bufsize", "9000k", "-c:a", "aac", "-b:a", "160k",
        "-movflags", "+faststart", out)
