@@ -38,6 +38,15 @@
 - Notre angle (ne pas copier) : l'Italie se détache de la carte, se retourne et traverse le globe pour se poser sur la Nouvelle-Zélande (même taille réelle) ; puis le pays du spectateur : « et le jumeau de la France ? » (antipodes) → place pour le spectateur et raison d'envoyer.
 - Condition de lancement : vérifications ci-dessus faites ; créneau du 31/12 ou du 01/01.
 
+## 5. Classements subjectifs appuyés sur un vrai vote (« le plus beau drapeau du monde ») : P2, ajouté le 30/12/2026 (idée de l'utilisateur)
+- Hypothèse : un classement d'opinion fait plus de commentaires et de partages qu'un fait, parce que chacun défend son pays (identité, débat) ; nos vidéos ont aujourd'hui ≈ 0 partage (leçon 8).
+- Preuves de demande : vidéo CGP Grey qui note les drapeaux des États américains, plus de 3 M de vues en 9 jours ; Short « Ranking the Hardest Flags to Draw » 872 K vues ; Ranker « Prettiest Flags in the World » : 178 K votants, 1,8 M de votes ; JetPunk : 10 245 personnes ont noté les drapeaux de 1 à 5 ; tournoi Reddit 2026 gagné par le Kazakhstan.
+- Garde-fou « fait vérifié » : on ne donne jamais NOTRE avis ; on montre le résultat d'un vote réel et daté (« selon 178 000 votants… ») : l'opinion est subjective, le résultat du vote est un fait sourcé. Règle de la série « Le classement » : une seule source pour tout le classement.
+- Format : globe, drapeaux qui montent du 10e au 1er, le nº 1 en dernier ; boucle « et la France est… » (place du spectateur). Aucun appel au vote dans la vidéo ni sur Facebook (règle Meta) ; le débat vient tout seul. Commentaire épinglé YouTube et TikTok : « Depuis quel pays regardes-tu ? 🌍 Ton drapeau est-il dans le top 10 ? ».
+- Test (une variable) : même format qu'un classement factuel ; on compare commentaires/vues et partages/vues à 72 h contre la médiane de nos quiz. Succès = ≥ 2× la médiane des commentaires ET au moins 1 partage pour 100 vues → série.
+- Autres sujets possibles du même type (une seule source chacun, à trouver) : plus belle capitale, plus beau pays, meilleure cuisine, hymne préféré. Éviter tout ce qui touche à la politique ou à la guerre.
+- Condition de lancement : relever le classement Ranker du jour (ou JetPunk) avec sa date, vérifier les 10 premiers, et le placer après le test « jumeau à l'envers ».
+
 ## Classement automatique des idées (indice d'explosion du 2026-12-29)
 
 Priorité : P1 = top 3 (à produire dans les 3 jours), P2 = rangs 4 à 8 (à planifier), P3 = le reste (en attente). Avant de lancer une idée : vérifier `content/sujets-publies.md` et la condition de lancement de sa fiche ci-dessus.
