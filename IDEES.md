@@ -58,6 +58,14 @@
   2. **[REMIS EN P1 le 30/12 : l'utilisateur précise que son avis ne compte pas face aux 100 K]** « Je transforme la carte » uniquement avec des chiffres calculables et sourcés : pont France-New York (distance, heures de route), Italie retournée sur la Nouvelle-Zélande (31/12), la France à la place de l'Australie (vraie taille, climat à cette latitude). Pas de scénario inventé (« le pire arrive à la fin ») qu'on ne peut pas prouver.
 - Test « action à la 1re personne » : à lancer après le test d'ouverture en cours, sur un sujet du point 2 (pont France–New York ou la France à la place de l'Australie, chiffres réels) ; jugé sur les vues à 72 h et l'abandon IG des 3 s.
 
+## 7. Questions tirées de l'article SocialBlaze « How to go viral » (30/12/2026, partagé par l'utilisateur) — tri par Claude
+Article de vendeur d'outil, conseils génériques et non sourcés : on garde les questions, on vérifie sur nos chiffres.
+- **P1 — « Qu'est-ce que le partage dit de celui qui partage ? »** Nos partages ≈ 0 (2 sur 13 600 vues FB depuis le 27/12). 043 (pays dans la France, 6 684 vues) est notre seul cas qui « parle de chez toi ». Règle à tester : chaque vidéo doit donner au spectateur une raison d'envoyer (fierté de son pays ou de sa région, débat entre pays, « regarde ce que je savais »). Test : vidéo régions du 31/12 (identité), classements subjectifs (§5, débat).
+- **P1 — Finir sur un bonus plutôt qu'un adieu.** RETENTION.md : les quiz perdent 20 → 2 % dans les 8 dernières secondes. Test : dernière chute = fait bonus le plus fort, teaser ≤ 2 s collé à la fin (quiz 7, 01/01).
+- **P2 — Répondre à chaque commentaire dans la 1re heure** (signal « vraie conversation »). Non vérifié officiellement ; coût : temps de l'utilisateur. À tester sur 3 vidéos, mesuré sur les vues FB à 72 h.
+- **Rejeté — « Ajoute un appel explicite : envoie ça à…, tague un ami »** : Meta pénalise les demandes explicites de partage, de tag et de commentaire (recherche du 18/12, point 4). On garde la raison de partager DANS le contenu, jamais la demande.
+- **Déjà appliqué** : accroche écrite à l'écran + 1re phrase dite, 3 accroches par vidéo, aller au but vite, heure selon notre public (leçon 17), contraste avant/après (« je transforme la carte », 051 a explosé sur Instagram).
+
 ## Classement automatique des idées (indice d'explosion du 2026-12-29)
 
 Priorité : P1 = top 3 (à produire dans les 3 jours), P2 = rangs 4 à 8 (à planifier), P3 = le reste (en attente). Avant de lancer une idée : vérifier `content/sujets-publies.md` et la condition de lancement de sa fiche ci-dessus.
