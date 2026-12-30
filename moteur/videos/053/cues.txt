@@ -1,0 +1,18 @@
+# nom  temps(s)  niveau(dB) — sons SFX Brain (moteur/sfx), +6 dB (règle du 28/12)
+whoosh-slow-soft 0.05 -13
+shimmer-short-soft 0.6 -15
+whoosh-slow-medium 3.15 -11
+impact-medium-firm 5.95 -8
+data-countup-short 7.15 -13
+data-number-land 8.6 -9
+whoosh-slow-soft 9.0 -14
+pop-small-in 11.07 -10
+data-number-land 15.6 -9
+shimmer-short-soft 17.2 -15
+impact-light-soft 18.6 -11
+whoosh-slow-medium 20.7 -12
+pop-small-in 22.09 -10
+whoosh-slow-medium 23.0 -12
+impact-light-soft 25.2 -10
+whoosh-slow-soft 28.1 -13
+pop-small-in 30.6 -10

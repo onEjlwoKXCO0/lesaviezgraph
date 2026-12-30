@@ -4439,6 +4439,116 @@
         }
       ],
       "verified": "29/12/2026"
+    },
+    {
+      "pillar": "echelle",
+      "series": "bizarreries",
+      "status": "verified",
+      "id": "053",
+      "publish_at": "2026-12-31T16:30:00+01:00",
+      "hook_options": [
+        "Quel pays est l'Italie… à l'envers ? (gardée : question, l'Italie visible et qui bascule dès 0 s)",
+        "L'Italie a une jumelle… à l'autre bout du monde (The Unexpected)",
+        "Retourne l'Italie : tu tombes sur un pays (action 1re personne, test en attente)"
+      ],
+      "share_trigger": "Bizarrerie de carte à demande prouvée (warm.sector « Italy has a twin, and it's upside down » : 21,7 K envois). Image 0 : l'Italie se soulève et bascule avant 1,5 s, vol vers la Nouvelle-Zélande, atterrissage ≈ 6 s. Chute : la France « de l'autre côté de la Terre », à côté de la Nouvelle-Zélande (place du spectateur). Créneau 16 h 30 (meilleur créneau FB, leçon 17). Objectifs 72 h : FB ≥ 1 500 vues, YouTube ≥ 3 000, au moins 3 partages au total ; si FB > 1 500 ou YT > 3 000 → 3 variantes sous 48 h (autres jumeaux à l'envers, antipodes de ton pays).",
+      "pinned_comment": "Depuis quel pays regardes-tu ? 🌍 Écris-le : je te dis ce qu'il y a pile de l'autre côté de la Terre 👇\n\n🗺️ Bonus : cette comparaison n'est pas nouvelle ! L'Annuaire officiel de la Nouvelle-Zélande de 1919 posait déjà le pays sur la carte de la Méditerranée. Et l'Italie (301 340 km²) est quand même 12 % plus grande que la Nouvelle-Zélande (268 838 km²).\n\nSources : CIA World Factbook, Brilliant Maps, NZ History, Journal du Net, geodatos. Image : NASA Earth Observatory (Blue Marble).",
+      "sources": [
+        {
+          "url": "https://www.cia.gov/the-world-factbook/countries/new-zealand/",
+          "label": "CIA World Factbook — Nouvelle-Zélande : 268 838 km², latitude comparable à l'Italie"
+        },
+        {
+          "url": "https://brilliantmaps.com/size-comparison/italy-vs-new-zealand/",
+          "label": "Brilliant Maps — Italie 301 340 km² contre Nouvelle-Zélande 268 838 km²"
+        },
+        {
+          "url": "https://nzhistory.govt.nz/node/12945",
+          "label": "NZ History — carte de l'Annuaire officiel néo-zélandais de 1919"
+        },
+        {
+          "url": "https://www.journaldunet.com/magazine/1540853-cd1-iles-terre",
+          "label": "Journal du Net — sous la France, les eaux néo-zélandaises"
+        },
+        {
+          "url": "https://www.geodatos.net/en/antipodes/france/paris",
+          "label": "geodatos — antipode de Paris, à 551 km des îles Chatham"
+        }
+      ],
+      "caption": "Quel pays est l'Italie… à l'envers ? 🇮🇹🔄🇳🇿\n\nRetourne l'Italie : elle tombe presque pile sur la Nouvelle-Zélande. Presque la même taille (301 340 km² contre 268 838 km²), la même distance de l'équateur (Rome à 41,9° nord, Wellington à 41,3° sud), des Alpes des deux côtés et des volcans des deux côtés.\n\nEt si tu creusais tout droit depuis la France, tu ressortirais dans la mer… juste à côté de la Nouvelle-Zélande.\n\n👉 Et ton pays, il tombe où de l'autre côté de la Terre ?\n\nSources : CIA World Factbook, Brilliant Maps, NZ History, Journal du Net.\n\n#géographie #carte #nouvellezelande #italie #culturegenerale",
+      "caption_tiktok": "Quel pays est l'Italie à l'envers ? 🇮🇹🔄🇳🇿 Et sous la France, il y a quoi ? 👇 #géographie #carte #nouvellezelande #italie #culturegenerale",
+      "caption_facebook_b": "Retourne l'Italie… elle tombe sur la Nouvelle-Zélande. 🇮🇹🇳🇿\n\nPresque la même taille, la même distance de l'équateur (Rome 41,9° nord, Wellington 41,3° sud), des Alpes et des volcans des deux côtés. Et sous la France, de l'autre côté de la Terre : la mer, juste à côté de la Nouvelle-Zélande.",
+      "caption_facebook_c": "L'Italie a une jumelle à l'autre bout du monde. 🇮🇹🔄🇳🇿\n\nRetournée, elle tombe presque pile sur la Nouvelle-Zélande : même taille ou presque, même latitude, des Alpes et des volcans des deux côtés. Et si tu creusais tout droit depuis la France, tu ressortirais à côté d'elle.",
+      "caption_facebook_d": "Creuse tout droit depuis la France… tu ressors à côté de la Nouvelle-Zélande. 🌍\n\nEt la Nouvelle-Zélande, c'est presque l'Italie à l'envers : même taille ou presque, même distance de l'équateur, des Alpes et des volcans des deux côtés.",
+      "yt_title": "Quel pays est l'Italie à l'envers ? 🇮🇹🔄",
+      "yt_description": "Quel pays est l'Italie… à l'envers ? 🇮🇹🔄🇳🇿\n\nRetourne l'Italie : elle tombe presque pile sur la Nouvelle-Zélande. Presque la même taille (301 340 km² contre 268 838 km²), la même distance de l'équateur : Rome à 41,9° nord, Wellington à 41,3° sud. Des Alpes des deux côtés, des volcans des deux côtés.\n\nEt si tu creusais tout droit à travers la Terre depuis la France, tu ressortirais dans la mer, juste à côté de la Nouvelle-Zélande. Tu savais… ? 👀\n\nSources : CIA World Factbook ; Brilliant Maps ; NZ History (Annuaire officiel néo-zélandais de 1919) ; Journal du Net ; geodatos. Image : NASA Earth Observatory.\n\n#géographie #cultureg #apprendre #nouvellezelande #italie",
+      "alt_text": "Globe : l'Italie se soulève, se retourne et traverse la planète pour se poser sur la Nouvelle-Zélande ; jauge des surfaces, lignes de l'équateur et des 41° Sud, Alpes et volcans des deux pays, puis la France et son contour de l'autre côté de la Terre, dans la mer près de la Nouvelle-Zélande.",
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Quel pays est l'Italie… *à l'envers* ?",
+          "sub": "Bizarrerie de la carte"
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "verified": "30/12/2026"
+    },
+    {
+      "pillar": "francophonie",
+      "series": "bizarreries",
+      "status": "verified",
+      "id": "054",
+      "publish_at": "2026-12-31T19:00:00+01:00",
+      "hook_options": [
+        "Où la France touche-t-elle les Pays-Bas ? (gardée : question, demande prouvée 553 K en FR)",
+        "La France a une frontière avec les Pays-Bas (The Unexpected, réponse trop tôt)",
+        "Cette île a deux pays et zéro douane (Data-Driven, titre YouTube possible)"
+      ],
+      "share_trigger": "Bizarrerie de carte à demande prouvée (« La France touche les Pays-Bas… » 553 K vues en FR en 5 jours ; Saint-Martin 868 K chez GeoGlobeTales). Recette du record Diomède : image satellite réelle dès l'arrivée sur l'île (Sentinel-2). Pays du public : France, Belgique, Pays-Bas. Objectifs 72 h : FB ≥ 1 500 vues, YouTube ≥ 3 000, au moins 3 partages ; si dépassé → refaire sous 48 h une autre frontière absurde (Point Roberts déjà fait ; candidats : île des Faisans, Baarle déjà fait).",
+      "pinned_comment": "Depuis quel pays regardes-tu ? 🌍 Et toi, tu prendrais quel côté de l'île : France 🇫🇷 ou Pays-Bas 🇳🇱 ? 👇\n\n🏝️ Bonus : l'île fait 87 km², moins que Paris (105 km²). Et seule la partie française fait partie de l'Union européenne. La marche de 1648 est une légende locale : le vrai partage s'est fait par un traité, le traité de Concordia.\n\nSources : Universalis, IEDOM, CIA World Factbook, Guinness World Records, Sénat. Contains modified Copernicus Sentinel data 2025.",
+      "sources": [
+        {
+          "url": "https://www.universalis.fr/encyclopedie/saint-martin-ile/",
+          "label": "Universalis — Saint-Martin : partage de 1648, 53 km² et 34 km², frontière sans contrôle"
+        },
+        {
+          "url": "https://www.iedom.fr/IMG/rapport_annuel_iedom_st-martin_2020/index-21.html",
+          "label": "IEDOM — traité de 1648, frontière totalement ouverte, la légende de la marche"
+        },
+        {
+          "url": "https://www.cia.gov/the-world-factbook/about/archives/2023/countries/saint-martin",
+          "label": "CIA World Factbook — la frontière traverse le lagon de Simpson Bay"
+        },
+        {
+          "url": "https://www.guinnessworldrecords.com/world-records/683161-smallest-shared-island-inhabited",
+          "label": "Guinness World Records — plus petite île habitée partagée entre deux pays"
+        },
+        {
+          "url": "https://www.senat.fr/rap/l25-514/l25-514-syn.pdf",
+          "label": "Sénat — rapport 2025 sur Saint-Martin"
+        }
+      ],
+      "caption": "Où la France touche-t-elle les Pays-Bas ? 🇫🇷🇳🇱\n\nPas en Europe : sur l'île de Saint-Martin, dans les Caraïbes. Au nord la France (53 km²), au sud les Pays-Bas (34 km²), et aucun contrôle à la frontière, qui coupe même un lagon en deux. C'est la plus petite île habitée du monde partagée entre deux pays.\n\nLe partage date de 1648 (traité de Concordia). Et selon la légende, un Français et un Hollandais ont marché chacun de leur côté… le Français est allé plus loin.\n\n👉 Tu prendrais quel côté ?\n\nSources : Universalis, IEDOM, CIA World Factbook, Guinness World Records.\n\n#géographie #carte #saintmartin #frontière #culturegenerale",
+      "caption_tiktok": "Où la France touche-t-elle les Pays-Bas ? 🇫🇷🇳🇱 Pas en Europe… 👇 #géographie #saintmartin #frontière #carte #culturegenerale",
+      "caption_facebook_b": "Où la France touche-t-elle les Pays-Bas ? 🇫🇷🇳🇱\n\nSur l'île de Saint-Martin, dans les Caraïbes : la France au nord, les Pays-Bas au sud, et aucun contrôle à la frontière. C'est la plus petite île habitée du monde partagée entre deux pays, depuis 1648.",
+      "caption_facebook_c": "La France a une frontière avec les Pays-Bas… mais pas en Europe. 🏝️\n\nSur l'île de Saint-Martin, dans les Caraïbes, la frontière n'a aucun contrôle et coupe même un lagon en deux. Selon la légende, le partage de 1648 s'est fait en marchant… et le Français est allé plus loin.",
+      "caption_facebook_d": "Cette île a deux pays et zéro douane. 🇫🇷🇳🇱\n\nSaint-Martin, dans les Caraïbes : la France au nord, les Pays-Bas au sud, depuis 1648. C'est la plus petite île habitée du monde partagée entre deux pays.",
+      "yt_title": "Où la France touche-t-elle les Pays-Bas ? 🇫🇷🇳🇱",
+      "yt_description": "Où la France touche-t-elle les Pays-Bas ? 🇫🇷🇳🇱\n\nPas en Europe : sur l'île de Saint-Martin, dans les Caraïbes. Au nord, la France (53 km²) ; au sud, les Pays-Bas (34 km²). Il n'y a aucun contrôle à la frontière, qui coupe même un lagon en deux. C'est la plus petite île habitée du monde partagée entre deux pays.\n\nLe partage date du traité de Concordia, en 1648. Selon la légende, un Français et un Hollandais ont marché chacun de leur côté… et le Français est allé plus loin. Tu savais… ? 👀\n\nSources : Universalis ; IEDOM ; CIA World Factbook ; Guinness World Records ; Sénat. Contains modified Copernicus Sentinel data.\n\n#géographie #cultureg #apprendre #saintmartin #frontière",
+      "alt_text": "Globe : la France et les Pays-Bas s'allument en Europe, puis la caméra traverse l'Atlantique jusqu'à l'île de Saint-Martin vue par satellite ; la frontière se trace entre le nord français et le sud néerlandais, traverse un lagon ; record de la plus petite île habitée partagée ; deux marcheurs partent en sens opposés.",
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Où la France touche-t-elle les *Pays-Bas* ?",
+          "sub": "Bizarrerie de la carte"
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "verified": "30/12/2026"
     }
   ]
 }
