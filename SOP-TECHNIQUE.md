@@ -187,3 +187,10 @@ Pièges vus : fichier modifié mais serveur absent = mauvais fichier ou appli pa
 - Source : NASA Blue Marble Next Generation (domaine public, crédit « NASA Earth Observatory »), 21 600 × 10 800 px, https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/july/world.topo.bathy.200407.3x21600x10800.jpg (domaine autorisé par l'utilisateur dans claude.ai › Paramètres › Capacités).
 - Réduite à 8192 × 4096 (`moteur/textures/earth-bm-8k.jpg`, Pillow LANCZOS, qualité 92) ; `capture.py` utilise TEX=8192 par défaut ; `globe.html` charge ce fichier dès que TEX > 4096.
 - Piège : 16 384 px fait planter Chrome (mémoire : le globe crée plusieurs images de cette taille ; 7 Go disponibles). 2 rendus 8K en parallèle passent, 3 c'est la limite.
+
+## Image satellite d'une petite île (30/12/2026, Saint-Martin)
+1. Outil `gis-mcp` › `download_satellite_imagery` sur le PC (Sentinel-2 L2A, Planetary Computer), boîte serrée autour de l'île, période de 2-3 semaines.
+2. Si l'image est coupée en biais ou noire d'un côté : l'île est au bord de la fauchée de cette orbite. Changer de date pour tomber sur l'autre orbite relative (Saint-Martin : orbite 39, tuile 20QMF, pas 139). Nuages : tester plusieurs dates de la même orbite.
+3. Zone plus grande qu'un téléchargement : 2 boîtes qui se chevauchent, puis `rasterio.merge` (même projection UTM).
+4. Couleurs : étirement 2-98 %, saturation ×1,15, JPEG 10 m/px. Bords : élargir l'image de 700 px couleur mer et fondre (flou 60 px) pour que la caméra puisse dézoomer sans bord visible.
+5. Mention « Contains modified Copernicus Sentinel data 2025 » à l'écran et dans le commentaire épinglé.

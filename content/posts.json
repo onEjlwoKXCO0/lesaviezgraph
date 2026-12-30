@@ -4442,6 +4442,49 @@
     },
     {
       "pillar": "echelle",
+      "series": "quiz-format-b",
+      "status": "verified",
+      "id": "052",
+      "publish_at": "2026-12-31T12:30:00+01:00",
+      "hook_options": [
+        "Ce pays, tu le trouves en trois secondes ? (gardée : la question est le 1er compte à rebours)",
+        "Le 5e, presque personne ne le trouve. (The Unexpected)",
+        "Tu fais 5 sur 5 ? (Data-Driven)"
+      ],
+      "share_trigger": "Quiz partie 6, difficulté graduée (très facile → difficile) après le commentaire « 1/5 » sur le quiz 5 : test d'une seule variable, la difficulté. Même ouverture que le quiz 5 (silhouette + compte à rebours dès 0 s, 1re réponse ≈ 3 s). Caméra qui monte puis vole entre les pays (pas de zoom avant-arrière), 1 pastille par réponse. Objectifs à 72 h : YouTube ≥ 1 200 vues et « ont continué » ≥ 45 % ; Facebook ≥ 1 000 vues ; TikTok ≥ 350 vues et temps moyen ≥ 12 s ; Instagram ≥ 150. Comparer au quiz 5 (expert) : si la version graduée fait mieux, on garde la gradation.",
+      "pinned_comment": "Depuis quel pays regardes-tu ? 🌍 Et ton score, combien sur 5 ? 👇\n🇲🇳 Bonus : la Mongolie fait près de 3 fois la France métropolitaine, mais compte à peine 3,5 millions d'habitants, dont près de la moitié dans la capitale, Oulan-Bator.\nPartie 7 demain midi.\nSources : Guinness World Records, Universalis (2,25 hab./km² en 2024). Frontières : Natural Earth · Drapeaux : flag-icons · Image : NASA Earth Observatory (Blue Marble).",
+      "sources": [
+        {
+          "url": "https://www.guinnessworldrecords.com/world-records/most-sparsely-populated-country",
+          "label": "Guinness World Records — la Mongolie, pays souverain le moins densément peuplé (≈ 2 hab./km²)"
+        },
+        {
+          "url": "https://www.universalis.fr/donnees-pays/indicateur/densite/mongolie/",
+          "label": "Universalis — Densité de la Mongolie : 2,25 hab./km² (2024)"
+        }
+      ],
+      "caption": "Ce pays, tu le trouves en trois secondes ? 🌍\n\nEspagne, Inde, Vietnam, Pérou… et le boss final : la Mongolie, le pays le moins densément peuplé du monde (≈ 2 habitants par km²).\n\n👉 Ton score sur 5 ?\n\nCet après-midi : quel pays est l'Italie à l'envers.\n\n#quiz #géographie #carte #culturegenerale #pays",
+      "caption_tiktok": "Ce pays, tu le trouves en 3 secondes ? 🇪🇸🇮🇳🇻🇳🇵🇪🇲🇳 Ton score sur 5 ? 👇 #quiz #géographie #carte #culturegenerale #pays",
+      "caption_facebook_b": "Ce pays, tu le trouves en trois secondes ? 🌍\n\n1. L'Espagne, la voisine.\n2. L'Inde, le pays le plus peuplé du monde.\n3. Le Vietnam, tout en longueur le long de la mer.\n4. Le Pérou, sur la côte Pacifique de l'Amérique du Sud.\n5. La Mongolie, le pays le moins densément peuplé du monde : environ 2 habitants par km².\n\nCombien tu en as trouvé ?",
+      "caption_facebook_c": "Ce pays, tu le trouves en trois secondes ? 🌍\n\nEspagne, Inde, Vietnam, Pérou… et le boss final : la Mongolie, le pays le moins densément peuplé du monde (≈ 2 habitants par km²).\n\n👉 Ton score sur 5 ?\n\nCet après-midi : quel pays est l'Italie à l'envers.\n\n#quiz #géographie #carte #culturegenerale #pays #monde #apprendre #savoir #geography #map #worldmap #fyp #pourtoi #lesaviezvous #funfact #faitsinsolites #science",
+      "caption_facebook_d": "Le 5e, presque personne ne le trouve. 🌍\n\nEspagne, Inde, Vietnam, Pérou… et le boss final : la Mongolie, le pays le moins densément peuplé du monde (≈ 2 habitants par km²).\n\n👉 Ton score sur 5 ?\n\nCet après-midi : quel pays est l'Italie à l'envers.\n\n#quiz #géographie #carte #culturegenerale #pays",
+      "yt_title": "Ce pays, tu le trouves en 3 secondes ? 🌍",
+      "yt_description": "Ce pays, tu le trouves en 3 secondes ? 🌍\n\nUn pays apparaît sur le globe, tu as 3 secondes pour trouver son nom avant la réponse, du plus facile au plus dur : Espagne, Inde, Vietnam, Pérou… et le boss final, la Mongolie.\n\nTu savais que la Mongolie est le pays le moins densément peuplé du monde, avec environ 2 habitants par km² ? 👀 La partie 7 sort demain midi.\n\nSources : Guinness World Records, Universalis. Image : NASA Earth Observatory.\n\n#géographie #cultureg #apprendre #quiz #pays",
+      "alt_text": "Quiz sur le globe satellite : cinq pays apparaissent en silhouette blanche avec un compte à rebours de 3 secondes, du plus facile au plus dur, puis se remplissent de leur drapeau : Espagne, Inde, Vietnam, Pérou et Mongolie (« ≈ 2 habitants par km² »). Les cinq drapeaux se rangent en bas. Fin : « Combien sur cinq ? » et cap sur l'Italie.",
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Ce pays, tu le trouves en *3 secondes* ?",
+          "sub": "Quiz · partie 6"
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "verified": "30/12/2026"
+    },
+    {
+      "pillar": "echelle",
       "series": "bizarreries",
       "status": "verified",
       "id": "053",
