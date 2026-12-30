@@ -32,6 +32,12 @@
 - **Statut :** idée pour janvier, après l'échéance.
 
 <!-- classement-auto:debut -->
+## 4. « Le jumeau à l'envers » (Nouvelle-Zélande = Italie retournée) — P1, ajouté le 30/12/2026
+- Preuve : Reel Instagram warm.sector (« Italy has a twin, and it's upside down »), capture de l'utilisateur du 30/12 : 19,5 K j'aime, 430 commentaires, 720 republications, **21,7 K envois** (plus d'envois que de j'aime : c'est exactement notre verrou n° 8, le partage). Idée ancienne et prouvée : carte de l'Annuaire officiel néo-zélandais de 1919 (nzhistory.govt.nz), reprise virale en 2019 (Helen Clark).
+- Faits vérifiés : Italie 301 340 km², Nouvelle-Zélande 268 838 km² (CIA World Factbook ; Brilliant Maps) → l'Italie est 12 % plus grande. Mont Blanc 4 809 m contre Aoraki 3 724 m (Brilliant Maps). À vérifier avant le script : latitudes extrêmes (≈ 35,5-47° N contre ≈ 34,4-47,3° S), Rome 41,9° N / Wellington 41,3° S, volcans (Etna, Vésuve / Ruapehu, Taranaki), et les antipodes de la France (îles des Antipodes ↔ près de Cherbourg ?).
+- Notre angle (ne pas copier) : l'Italie se détache de la carte, se retourne et traverse le globe pour se poser sur la Nouvelle-Zélande (même taille réelle) ; puis le pays du spectateur : « et le jumeau de la France ? » (antipodes) → place pour le spectateur et raison d'envoyer.
+- Condition de lancement : vérifications ci-dessus faites ; créneau du 31/12 ou du 01/01.
+
 ## Classement automatique des idées (indice d'explosion du 2026-12-29)
 
 Priorité : P1 = top 3 (à produire dans les 3 jours), P2 = rangs 4 à 8 (à planifier), P3 = le reste (en attente). Avant de lancer une idée : vérifier `content/sujets-publies.md` et la condition de lancement de sa fiche ci-dessus.
