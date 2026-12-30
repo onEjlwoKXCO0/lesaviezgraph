@@ -2382,10 +2382,12 @@ function grab(u, onp) {
   });
 }
 const cache = new Map();
+let curVid = null;
 async function files(sec, kind, onp) {
   const key = sec.id + kind;
   const isVid = !(kind === 'ig' && !sec.dataset.igvid);
-  if (isVid) for (const k of [...cache.keys()]) if (k !== key && k.endsWith('#v')) { cache.delete(k); cache.delete(k.slice(0, -2)); ready.delete(k.slice(0, -2)); }  // une seule vidéo en mémoire
+  if (isVid && curVid && curVid !== key) { cache.delete(curVid); ready.delete(curVid); }  // une seule vidéo en mémoire
+  if (isVid) curVid = key;
   if (!cache.has(key)) {
     const urls = isVid ? [sec.dataset.vid] : JSON.parse(sec.dataset.imgs);
     const pr = Promise.all(urls.map(async (u, i) => {
@@ -2395,7 +2397,6 @@ async function files(sec, kind, onp) {
     }));
     pr.then(() => ready.add(key), () => cache.delete(key));
     cache.set(key, pr);
-    if (isVid) cache.set(key + '#v', pr);
   }
   return cache.get(key);
 }
