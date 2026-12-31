@@ -22,28 +22,28 @@ const FRV = { metro: 371096, carib: 138440, guy: 131506, reu: 317356, may: 69238
 buildCarto({ value: () => 1, split: (id, ctr, area) => { if (id === '250') { const g = frTag(...ctr); frArea[g] = (frArea[g] || 0) + area; } return undefined; }, timing: () => ({ t0: 0, du: 1 }) });
 const pacific = (c) => (c.centroid[0] > 125 || c.centroid[0] < -125) && Math.abs(c.centroid[1]) < 32 && !['840', '036', '554', '608', '360', '598', '392'].includes(c.id);
 const timing = (c) => {
-  if (c.id === '643') return { t0: 0.3, du: 3.6, col: '#8EC5EA' };
+  if (c.id === '643') return { t0: 0.2, du: 2.5, col: '#8EC5EA' };
   if (LANDLOCKED.includes(c.id)) return { t0: 4.5, du: 1.3, col: '#EFE6D2' };
   if (c.id === '296') return { t0: 8.3, du: 2.1, col: '#FFB08A' };
   if (FR.includes(c.id)) return { t0: 12.2, du: 2.6, col: '#FF4F1F' };
   if (US.includes(c.id)) return { t0: 13.6, du: 1.8, col: '#8EC5EA' };
   if (pacific(c)) return { t0: 7.4, du: 2.6, col: '#EFE6D2' };
-  return { t0: 0.8 + ((c.centroid[0] + 180) % 360) / 360 * 3.2, du: 3.2, col: '#EFE6D2' }; };
+  return { t0: 0.4 + ((c.centroid[0] + 180) % 360) / 360 * 2.4, du: 2.8, col: '#EFE6D2' }; };
 const LIST = buildCarto({ value, timing, split: (id, ctr, area) => (id === '250' ? FRV[frTag(...ctr)] * area / frArea[frTag(...ctr)] : undefined) });
 
 // ── caméra : Russie → Asie centrale → Pacifique (Kiribati, Polynésie, Nouvelle-Calédonie, Hawaï) → recul ──
 const unwrap = (() => { let p = null; return (l) => { if (p !== null) { while (l - p > 180) l -= 360; while (l - p < -180) l += 360; } p = l; return l; }; })();
 const RU0 = face(unwrap(80), 52), RU = face(unwrap(92), 60), KZ = face(unwrap(70), 45), MID = face(unwrap(125), 20), KI = face(unwrap(-176), 0), KI2 = face(unwrap(-170), -4), SP = face(unwrap(-168), -2), SP2 = face(unwrap(-165), 1), END = face(unwrap(-150), 5);
 const cam = makeCam([
-  { t: 0, ...RU0, d: 3.1, p: 0.05, y: -0.6 }, { t: 2.8, ...RU, d: 2.6, p: 0.24, y: -0.1 }, { t: 4.6, ...KZ, d: 2.4, p: 0.3, y: 0.2 },
-  { t: 6.5, ...MID, d: 3.0, p: 0.1, y: 0.0 }, { t: 8.4, ...KI, d: 2.75, p: 0.18, y: -0.2 }, { t: 10.8, ...KI2, d: 2.45, p: 0.32, y: 0.2 },
-  { t: 12.6, ...SP, d: 3.15, p: 0.1, y: -0.12 }, { t: 14.5, ...SP2, d: 2.8, p: 0.26, y: -0.32 }, { t: 16.6, ...SP, d: 3.0, p: 0.18, y: 0.3 }, { t: DUR, ...END, d: 3.6, p: 0.05, y: 0.1 },
+  { t: 0, ...RU0, d: 3.9, p: 0.03, y: -0.95 }, { t: 2.8, ...RU, d: 2.6, p: 0.24, y: -0.1 }, { t: 4.6, ...KZ, d: 2.4, p: 0.3, y: 0.2 },
+  { t: 6.5, ...MID, d: 3.0, p: 0.1, y: 0.0 }, { t: 8.4, ...KI, d: 2.75, p: 0.18, y: -0.4 }, { t: 10.8, ...KI2, d: 2.3, p: 0.38, y: 0.45 },
+  { t: 12.6, ...SP, d: 3.15, p: 0.1, y: -0.2 }, { t: 14.5, ...SP2, d: 2.7, p: 0.3, y: -0.6 }, { t: 16.6, ...SP, d: 3.0, p: 0.18, y: 0.5 }, { t: DUR, ...END, d: 3.6, p: 0.05, y: 0.1 },
 ]);
 const T = { russie: 2.82, sansmer: 5.4, pacifique: 7.28, kiribati: 8.68, geantes: 10.18, france: 12.02, iles: 13.02, usa: 14.8, place: 15.84, teaser: 17.14 };
 
 function drawFx(t) {
   X.clearRect(0, 0, innerWidth, innerHeight); scene.updateMatrixWorld(true); camera.updateMatrixWorld(true);
-  X.fillStyle = `rgba(4,10,22,${0.25 + 0.45 * ease(t / 2.2)})`; X.fillRect(0, 0, innerWidth, innerHeight);
+  X.fillStyle = `rgba(4,10,22,${0.15 + 0.3 * ease(t / 2.2)})`; X.fillRect(0, 0, innerWidth, innerHeight);
   drawCarto(X, LIST, t, { glowOf: (o, tt) => (o.id === '296' && tt > T.kiribati) || (FR.includes(o.id) && tt > T.iles) ? 0.6 + 0.3 * Math.sin(tt * 5) : 0 });
   // image 0 : ce que veut dire « sa mer »
   { const a = win(t, -1, 4.4, 0.1, 0.4); if (a > 0) pill(X, innerWidth / 2, 252, 'sa mer = la zone maritime qu\u2019il possède (ZEE)', 'rgba(12,14,20,.85)', '#F3EEE3', 12, 1, a); }

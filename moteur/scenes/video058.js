@@ -10,29 +10,29 @@ document.getElementById('src').style.top = '850px';
 const DUR = 21.1, REF = 175.7e6 / 148460;
 const AFR = (c) => c.centroid[0] > -20 && c.centroid[0] < 52 && c.centroid[1] > -36 && c.centroid[1] < 36 && !['682', '887', '512', '784', '634', '048', '414', '368', '364', '400', '376', '422', '760', '275', '792', '196', '300', '380', '724', '620', '470'].includes(c.id) && !(c.centroid[1] > 30 && c.centroid[0] > 30);
 const timing = (c) => {
-  if (c.id === '156') return { t0: 0.5, du: 4.4, col: '#F3D9A4' };
+  if (c.id === '156') return { t0: 0.9, du: 3.6, col: '#F3D9A4' };
   if (c.id === '076') return { t0: 5.0, du: 1.9, col: '#BFE3B4' };
   if (c.id === '840') return { t0: 3.0, du: 6.0, col: '#8EC5EA' };
   if (c.id === '384') return { t0: 8.6, du: 1.1, col: '#FF8A3D' };
   if (c.id === '566') return { t0: 10.2, du: 1.5, col: '#FFB08A' };
   if (c.id === '180') return { t0: 12.7, du: 2.3, col: '#FF4F1F' };
   if (AFR(c)) return { t0: 7.0, du: 2.2, col: '#F0C9A0' };
-  return { t0: 1.0 + ((c.centroid[0] + 180) % 360) / 360 * 3.0, du: 4.0, col: '#EFE6D2' }; };
+  return { t0: 1.0 + ((c.centroid[0] + 180) % 360) / 360 * 2.2, du: 3.2, col: '#EFE6D2' }; };
 const LIST = buildCarto({ value: (id) => DATA.pop2100[id] ?? null, value0: (id) => DATA.pop2025[id] ?? null, unit: 1 / REF, cap: 1.4, timing });
 
 const unwrap = (() => { let p = null; return (l) => { if (p !== null) { while (l - p > 180) l -= 360; while (l - p < -180) l += 360; } p = l; return l; }; })();
 const CN0 = face(unwrap(108), 26), CN = face(unwrap(104), 33), MID = face(unwrap(30), 5), BR = face(unwrap(-52), -12), AF = face(unwrap(15), 6), WA = face(unwrap(0), 8), AF2 = face(unwrap(12), 4), CD = face(unwrap(22), -2), CD2 = face(unwrap(24), -4), EU = face(unwrap(10), 22), END = face(unwrap(4), 26);
 const cam = makeCam([
-  { t: 0, ...CN0, d: 4.1, p: 0.04, y: -0.9 }, { t: 1.8, ...CN0, d: 2.75, p: 0.16, y: -0.35 }, { t: 3.8, ...CN, d: 2.3, p: 0.32, y: 0.15 }, { t: 5.0, ...MID, d: 3.5, p: 0.05, y: 0.0 }, { t: 6.4, ...BR, d: 2.45, p: 0.22, y: -0.2 },
-  { t: 8.0, ...AF, d: 2.8, p: 0.12, y: -0.25 }, { t: 9.7, ...WA, d: 1.95, p: 0.4, y: 0.3 }, { t: 11.9, ...AF2, d: 2.4, p: 0.26, y: -0.2 },
-  { t: 13.6, ...CD, d: 2.05, p: 0.42, y: -0.35 }, { t: 16.4, ...CD2, d: 1.9, p: 0.5, y: 0.4 }, { t: 18.4, ...EU, d: 2.9, p: 0.12, y: 0.0 }, { t: DUR, ...END, d: 3.2, p: 0.06, y: -0.1 },
+  { t: 0, ...CN0, d: 4.8, p: 0.03, y: -1.3 }, { t: 1.8, ...CN0, d: 2.5, p: 0.2, y: -0.2 }, { t: 3.8, ...CN, d: 2.3, p: 0.32, y: 0.15 }, { t: 5.0, ...MID, d: 3.5, p: 0.05, y: 0.0 }, { t: 6.4, ...BR, d: 2.45, p: 0.22, y: -0.2 },
+  { t: 8.0, ...AF, d: 2.8, p: 0.12, y: -0.25 }, { t: 9.7, ...WA, d: 1.9, p: 0.42, y: 0.45 }, { t: 10.8, ...WA, d: 2.2, p: 0.3, y: -0.2 }, { t: 11.9, ...AF2, d: 2.6, p: 0.2, y: -0.45 },
+  { t: 13.6, ...CD, d: 2.0, p: 0.42, y: -0.1 }, { t: 15.0, ...CD2, d: 2.3, p: 0.3, y: 0.55 }, { t: 16.5, ...CD, d: 1.85, p: 0.5, y: -0.35 }, { t: 18.4, ...EU, d: 2.9, p: 0.12, y: 0.0 }, { t: DUR, ...END, d: 3.2, p: 0.06, y: -0.1 },
 ]);
 const T = { an: 2.76, chine: 4.0, bresil: 5.9, afrique: 8.0, triple: 9.6, nigeria: 10.66, usa: 11.64, congo: 13.38, quatre: 14.78, teaser: 17.04 };
 
 function drawFx(t) {
   X.clearRect(0, 0, innerWidth, innerHeight); scene.updateMatrixWorld(true); camera.updateMatrixWorld(true);
-  X.fillStyle = `rgba(4,10,22,${0.25 + 0.43 * ease(t / 1.6)})`; X.fillRect(0, 0, innerWidth, innerHeight);
-  drawCarto(X, LIST, t, { pre: { t0: 0.05, du: 1.5 }, glowOf: (o, tt) => (o.id === '180' && tt > T.congo) || (o.id === '384' && tt > T.triple - 0.3 && tt < 12) ? 0.6 + 0.3 * Math.sin(tt * 5) : 0 });
+  X.fillStyle = `rgba(4,10,22,${0.15 + 0.3 * ease(t / 1.6)})`; X.fillRect(0, 0, innerWidth, innerHeight);
+  drawCarto(X, LIST, t, { pre: { t0: 0.0, du: 1.2 }, glowOf: (o, tt) => (o.id === '180' && tt > T.congo) || (o.id === '384' && tt > T.triple - 0.3 && tt < 12) ? 0.6 + 0.3 * Math.sin(tt * 5) : 0 });
   // année qui défile de 2025 à 2100 (image 0 : 2025 déjà affiché)
   { const k = ease((t - 0.2) / 2.56), yr = Math.round(lerp(2025, 2100, k)); const a = win(t, -1, 7.0, 0.1, 0.5);
     if (a > 0) pill(X, innerWidth / 2, 335, String(yr), yr === 2100 ? '#FF4F1F' : 'rgba(12,14,20,.88)', '#fff', 26, yr === 2100 ? pop(t - T.an) || 1 : 1, a); }
