@@ -65,6 +65,30 @@
     "partie sept",
     "partie 7"
    ]
+  },
+  {
+   "quand": "2027-01-01T14:30",
+   "sujet": "Le monde redimensionné, épisode 2 : par les touristes",
+   "mots": [
+    "touristes",
+    "redimensionné"
+   ]
+  },
+  {
+   "quand": "2027-01-01T16:30",
+   "sujet": "Le monde redimensionné, épisode 3 : par la mer qu'il possède",
+   "mots": [
+    "mer",
+    "redimensionné"
+   ]
+  },
+  {
+   "quand": "2027-01-01T19:00",
+   "sujet": "Le monde redimensionné, épisode 4 : la population en 2100",
+   "mots": [
+    "2100",
+    "redimensionné"
+   ]
   }
  ]
 }
