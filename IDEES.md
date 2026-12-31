@@ -31,6 +31,17 @@
 - Exemple : « Tu es Napoléon. Tu as besoin d'argent. » (recherche du 18/12).
 - **Statut :** idée pour janvier, après l'échéance.
 
+## 4. Veille Earth Glitch (@earthglitch.clips, Instagram), relevée le 31/12/2026
+- **Compte :** 20 publications, 2 492 abonnés. Cartes du monde plates façon dessin animé, drapeaux qui remplissent les pays, deux icônes et une question en haut. Reels publiés entre le 25 et le 30/12, durée 36 à 92 s.
+- **Vues Instagram** (capture de l'utilisateur, 31/12 19 h) : « Is food a human right? » 1 M ; « Now leaving No. 1 » (« What if everyone went back to where they came from? ») 825 K ; « Wash or wipe? » 618 K ; « Fewest countries to cross? » (Norvège → Corée du Nord) 225 K ; « How far apart? » (Russie-États-Unis, tout récent) 2 945.
+- **Les mêmes sur YouTube** (relevé du 31/12) : Norvège → Corée du Nord 41 735 vues en 4 jours ; « Wash or wipe » 1 183 ; « Everyone went back » 1 331 ; « Food » 38. → Chez eux, c'est Instagram qui explose, pas YouTube.
+- **Mécanique :** une carte du monde qui se remplit pays par pays + une question qui concerne le pays de chaque spectateur (« Does your country… ? »), description « Guess before the map fills up 👇 ». Avec 2,5 K abonnés : la diffusion Instagram ne dépend pas des abonnés. Point commun avec notre 051 (meilleur score Instagram) : la carte du monde entière qui change.
+- **Idées tirées (une ligne = un sujet) :**
+  - **P1 « Combien de pays faut-il traverser, au minimum, de X à Y ? »** Preuve : 225 K sur Instagram et 41,7 K sur YouTube en 4 jours. Notre version : départ de la France ou de la Belgique (identité) vers un pays lointain, avec un passage surprise (petite frontière que personne ne connaît). Exemples à vérifier : France → Chine, Portugal → Corée du Nord, Belgique → Inde. Moteur : globe + route tracée pays par pays (proche de 047). **Statut : à produire dans les 3 jours** (sujet prouvé, moins de 60 jours).
+  - **P1 « Ton pays se lave ou s'essuie ? »** (618 K). Condition : une source fiable par pays (enquête publiée). Sans source, on ne le fait pas (§8).
+  - **P2 « Combien de semaines de congé ton pays donne-t-il aux mamans ? »** Données OIT ou OCDE par pays. Preuve à confirmer : vues pas encore visibles le 31/12.
+  - **Écartés :** « Is food a human right? » (vote à l'ONU, sujet politique), « What if everyone went back » (immigration, politique et sensible), Russie-États-Unis (déjà fait : Diomède, notre record Facebook).
+
 <!-- classement-auto:debut -->
 ## Classement automatique des idées (indice d'explosion du 2026-12-31)
 

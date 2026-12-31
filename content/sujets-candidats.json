@@ -1,165 +1,181 @@
 {
-  "note": "Requêtes YouTube (shorts) suivies par l'indice d'explosion. Ajouter/retirer librement. 'angle' = notre version.",
-  "candidats": [
-    {
-      "q": "combien de pays tiennent dans la France",
-      "angle": "Combien de pays tiennent dans la France ?"
-    },
-    {
-      "q": "Iran taille réelle",
-      "angle": "Combien de France dans l'Iran ?"
-    },
-    {
-      "q": "plus petit pays du monde",
-      "angle": "Micronations / plus petit pays"
-    },
-    {
-      "q": "pays qui n'existent pas",
-      "angle": "Pays non reconnus"
-    },
-    {
-      "q": "plus grands pays du monde",
-      "angle": "Classement animé des géants"
-    },
-    {
-      "q": "quiz drapeaux combien sur 20",
-      "angle": "Quiz drapeaux"
-    },
-    {
-      "q": "quiz pays du monde",
-      "angle": "Quiz 5 pays"
-    },
-    {
-      "q": "île des Faisans",
-      "angle": "Bizarrerie : l'île qui change de pays"
-    },
-    {
-      "q": "Point Roberts",
-      "angle": "Bizarrerie : la ville coupée des États-Unis"
-    },
-    {
-      "q": "enclave pays",
-      "angle": "Enclaves"
-    },
-    {
-      "q": "Baarle",
-      "angle": "Baarle (Belgique / Pays-Bas)"
-    },
-    {
-      "q": "Kaliningrad",
-      "angle": "Bizarrerie : la Russie coupée de la Russie"
-    },
-    {
-      "q": "combien de France dans",
-      "angle": "Série Combien de France"
-    },
-    {
-      "q": "vraie taille des pays",
-      "angle": "Carte de Mercator / vraie taille"
-    },
-    {
-      "q": "pays le plus étrange du monde",
-      "angle": "Le pays le plus étrange"
-    },
-    {
-      "q": "frontière la plus bizarre",
-      "angle": "Frontières absurdes"
-    },
-    {
-      "q": "île la plus isolée du monde",
-      "angle": "Îles isolées"
-    },
-    {
-      "q": "Algérie plus grand pays d'Afrique",
-      "angle": "Algérie (public)"
-    },
-    {
-      "q": "Belgique géographie",
-      "angle": "Belgique (public)"
-    },
-    {
-      "q": "Suisse géographie",
-      "angle": "Suisse (public)"
-    },
-    {
-      "q": "Québec géographie",
-      "angle": "Québec (public)"
-    },
-    {
-      "q": "Groenland taille",
-      "angle": "Groenland"
-    },
-    {
-      "q": "Antarctique taille",
-      "angle": "Antarctique"
-    },
-    {
-      "q": "Russie taille",
-      "angle": "Russie"
-    },
-    {
-      "q": "Australie plus large que la Lune",
-      "angle": "Lune contre Australie"
-    },
-    {
-      "q": "Australia wider than the moon",
-      "angle": "Lune contre Australie (EN)"
-    },
-    {
-      "q": "si la taille des pays dépendait de leur population",
-      "angle": "Le monde redimensionné par la population"
-    },
-    {
-      "q": "world map if countries were sized by population",
-      "angle": "Le monde redimensionné par la population (EN)"
-    },
-    {
-      "q": "carte du monde nombre de francophones",
-      "angle": "Le monde redimensionné par les francophones"
-    },
-    {
-      "q": "dépenses militaires par pays carte",
-      "angle": "Le monde redimensionné par les budgets militaires (YouTube seulement)"
-    },
-    {
-      "q": "Nouvelle-Zélande Italie à l'envers",
-      "angle": "Le jumeau à l'envers : l'Italie retournée tombe sur la Nouvelle-Zélande (preuve : warm.sector 21,7 K envois)"
-    },
-    {
-      "q": "Pangée continents recollés",
-      "angle": "Je recolle tous les continents (Pangée) — preuve whatsonearth2026 753 K vues"
-    },
-    {
-      "q": "fusionner la France avec",
-      "angle": "Je transforme la carte : fusionner / échanger des pays — preuve whatsonearth2026 44-63 K"
-    },
-    {
-      "q": "île interdite Brésil serpents",
-      "angle": "Île aux serpents (Queimada Grande) — preuve whatsonearth2026 18 K"
-    },
-    {
-      "q": "Derinkuyu ville souterraine",
-      "angle": "Ville souterraine en Turquie — preuve whatsonearth2026 38 K"
-    },
-    {
-      "q": "prénom le plus donné dans chaque pays",
-      "angle": "… de chaque pays : prénoms (identité du spectateur) — preuve whatsonearth2026 famille « de chaque pays » 205-810 K"
-    },
-    {
-      "q": "plat national de chaque pays carte",
-      "angle": "… de chaque pays : plats nationaux"
-    },
-    {
-      "q": "pont entre la France et les États-Unis",
-      "angle": "Je transforme la carte avec des chiffres réels — preuve whatsonearth2026 552 K"
-    },
-    {
-      "q": "marques que tu crois américaines",
-      "angle": "D'où ça vient vraiment : marques que tu crois américaines (texte + drapeaux, pas de logo)"
-    },
-    {
-      "q": "dessins animés de chaque pays",
-      "angle": "D'où ça vient vraiment : dessins animés de ton enfance (noms seuls, pas de personnage)"
-    }
-  ]
+ "note": "Requêtes YouTube (shorts) suivies par l'indice d'explosion. Ajouter/retirer librement. 'angle' = notre version.",
+ "candidats": [
+  {
+   "q": "combien de pays tiennent dans la France",
+   "angle": "Combien de pays tiennent dans la France ?"
+  },
+  {
+   "q": "Iran taille réelle",
+   "angle": "Combien de France dans l'Iran ?"
+  },
+  {
+   "q": "plus petit pays du monde",
+   "angle": "Micronations / plus petit pays"
+  },
+  {
+   "q": "pays qui n'existent pas",
+   "angle": "Pays non reconnus"
+  },
+  {
+   "q": "plus grands pays du monde",
+   "angle": "Classement animé des géants"
+  },
+  {
+   "q": "quiz drapeaux combien sur 20",
+   "angle": "Quiz drapeaux"
+  },
+  {
+   "q": "quiz pays du monde",
+   "angle": "Quiz 5 pays"
+  },
+  {
+   "q": "île des Faisans",
+   "angle": "Bizarrerie : l'île qui change de pays"
+  },
+  {
+   "q": "Point Roberts",
+   "angle": "Bizarrerie : la ville coupée des États-Unis"
+  },
+  {
+   "q": "enclave pays",
+   "angle": "Enclaves"
+  },
+  {
+   "q": "Baarle",
+   "angle": "Baarle (Belgique / Pays-Bas)"
+  },
+  {
+   "q": "Kaliningrad",
+   "angle": "Bizarrerie : la Russie coupée de la Russie"
+  },
+  {
+   "q": "combien de France dans",
+   "angle": "Série Combien de France"
+  },
+  {
+   "q": "vraie taille des pays",
+   "angle": "Carte de Mercator / vraie taille"
+  },
+  {
+   "q": "pays le plus étrange du monde",
+   "angle": "Le pays le plus étrange"
+  },
+  {
+   "q": "frontière la plus bizarre",
+   "angle": "Frontières absurdes"
+  },
+  {
+   "q": "île la plus isolée du monde",
+   "angle": "Îles isolées"
+  },
+  {
+   "q": "Algérie plus grand pays d'Afrique",
+   "angle": "Algérie (public)"
+  },
+  {
+   "q": "Belgique géographie",
+   "angle": "Belgique (public)"
+  },
+  {
+   "q": "Suisse géographie",
+   "angle": "Suisse (public)"
+  },
+  {
+   "q": "Québec géographie",
+   "angle": "Québec (public)"
+  },
+  {
+   "q": "Groenland taille",
+   "angle": "Groenland"
+  },
+  {
+   "q": "Antarctique taille",
+   "angle": "Antarctique"
+  },
+  {
+   "q": "Russie taille",
+   "angle": "Russie"
+  },
+  {
+   "q": "Australie plus large que la Lune",
+   "angle": "Lune contre Australie"
+  },
+  {
+   "q": "Australia wider than the moon",
+   "angle": "Lune contre Australie (EN)"
+  },
+  {
+   "q": "si la taille des pays dépendait de leur population",
+   "angle": "Le monde redimensionné par la population"
+  },
+  {
+   "q": "world map if countries were sized by population",
+   "angle": "Le monde redimensionné par la population (EN)"
+  },
+  {
+   "q": "carte du monde nombre de francophones",
+   "angle": "Le monde redimensionné par les francophones"
+  },
+  {
+   "q": "dépenses militaires par pays carte",
+   "angle": "Le monde redimensionné par les budgets militaires (YouTube seulement)"
+  },
+  {
+   "q": "Nouvelle-Zélande Italie à l'envers",
+   "angle": "Le jumeau à l'envers : l'Italie retournée tombe sur la Nouvelle-Zélande (preuve : warm.sector 21,7 K envois)"
+  },
+  {
+   "q": "Pangée continents recollés",
+   "angle": "Je recolle tous les continents (Pangée) — preuve whatsonearth2026 753 K vues"
+  },
+  {
+   "q": "fusionner la France avec",
+   "angle": "Je transforme la carte : fusionner / échanger des pays — preuve whatsonearth2026 44-63 K"
+  },
+  {
+   "q": "île interdite Brésil serpents",
+   "angle": "Île aux serpents (Queimada Grande) — preuve whatsonearth2026 18 K"
+  },
+  {
+   "q": "Derinkuyu ville souterraine",
+   "angle": "Ville souterraine en Turquie — preuve whatsonearth2026 38 K"
+  },
+  {
+   "q": "prénom le plus donné dans chaque pays",
+   "angle": "… de chaque pays : prénoms (identité du spectateur) — preuve whatsonearth2026 famille « de chaque pays » 205-810 K"
+  },
+  {
+   "q": "plat national de chaque pays carte",
+   "angle": "… de chaque pays : plats nationaux"
+  },
+  {
+   "q": "pont entre la France et les États-Unis",
+   "angle": "Je transforme la carte avec des chiffres réels — preuve whatsonearth2026 552 K"
+  },
+  {
+   "q": "marques que tu crois américaines",
+   "angle": "D'où ça vient vraiment : marques que tu crois américaines (texte + drapeaux, pas de logo)"
+  },
+  {
+   "q": "dessins animés de chaque pays",
+   "angle": "D'où ça vient vraiment : dessins animés de ton enfance (noms seuls, pas de personnage)"
+  },
+  {
+   "q": "fewest countries to cross",
+   "angle": "Combien de pays faut-il traverser au minimum de X à Y ?"
+  },
+  {
+   "q": "combien de pays traverser pour aller",
+   "angle": "Combien de pays faut-il traverser au minimum de X à Y ?"
+  },
+  {
+   "q": "wash or wipe countries map",
+   "angle": "Ton pays se lave ou s’essuie ?"
+  },
+  {
+   "q": "maternity leave by country map",
+   "angle": "Combien de semaines de congé ton pays donne-t-il aux mamans ?"
+  }
+ ]
 }
