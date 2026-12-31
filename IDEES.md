@@ -31,16 +31,27 @@
 - Exemple : « Tu es Napoléon. Tu as besoin d'argent. » (recherche du 18/12).
 - **Statut :** idée pour janvier, après l'échéance.
 
-## 4. Veille Earth Glitch (@earthglitch.clips, Instagram), relevée le 31/12/2026
-- **Compte :** 20 publications, 2 492 abonnés. Cartes du monde plates façon dessin animé, drapeaux qui remplissent les pays, deux icônes et une question en haut. Reels publiés entre le 25 et le 30/12, durée 36 à 92 s.
-- **Vues Instagram** (capture de l'utilisateur, 31/12 19 h) : « Is food a human right? » 1 M ; « Now leaving No. 1 » (« What if everyone went back to where they came from? ») 825 K ; « Wash or wipe? » 618 K ; « Fewest countries to cross? » (Norvège → Corée du Nord) 225 K ; « How far apart? » (Russie-États-Unis, tout récent) 2 945.
-- **Les mêmes sur YouTube** (relevé du 31/12) : Norvège → Corée du Nord 41 735 vues en 4 jours ; « Wash or wipe » 1 183 ; « Everyone went back » 1 331 ; « Food » 38. → Chez eux, c'est Instagram qui explose, pas YouTube.
-- **Mécanique :** une carte du monde qui se remplit pays par pays + une question qui concerne le pays de chaque spectateur (« Does your country… ? »), description « Guess before the map fills up 👇 ». Avec 2,5 K abonnés : la diffusion Instagram ne dépend pas des abonnés. Point commun avec notre 051 (meilleur score Instagram) : la carte du monde entière qui change.
+## 4. Veille Earth Glitch (@earthglitch.clips, Instagram), relevée le 31/12/2026 19 h 15
+- **Compte :** 20 reels, 2 492 abonnés. Cartes du monde plates façon dessin animé, drapeaux qui remplissent les pays, deux icônes et une question en haut ; durée 36 à 92 s. Relevé fait dans le navigateur intégré (Instagram connecté), vues de la grille et j'aime / commentaires de chaque reel.
+
+| Reel (date) | Vues IG | J'aime | Comm. | Type |
+|---|---|---|---|---|
+| Who voted NO to food being a human right? (28/12) | 1 M | 108 K | 1 116 | vote de l'ONU (politique) |
+| What if everyone went back to where they came from? (25/12) | 825 K | 51 K | 726 | immigration (politique) |
+| What if the UK gave back all the stolen treasures? (24/12) | 722 K | 71 K | 1 503 | restitutions (débat politique) |
+| Does your country wash or wipe? (27/12) | 620 K | 8,3 K | **1 481** | habitude par pays (identité, humour) |
+| What if billionaires controlled the world? (28/11) | 531 K | 55 K | 1 081 | « et si » hors géographie |
+| Fewest countries to cross, Norway → North Korea (26/12) | 225 K | 4,1 K | 235 | énigme de carte (géographie pure) |
+| What if the rules only applied to you? (15/12) | 64,9 K | 6,7 K | 91 | « et si » |
+| How far apart is Russia and the USA? (26/12) | 2 949 | 75 | 2 | fait de carte simple |
+| Paid leave for new mothers (29/12) | 2 025 | 109 | 3 | donnée par pays sans débat |
+
+- **YouTube, mêmes vidéos :** Norvège → Corée du Nord 41 735 vues en 4 jours ; les autres environ 1 200 → chez eux, c'est Instagram qui explose.
+- **Ce qui distingue les gagnants :** une question qui pousse chaque spectateur à écrire son pays ou son avis (« What did they take from your country? 👇 », « Guess before the map fills up 👇 »), sur une carte du monde entière. « Wash or wipe » fait 1 481 commentaires pour 620 K vues (0,24 %, environ 25 fois notre taux). Les faits de carte sans débat (Russie-États-Unis, congé maternité) font 2 000 à 3 000 vues.
 - **Idées tirées (une ligne = un sujet) :**
-  - **P1 « Combien de pays faut-il traverser, au minimum, de X à Y ? »** Preuve : 225 K sur Instagram et 41,7 K sur YouTube en 4 jours. Notre version : départ de la France ou de la Belgique (identité) vers un pays lointain, avec un passage surprise (petite frontière que personne ne connaît). Exemples à vérifier : France → Chine, Portugal → Corée du Nord, Belgique → Inde. Moteur : globe + route tracée pays par pays (proche de 047). **Statut : à produire dans les 3 jours** (sujet prouvé, moins de 60 jours).
-  - **P1 « Ton pays se lave ou s'essuie ? »** (618 K). Condition : une source fiable par pays (enquête publiée). Sans source, on ne le fait pas (§8).
-  - **P2 « Combien de semaines de congé ton pays donne-t-il aux mamans ? »** Données OIT ou OCDE par pays. Preuve à confirmer : vues pas encore visibles le 31/12.
-  - **Écartés :** « Is food a human right? » (vote à l'ONU, sujet politique), « What if everyone went back » (immigration, politique et sensible), Russie-États-Unis (déjà fait : Diomède, notre record Facebook).
+  - **P1 « Combien de pays faut-il traverser, au minimum, de X à Y ? »** Preuve : 225 K sur Instagram et 41,7 K sur YouTube en 5 jours ; géographie pure, compatible avec nos règles. Notre version : départ de la France ou de la Belgique vers un pays lointain, avec un passage surprise (petite frontière que personne ne connaît), et « devine ton chiffre avant la fin ». Exemples à vérifier : France → Chine, Portugal → Corée du Nord, Belgique → Inde. Moteur : globe + route tracée pays par pays (proche de 047). **Statut : à produire dans les 3 jours.**
+  - **P1 « Ton pays se lave ou s'essuie ? »** (620 K, 1 481 commentaires : le meilleur déclencheur de commentaires de la liste). Condition : une source fiable par pays (enquête publiée) ; sans source, on ne le fait pas (§8).
+  - **Écartés :** vote de l'ONU sur l'alimentation, « everyone went back », restitution des trésors (sujets politiques, que Meta peut classer « politique ») ; milliardaires (hors niche) ; Russie-États-Unis (déjà fait : Diomède, et 2 949 vues chez eux) ; congé maternité (2 025 vues : pas de demande).
 
 <!-- classement-auto:debut -->
 ## Classement automatique des idées (indice d'explosion du 2026-12-31)
