@@ -68,25 +68,32 @@
   },
   {
    "quand": "2027-01-01T14:30",
-   "sujet": "Le monde redimensionné, épisode 2 : par les touristes",
+   "sujet": "Le monde redimensionné, épisode 2 : la mer",
    "mots": [
-    "touristes",
+    "sa mer",
     "redimensionné"
    ]
   },
   {
    "quand": "2027-01-01T16:30",
-   "sujet": "Le monde redimensionné, épisode 3 : par la mer qu'il possède",
+   "sujet": "Le monde redimensionné, épisode 3 : la population en 2100",
    "mots": [
-    "mer",
+    "2100",
     "redimensionné"
    ]
   },
   {
    "quand": "2027-01-01T19:00",
-   "sujet": "Le monde redimensionné, épisode 4 : la population en 2100",
+   "sujet": "Le monde redimensionné, épisode 4 : les francophones",
    "mots": [
-    "2100",
+    "francophones",
+    "redimensionné"
+   ]
+  },
+  {
+   "quand": "2027-01-02T12:30",
+   "sujet": "Le monde redimensionné, épisode 5 (sujet choisi par la veille)",
+   "mots": [
     "redimensionné"
    ]
   }
