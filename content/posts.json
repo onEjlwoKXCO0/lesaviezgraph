@@ -4592,6 +4592,53 @@
         }
       ],
       "verified": "30/12/2026"
+    },
+    {
+      "pillar": "francophonie",
+      "series": "monde-redimensionne",
+      "status": "verified",
+      "id": "055",
+      "publish_at": "2026-12-31T18:00:00+01:00",
+      "hook_options": [
+        "Ta région fait la taille de quel pays ? (gardée : question + identité du spectateur)",
+        "L'Île-de-France est plus grande que le Qatar (The Unexpected, réponse trop tôt)",
+        "4 régions françaises plus grandes que des pays (Data-Driven, titre YouTube possible)"
+      ],
+      "share_trigger": "Suite du format « taille » de 051 (record TikTok 40,7 % jusqu'au bout) : chaque pays quitte sa vraie place et vole se poser à la vraie taille sur une région ; le pays du spectateur dans la vidéo (France, Belgique). Test : identité régionale → commentaires « et ma région ? ». Objectifs 72 h : FB ≥ 1 500 vues, YT ≥ 1 500 vues et ≥ 45 % « ont continué », TikTok ≥ 25 % jusqu'au bout, ≥ 1 partage.",
+      "pinned_comment": "Depuis quel pays regardes-tu ? 🌍 Et toi, ta région ou ta province fait la taille de quel pays ? Écris-la, je te réponds 👇\n\n📏 Bonus : le Grand Est ≈ le Togo, la Bretagne ≈ le Burundi, la Corse ≈ Chypre, et Auvergne-Rhône-Alpes est plus grande que la Lituanie.\n\nSources : préfectures de région et Insee (superficies des régions) ; CIA World Factbook (pays).",
+      "sources": [
+        {
+          "url": "https://www.prefectures-regions.gouv.fr/",
+          "label": "Préfectures de région — superficies des 13 régions (Nouvelle-Aquitaine 84 061 km², Occitanie 72 724 km², Hauts-de-France 31 813 km², Île-de-France 12 011 km²)"
+        },
+        {
+          "url": "https://www.insee.fr/",
+          "label": "Insee — comparateur de territoires (superficie des régions)"
+        },
+        {
+          "url": "https://www.cia.gov/the-world-factbook/",
+          "label": "CIA World Factbook — Autriche 83 871 km², Irlande 70 273 km², Belgique 30 528 km², Qatar 11 586 km²"
+        }
+      ],
+      "caption": "Ta région fait la taille de quel pays ? 🇫🇷\n\nLa Nouvelle-Aquitaine (autour de Bordeaux) fait la taille de l'Autriche. L'Occitanie est plus grande que l'Irlande, les Hauts-de-France plus grands que la Belgique entière… et l'Île-de-France, la région de Paris, plus grande que le Qatar.\n\n👉 Et ta région, elle ressemble à quel pays ?\n\n#géographie #carte #france #régions #culturegenerale",
+      "caption_tiktok": "Ta région fait la taille de quel pays ? 🇫🇷 L'Île-de-France contre le Qatar 👇 #géographie #france #régions #carte #culturegenerale",
+      "caption_facebook_b": "Ta région fait la taille de quel pays ? 🇫🇷\n\nLa Nouvelle-Aquitaine fait la taille de l'Autriche, les Hauts-de-France sont plus grands que la Belgique… et l'Île-de-France, la région de Paris, est plus grande que le Qatar.",
+      "caption_facebook_c": "L'Île-de-France est plus grande qu'un pays entier. 🇫🇷\n\nLa région de Paris (12 011 km²) dépasse le Qatar (11 586 km²). Et les Hauts-de-France sont plus grands que la Belgique entière.",
+      "caption_facebook_d": "4 régions françaises plus grandes (ou aussi grandes) que des pays. 📏\n\nNouvelle-Aquitaine ≈ Autriche, Occitanie > Irlande, Hauts-de-France > Belgique, Île-de-France > Qatar.",
+      "yt_title": "Ta région fait la taille de quel pays ? 🇫🇷",
+      "yt_description": "Ta région fait la taille de quel pays ? 🇫🇷\n\nAutour de Bordeaux, la Nouvelle-Aquitaine (84 061 km²) fait la taille de l'Autriche (83 871 km²). L'Occitanie, autour de Toulouse, est plus grande que l'Irlande. Les Hauts-de-France dépassent la Belgique entière, et l'Île-de-France, la région de Paris, est plus grande que le Qatar.\n\nChaque pays quitte sa vraie place et se pose, à la vraie taille, sur la région. Le Grand Est ≈ le Togo, la Bretagne ≈ le Burundi, la Corse ≈ Chypre.\n\nTu savais que ta région était aussi grande ? 👀\n\nSources : préfectures de région, Insee, CIA World Factbook. Image : NASA Earth Observatory.\n\n#géographie #cultureg #apprendre #france #régions",
+      "alt_text": "Globe : les 13 régions de France se tracent ; l'Autriche décolle de sa vraie place et se pose à la vraie taille sur la Nouvelle-Aquitaine, puis l'Irlande sur l'Occitanie, la Belgique sur les Hauts-de-France, et le Qatar traverse la carte jusqu'à l'Île-de-France ; des jauges comparent les superficies. Fin : ondes sur les océans, « Demain · la taille de sa mer ».",
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Ta région fait la taille de *quel pays* ?",
+          "sub": "Le monde redimensionné"
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "verified": "31/12/2026"
     }
   ]
 }
