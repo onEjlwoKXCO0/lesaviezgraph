@@ -53,3 +53,5 @@ Thèmes déjà couverts : enclaves (Llívia) ; quiz 5 pays (Italie, Madagascar, 
 - 046 (29/12 12 h 30) · Quiz 5 pays, partie 4 niveau expert (Uruguay, Laos, Burkina Faso, Malawi, Kirghizistan)
 - 047 (29/12 16 h 30) · Combien de France tiennent dans l'Iran ? (3 France, ≈ 40 Suisse, ≈ 54 Belgique, l'Iran dans l'Algérie)
 - 048 (29/12 19 h) · Baarle, Bizarrerie n°3 (22 enclaves belges, 7 néerlandaises, règle de la porte)
+- 051 (30/12 19 h) · Et si chaque pays avait la taille de sa population ? (Le monde redimensionné, épisode 1)
+- 053 (31/12 12 h 28) · Quel pays est l'Italie à l'envers ? (Nouvelle-Zélande, antipodes de la France)
