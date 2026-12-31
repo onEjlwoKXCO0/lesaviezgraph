@@ -1,0 +1,13 @@
+# nom  temps(s)  niveau(dB) — SFX Brain (moteur/sfx), +6 dB (règle du 28/12)
+riser-2s-soft 0.0 -14
+data-decrease-medium 2.82 -12
+data-decrease-short 5.42 -12
+whoosh-slow-medium 6.6 -12
+data-bar-grow 8.4 -12
+pop-large-in 10.18 -8
+whoosh-slow-soft 11.3 -13
+shimmer-short-bright 13.02 -14
+data-bar-grow 14.1 -12
+pop-large-in 15.84 -8
+whoosh-slow-soft 17.2 -13
+pop-small-in 19.2 -10

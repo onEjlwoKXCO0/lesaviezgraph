@@ -4639,6 +4639,194 @@
         }
       ],
       "verified": "31/12/2026"
+    },
+    {
+      "id": "056",
+      "pillar": "echelle",
+      "series": "quiz",
+      "publish_at": "2027-01-01T12:30:00+01:00",
+      "hook_options": [
+        "Ce pays, tu le trouves en trois secondes ? (gardée : formule des quiz)",
+        "Le 5e, presque personne ne le trouve (The Unexpected)",
+        "Tu fais 5 sur 5 ? (Data-Driven)"
+      ],
+      "share_trigger": "Quiz 7, promis à la fin de Saint-Martin ; difficulté graduée (variable du quiz 6). Correction des courbes : on coupe 0,5 s après la dernière réponse. Le boss final sans mer annonce l'épisode « taille de sa mer ». Objectifs 72 h : FB ≥ 1 500 vues, YT ≥ 1 800 vues et ≥ 50 % « ont continué », TikTok ≥ 2 000 vues et ≥ 30 % jusqu'au bout, ≥ 3 partages.",
+      "pinned_comment": "Depuis quel pays regardes-tu ? 🌍 Et toi, tu as eu combien sur 5 ? Le Kazakhstan, tu l'avais ? 👇\n\n🗺️ Bonus : la mer Caspienne touche le Kazakhstan, mais elle n'a aucune sortie vers l'océan.\n\nSources : Guinness World Records ; CIA World Factbook.",
+      "sources": [
+        {
+          "url": "https://www.guinnessworldrecords.com/",
+          "label": "Guinness World Records — plus grand pays enclavé : Kazakhstan, 2 724 900 km²"
+        },
+        {
+          "url": "https://www.cia.gov/the-world-factbook/countries/kazakhstan/",
+          "label": "CIA World Factbook — Kazakhstan, 2 724 900 km², sans accès à l'océan"
+        }
+      ],
+      "caption": "Ce pays, tu le trouves en trois secondes ? 🌍\n\nBrésil, Mexique, Grèce, Thaïlande… et le boss final : le Kazakhstan, le plus grand pays du monde sans accès à la mer (2 724 900 km²).\n\n👉 Ton score sur 5 ?\n\nCet après-midi : la carte du monde si chaque pays avait la taille de sa mer.\n\n#quiz #géographie #carte #culturegenerale #pays",
+      "caption_tiktok": "Ce pays, tu le trouves en 3 secondes ? 🌍 Le 5e est dur 👇 #quiz #géographie #pays #carte #culturegenerale",
+      "caption_facebook_b": "Ce pays, tu le trouves en trois secondes ? 🌍\n\nCinq pays, du plus facile au plus dur. Le dernier est le plus grand pays du monde sans accès à la mer.",
+      "caption_facebook_c": "Le 5e, presque personne ne le trouve. 🌍\n\nBrésil, Mexique, Grèce, Thaïlande… et le plus grand pays du monde sans accès à la mer.",
+      "caption_facebook_d": "Tu fais 5 sur 5 ? 🌍\n\nUn compte à rebours de trois secondes par pays, du plus facile au plus dur.",
+      "yt_title": "Ce pays, tu le trouves en 3 secondes ? 🌍",
+      "yt_description": "Ce pays, tu le trouves en 3 secondes ? 🌍\n\nCinq pays, du plus facile au plus dur : le Brésil, le Mexique, la Grèce, la Thaïlande… et le boss final, le Kazakhstan.\n\nLe Kazakhstan est le plus grand pays du monde sans accès à la mer : 2 724 900 km², cinq fois la France métropolitaine.\n\nTu savais… ? 👀\n\nSources : Guinness World Records ; CIA World Factbook. Image : NASA Earth Observatory.\n\n#géographie #cultureg #apprendre #quiz #pays",
+      "alt_text": "Quiz sur le globe satellite : cinq pays en silhouette blanche avec un compte à rebours de 3 secondes, puis remplis de leur drapeau : Brésil, Mexique, Grèce, Thaïlande et Kazakhstan (« 2,7 M km² », « 0 km de côte sur l'océan »). Fin : ondes sur les océans, « Cet après-midi · la taille de sa mer ».",
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Ce pays, tu le trouves en *3 secondes* ?",
+          "sub": "Quiz, partie 7"
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "status": "verified",
+      "verified": "31/12/2026"
+    },
+    {
+      "id": "057",
+      "pillar": "echelle",
+      "series": "monde-redimensionne",
+      "publish_at": "2027-01-01T14:30:00+01:00",
+      "hook_options": [
+        "Et si chaque pays avait la taille de sa mer ? (gardée : formule de 051)",
+        "La France devient géante (The Unexpected)",
+        "La Russie fond de plus de la moitié (Data-Driven)"
+      ],
+      "share_trigger": "Épisode 2 du « monde redimensionné » (suite de 051, record TikTok 40,7 % jusqu'au bout) ; le pays du spectateur grandit (France, outre-mer). Objectifs 72 h : FB ≥ 1 500 vues, YT ≥ 1 800 vues et ≥ 50 % « ont continué », TikTok ≥ 2 000 vues et ≥ 30 % jusqu'au bout, ≥ 3 partages.",
+      "pinned_comment": "Depuis quel pays regardes-tu ? 🌍 Et ton pays, il grandit ou il disparaît sur cette carte ? 👇\n\n🌊 Bonus : la mer de Kiribati (3,4 millions de km²) est plus grande que celles de l'Inde et de la Chine réunies. Et 97 % des espaces maritimes français viennent de l'outre-mer. Selon les sources, la France (10,2 à 11,7 millions de km²) est 1re ou 2e derrière les États-Unis.\n\nSources : Wikipédia (ZEE par pays, d'après Sea Around Us) ; maritimelimits.gouv.fr ; CIA World Factbook.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Exclusive_economic_zone",
+          "label": "Wikipédia — ZEE par pays : France 11 691 000 km², États-Unis 11 351 000, Russie 7 566 673, Kiribati 3 441 810, Inde 2 305 143, Chine 877 019"
+        },
+        {
+          "url": "https://fr.wikipedia.org/wiki/Zone_%C3%A9conomique_exclusive_de_la_France",
+          "label": "Wikipédia — ZEE de la France par territoire (10 186 624 km², dont Polynésie 4 793 620)"
+        },
+        {
+          "url": "https://maritimelimits.gouv.fr/",
+          "label": "maritimelimits.gouv.fr — espaces maritimes français, 2e mondial après les États-Unis"
+        },
+        {
+          "url": "https://www.cia.gov/the-world-factbook/",
+          "label": "CIA World Factbook — superficies (Russie 17,1 M km², Kiribati 811 km²)"
+        }
+      ],
+      "caption": "Et si chaque pays avait la taille de sa mer ? 🌊\n\nLa Russie fond de plus de la moitié, les pays sans mer disparaissent, les îles de Kiribati deviennent géantes… et grâce à ses îles lointaines, la France rivalise avec les États-Unis pour la première place.\n\n👉 Et ton pays, il grandit ou il disparaît ?\n\n#géographie #carte #mer #france #culturegenerale",
+      "caption_tiktok": "Et si chaque pays avait la taille de sa mer ? 🌊 La France devient géante 👇 #géographie #carte #mer #france #culturegenerale",
+      "caption_facebook_b": "Et si chaque pays avait la taille de sa mer ? 🌊\n\nSur cette carte, chaque pays prend la surface de la zone maritime qu'il possède. Les pays sans mer disparaissent… et la France, grâce à ses îles, rivalise avec les États-Unis.",
+      "caption_facebook_c": "La France devient géante sur cette carte. 🌊\n\nChaque pays y prend la taille de sa mer : grâce à ses îles lointaines, la France rivalise avec les États-Unis pour la 1re place.",
+      "caption_facebook_d": "La Russie perd plus de la moitié de sa taille. 🌊\n\nSi chaque pays avait la taille de sa mer, la Russie fondrait, le Kazakhstan disparaîtrait… et Kiribati deviendrait géant.",
+      "yt_title": "Et si chaque pays avait la taille de sa mer ? 🌊",
+      "yt_description": "Et si chaque pays avait la taille de sa mer ? 🌊\n\nSur cette carte, chaque pays prend la surface de sa zone économique exclusive, la mer qu'il possède au large de ses côtes. La Russie passe de 17,1 à 7,6 millions de km², et les pays sans mer comme le Kazakhstan disparaissent.\n\nLes îles de Kiribati (811 km² de terres) ont 3,4 millions de km² de mer, plus que l'Inde et la Chine réunies. Et grâce à ses îles lointaines, la France (10,2 à 11,7 millions de km² selon les sources) rivalise avec les États-Unis (11,4 millions) pour la première place.\n\nTu savais… ? 👀\n\nSources : Wikipédia (d'après Sea Around Us) ; maritimelimits.gouv.fr ; CIA World Factbook. Image : NASA Earth Observatory.\n\n#géographie #cultureg #apprendre #carte #mer",
+      "alt_text": "Cartogramme sur le globe : chaque pays grossit ou rétrécit jusqu'à la surface de sa mer. La Russie fond, le Kazakhstan et la Mongolie disparaissent (« 0 km² de mer »), les îles de Kiribati deviennent de grandes bulles dans le Pacifique, puis la Polynésie et la Nouvelle-Calédonie (France) s'allument en orange ; jauge France 10,2 à 11,7 M km² contre États-Unis 11,4 M km².",
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Et si chaque pays avait la taille de sa *mer* ?",
+          "sub": "Le monde redimensionné"
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "status": "verified",
+      "verified": "31/12/2026"
+    },
+    {
+      "id": "058",
+      "pillar": "echelle",
+      "series": "monde-redimensionne",
+      "publish_at": "2027-01-01T16:30:00+01:00",
+      "hook_options": [
+        "Et si chaque pays avait la taille de sa population en 2100 ? (gardée : formule de 051)",
+        "L'Afrique va avaler la carte (The Unexpected)",
+        "La Chine perd la moitié de ses habitants (Data-Driven)"
+      ],
+      "share_trigger": "Épisode 3 du « monde redimensionné » : la carte de 051 qui se déforme vers 2100 ; pays du public africain qui grandissent (Côte d'Ivoire, RD Congo). Objectifs 72 h : FB ≥ 1 500 vues, YT ≥ 1 800 vues et ≥ 50 % « ont continué », TikTok ≥ 2 000 vues et ≥ 30 % jusqu'au bout, ≥ 3 partages.",
+      "pinned_comment": "Depuis quel pays regardes-tu ? 🌍 Et ton pays, il grandit ou il rétrécit d'ici 2100 ? Écris-le, je te donne son chiffre 👇\n\n📈 Bonus : en 2100, le Pakistan serait 3e pays le plus peuplé du monde (511 millions), et le Congo-Kinshasa dépasserait aussi les États-Unis (431 millions contre 421).\n\nProjection de l'ONU (World Population Prospects 2024, scénario moyen). Sources : ONU ; Ined ; Our World in Data.",
+      "sources": [
+        {
+          "url": "https://population.un.org/wpp/",
+          "label": "ONU — World Population Prospects 2024, scénario moyen"
+        },
+        {
+          "url": "https://ourworldindata.org/grapher/population-with-un-projections",
+          "label": "Our World in Data — population et projections de l'ONU par pays (Chine 633 M, Nigeria 477 M, RD Congo 431 M, États-Unis 421 M en 2100)"
+        },
+        {
+          "url": "https://www.ined.fr/",
+          "label": "Ined — projections par pays (mêmes chiffres de l'ONU)"
+        }
+      ],
+      "caption": "Et si chaque pays avait la taille de sa population en 2100 ? 🌍\n\nSelon l'ONU, la Chine fond de plus de la moitié (1,42 milliard → 633 millions), le Brésil rétrécit, la Côte d'Ivoire triple, le Nigeria dépasse les États-Unis… et le Congo-Kinshasa devient presque quatre fois plus peuplé qu'aujourd'hui.\n\n👉 Et ton pays, il grandit ou il rétrécit ?\n\n#géographie #carte #population #afrique #culturegenerale",
+      "caption_tiktok": "Et si chaque pays avait la taille de sa population en 2100 ? 🌍 L'Afrique 👇 #géographie #population #afrique #carte #culturegenerale",
+      "caption_facebook_b": "Et si chaque pays avait la taille de sa population en 2100 ? 🌍\n\nD'après les projections de l'ONU, la Chine perd plus de la moitié de ses habitants… et l'Afrique change complètement la carte.",
+      "caption_facebook_c": "L'Afrique va changer la carte du monde. 🌍\n\nEn 2100, selon l'ONU : la Côte d'Ivoire triple, le Nigeria dépasse les États-Unis, et le Congo-Kinshasa a presque quatre fois plus d'habitants qu'aujourd'hui.",
+      "caption_facebook_d": "La Chine perdrait plus de la moitié de ses habitants d'ici 2100. 🌍\n\n1,42 milliard aujourd'hui, 633 millions en 2100 selon l'ONU (scénario moyen).",
+      "yt_title": "Chaque pays à la taille de sa population en 2100 ? 🌍",
+      "yt_description": "Et si chaque pays avait la taille de sa population en 2100 ? 🌍\n\nSur cette carte, chaque pays prend une taille proportionnelle à ses habitants : d'abord aujourd'hui, puis en 2100 selon les projections de l'ONU (scénario moyen). La Chine passe de 1,42 milliard à 633 millions, et le Brésil de 213 à 163 millions.\n\nEn Afrique, la Côte d'Ivoire passe de 33 à 104 millions, le Nigeria (477 millions) dépasse les États-Unis (421 millions), et le Congo-Kinshasa passe de 113 à 431 millions : presque quatre fois plus.\n\nTu savais… ? 👀\n\nSources : ONU, World Population Prospects 2024 ; Our World in Data ; Ined. Image : NASA Earth Observatory.\n\n#géographie #cultureg #apprendre #population #carte",
+      "alt_text": "Cartogramme sur le globe : la carte de la population d'aujourd'hui se déforme vers 2100 (année qui défile de 2025 à 2100). La Chine rétrécit (1,42 milliard → 633 M), le Brésil aussi, puis l'Afrique grossit : la Côte d'Ivoire (33 → 104 M), le Nigeria (477 M, plus que les États-Unis), et la RD Congo (113 → 431 M, « × 3,8 »).",
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Et si chaque pays avait la taille de sa population en *2100* ?",
+          "sub": "Le monde redimensionné"
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "status": "verified",
+      "verified": "31/12/2026"
+    },
+    {
+      "id": "059",
+      "pillar": "francophonie",
+      "series": "monde-redimensionne",
+      "publish_at": "2027-01-01T19:00:00+01:00",
+      "hook_options": [
+        "Et si chaque pays avait la taille de ses francophones ? (gardée : formule de 051)",
+        "L'Afrique devient le centre du monde (The Unexpected)",
+        "Les États-Unis disparaissent (Data-Driven)"
+      ],
+      "share_trigger": "Épisode 4 du « monde redimensionné » : le français, identité commune de tout notre public (France, Belgique, Canada, Algérie, Maroc, Congo). Objectifs 72 h : FB ≥ 1 500 vues, YT ≥ 1 800 vues et ≥ 50 % « ont continué », TikTok ≥ 2 000 vues et ≥ 30 % jusqu'au bout, ≥ 3 partages.",
+      "pinned_comment": "Depuis quel pays regardes-tu ? 🌍 Et chez toi, combien de gens parlent français ? Écris ton pays, je te réponds 👇\n\n🗣️ Bonus : 321 millions de francophones en 2022, 396 millions en 2026 selon l'OIF, dont 65 % en Afrique. Les pays sans estimation de l'OIF disparaissent de la carte.\n\nSources : OIF, Observatoire de la langue française (estimation 2022) ; Université Laval (CEFAN) ; vie-publique.fr.",
+      "sources": [
+        {
+          "url": "https://observatoire.francophonie.org//wp-content/uploads/2022/03/Francophones-stats-par-pays-2022.pdf",
+          "label": "OIF — Estimation du nombre de francophones dans le monde 2022, statistiques par pays"
+        },
+        {
+          "url": "https://axl.cefan.ulaval.ca/francophonie/OIF-francophones-est2022.htm",
+          "label": "Université Laval (CEFAN) — tableau OIF 2022 : RD Congo 48 925 000, Algérie 14 904 000, Maroc 13 457 000, Canada 11 061 000, Belgique 8 815 000, États-Unis 2 179 000"
+        },
+        {
+          "url": "https://www.vie-publique.fr/eclairage/274026-francophonie-et-rayonnement-culturel",
+          "label": "vie-publique.fr — 321 millions de francophones en 2022, 396 millions en 2026 (65 % en Afrique)"
+        }
+      ],
+      "caption": "Et si chaque pays avait la taille de ses francophones ? 🗣️\n\nLes États-Unis disparaissent presque, la Belgique devient presque aussi grande que le Canada, l'Algérie et le Maroc deviennent géants… et le Congo-Kinshasa est le 2e pays francophone du monde, juste derrière la France.\n\n👉 Et chez toi, combien de gens parlent français ?\n\n#francophonie #français #carte #géographie #afrique",
+      "caption_tiktok": "Et si chaque pays avait la taille de ses francophones ? 🗣️ La Belgique 😄 #francophonie #français #carte #géographie #afrique",
+      "caption_facebook_b": "Et si chaque pays avait la taille de ses francophones ? 🗣️\n\nSur cette carte, chaque pays prend la taille du nombre de personnes qui y parlent français : la Belgique devient presque aussi grande que le Canada.",
+      "caption_facebook_c": "L'Afrique devient le centre de la carte. 🗣️\n\nSi chaque pays avait la taille de ses francophones, le Congo-Kinshasa serait 2e au monde, juste derrière la France (48,9 millions de francophones).",
+      "caption_facebook_d": "Les États-Unis disparaissent presque de cette carte. 🗣️\n\nChaque pays y prend la taille de ses francophones : 2,2 millions aux États-Unis, 8,8 millions en Belgique.",
+      "yt_title": "Et si chaque pays avait la taille de ses francophones ? 🗣️",
+      "yt_description": "Et si chaque pays avait la taille de ses francophones ? 🗣️\n\nSur cette carte, chaque pays prend une surface proportionnelle au nombre de personnes qui y parlent français (estimation 2022 de l'OIF). Les États-Unis (2,2 millions) disparaissent presque, et la Belgique (8,8 millions) devient presque aussi grande que le Canada (11,1 millions).\n\nL'Algérie (14,9 millions) et le Maroc (13,5 millions) deviennent géants, et le Congo-Kinshasa (48,9 millions) est le 2e pays francophone du monde, juste derrière la France (66,4 millions).\n\nTu savais… ? 👀\n\nSources : OIF, Observatoire de la langue française ; Université Laval (CEFAN). Image : NASA Earth Observatory.\n\n#géographie #cultureg #apprendre #francophonie #français",
+      "alt_text": "Cartogramme sur le globe : chaque pays prend la taille de ses francophones. Les États-Unis rétrécissent (2,2 M), le Canada fond (11,1 M) et la Belgique grossit (8,8 M) ; jauge Canada contre Belgique ; l'Algérie (14,9 M) et le Maroc (13,5 M) grossissent, la RD Congo (48,9 M) devient énorme ; jauge France 66,4 M 1re, RD Congo 48,9 M 2e.",
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Et si chaque pays avait la taille de ses *francophones* ?",
+          "sub": "Le monde redimensionné"
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "status": "verified",
+      "verified": "31/12/2026"
     }
   ]
 }
