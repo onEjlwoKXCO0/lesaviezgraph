@@ -90,7 +90,7 @@
 | 02/01 19 h | suite de 055 | Ton pays fait la taille de quelle région française ? (Belgique, Suisse, Tunisie…) | notre 055 IG 1 312 (10 ×), record d'interactions IG |
 | 03/01 12 h 30 | quiz ou 3e format créateur | Devine ces pays avec des lettres en moins | 478 K (8 j) ; version FR 279 K (indice du 31/12) |
 | 03/01 14 h 30 | format créateur | Et si la carte du monde était rangée par ordre alphabétique ? | Crustline 197 K (3 j) |
-| 03/01 16 h 30 | suite de 051 | Et si chaque pays avait la taille de la longueur de son nom ? | Globe ball 236 K ; 2,1 M en 1 j ; notre 051 |
+| 02/01 16 h 30 (avancé le 01/01) | suite de 051 | Et si chaque pays avait la taille de la longueur de son nom ? | Globe ball 236 K ; 2,1 M en 1 j ; notre 051 |
 | 03/01 19 h | format créateur | Quel pays reçoit le plus de neige au monde ? | GeoGlobeTales 729 K (6 j) |
 
 Règle du quiz : si le quiz 7 (056) passe 1 000 vues Facebook à 24 h, les places de 12 h 30 sont des quiz ; sinon ce sont des formats de créateurs (les deux sujets ont leur propre preuve externe, ils restent valables). Faits à vérifier à 2 sources avant les textes (drapeaux anciens, superficies, neige : méthode de mesure à préciser).
@@ -153,3 +153,5 @@ Priorité : P1 = top 3 (à produire dans les 3 jours), P2 = rangs 4 à 8 (à pla
 | P3 | 49 | Enclaves | enclave pays | 393 | 740 | 94 % |
 | P3 | 50 | Combien de pays faut-il traverser au minimum de X à Y ? | combien de pays traverser pour aller | 25 | 50 | 100 % |
 <!-- classement-auto:fin -->
+
+- 01/01 · **Antipodes « Qu'y a-t-il pile sous ton pays ? »** retiré du 02/01 : aucune preuve ≥ 100 K en < 60 j (recherche YouTube du 01/01 : vidéos longues de petites chaînes). Texte prêt dans content/textes/2027-01-02.md (historique git). Statut : en attente d'une preuve (short ≥ 100 K).
