@@ -1,0 +1,16 @@
+# nom  temps(s)  niveau(dB) — SFX Brain (moteur/sfx), +6 dB (règle du 28/12). 062 la taille du nom
+data-decrease-long 0.0 -14
+riser-2s-soft 0.2 -16
+data-decrease-short 3.04 -11
+pop-large-in 4.50 -8
+whoosh-slow-medium 4.9 -13
+data-decrease-short 5.82 -11
+whoosh-slow-medium 6.5 -13
+data-countup-short 7.8 -13
+pop-large-in 8.52 -8
+whoosh-slow-hard 10.2 -14
+riser-2s-strong 11.2 -15
+pop-large-in 13.14 -8
+impact-deep-soft 13.14 -12
+shimmer-medium-sparkle 13.74 -15
+whoosh-slow-soft 16.0 -14

@@ -4827,6 +4827,190 @@
       ],
       "status": "verified",
       "verified": "31/12/2026"
+    },
+    {
+      "id": "060",
+      "pillar": "echelle",
+      "series": "monde-redimensionne",
+      "publish_at": "2027-01-02T12:30:00+01:00",
+      "hook_options": [
+        "Et si chaque pays avait la taille de sa richesse ? (gardée : formule de 051)",
+        "La Belgique devient plus grosse que l'Argentine (The Unexpected)",
+        "La Russie fond plus que tout le monde (Data-Driven)"
+      ],
+      "share_trigger": "Épisode 5 du « monde redimensionné » ; nouveautés de montage du 01/01-02/01 : drapeaux à la place des couleurs (demande de l'utilisateur) et projecteur (seuls les pays de la phrase en couleur, le reste en gris) ; pays de notre public étiquetés. Objectifs 72 h : FB ≥ 1 500 vues, YT ≥ 1 800 vues et ≥ 50 % « ont continué », TikTok ≥ 2 000 vues et ≥ 30 % jusqu'au bout, ≥ 3 partages, ≥ 5 enregistrements.",
+      "pinned_comment": "Depuis quel pays regardes-tu ? 🌍 Et ton pays, il grandit ou il rétrécit sur cette carte ? Écris-le, je te donne son chiffre 👇\n\n💰 Bonus : la richesse, ici, c'est le PIB, tout ce qu'un pays produit en un an. En 2024, la Belgique (671 milliards de dollars) devance de peu l'Argentine (639), et les États-Unis (29 298) pèsent une fois et demie l'Union européenne (19 619).\n\nSources : Banque mondiale (PIB 2024, dollars courants) ; FMI, World Economic Outlook.",
+      "sources": [
+        {
+          "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD",
+          "label": "Banque mondiale — PIB 2024 en dollars courants : États-Unis 29 298 Md, UE 19 619, Italie 2 393, Canada 2 270, Russie 2 186, Australie 1 759, Belgique 671, Argentine 639"
+        },
+        {
+          "url": "https://www.imf.org/en/Publications/WEO",
+          "label": "FMI — World Economic Outlook, PIB par pays (mêmes ordres de grandeur)"
+        }
+      ],
+      "caption": "Et si chaque pays avait la taille de sa richesse ? 💰\n\nLa Russie fond : plus petite que l'Italie. Le Canada et l'Australie aussi. La Belgique devient plus grosse que l'Argentine… et les États-Unis pèsent plus que toute l'Union européenne.\n\n👉 Et ton pays, il grandit ou il rétrécit ?\n\n#géographie #carte #économie #belgique #culturegenerale",
+      "caption_tiktok": "Et si chaque pays avait la taille de sa richesse ? 💰 La Belgique 😄 #géographie #carte #économie #pays #culturegenerale",
+      "caption_facebook_b": "Et si chaque pays avait la taille de sa richesse ? 💰\n\nSur cette carte, chaque pays prend la taille de tout ce qu'il produit en un an : la Belgique devient plus grosse que l'Argentine.",
+      "caption_facebook_c": "La Belgique devient plus grosse que l'Argentine. 💰\n\nSi chaque pays avait la taille de sa richesse (PIB 2024), la Russie serait plus petite que l'Italie.",
+      "caption_facebook_d": "La Russie plus petite que l'Italie. 💰\n\nChaque pays prend la taille de son PIB 2024 : 2 186 milliards de dollars pour la Russie, 2 393 pour l'Italie.",
+      "yt_title": "Et si chaque pays avait la taille de sa richesse ? 💰",
+      "yt_description": "Et si chaque pays avait la taille de sa richesse ? 💰\n\nSur cette carte, chaque pays prend une surface proportionnelle à son PIB 2024, tout ce qu'il produit en un an. La Russie (2 186 milliards de dollars) devient plus petite que l'Italie (2 393), et le Canada et l'Australie fondent aussi.\n\nLa Belgique (671 milliards) devient plus grosse que l'Argentine (639), et les États-Unis (29 298 milliards) pèsent une fois et demie l'Union européenne (19 619).\n\nTu savais… ? 👀\n\nSources : Banque mondiale (PIB 2024, dollars courants) ; FMI. Image : NASA Earth Observatory.\n\n#géographie #cultureg #apprendre #carte #économie",
+      "alt_text": "Cartogramme sur le globe, chaque pays rempli de son drapeau : la Russie fond, l'Italie grossit ; le Canada et l'Australie rétrécissent ; l'Europe s'allume, la Belgique grossit avec une jauge Belgique 671 contre Argentine 639 ; puis les États-Unis grossissent, jauge 29 298 contre 19 619 pour l'Union européenne.",
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Et si chaque pays avait la taille de sa *richesse* ?",
+          "sub": "Le monde redimensionné"
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "status": "verified",
+      "verified": "01/01/2027"
+    },
+    {
+      "id": "061",
+      "pillar": "francophonie",
+      "series": "ta-region",
+      "publish_at": "2027-01-02T14:30:00+01:00",
+      "hook_options": [
+        "Et ta région, elle fait la taille de quel pays ? (gardée : suite de 055)",
+        "La Bretagne fait la taille d'Haïti (The Unexpected)",
+        "Tu nous as demandé la PACA (réponse à la communauté)"
+      ],
+      "share_trigger": "Partie 2 de 055 (IG 1 325, au-dessus de la médiane) ; réponse au commentaire de Rayan (PACA) — sur TikTok : « Répondre avec une vidéo ». Test du jour : image récap des 13 régions à la fin (jugée sur les enregistrements IG, FB, YT contre la partie 1). Objectifs 72 h : FB ≥ 1 500 vues, YT ≥ 1 800 vues et ≥ 50 % « ont continué », TikTok ≥ 2 000 vues et ≥ 30 % jusqu'au bout, ≥ 3 partages, ≥ 5 enregistrements.",
+      "pinned_comment": "Depuis quel pays regardes-tu ? 🌍 Et ta région, elle fait la taille de quel pays ? Écris-la, je te réponds 👇\n\n🗺️ Bonus : la Normandie (29 906 km²) ≈ l'Arménie (29 743), les Pays de la Loire (32 082) ≈ la Moldavie (33 847), la Corse (8 680) ≈ Chypre (9 251), l'Auvergne-Rhône-Alpes (69 711) ≈ la Géorgie (69 700).\n\nSources : préfectures de région et Insee (régions) ; ONU et CIA World Factbook (pays).",
+      "sources": [
+        {
+          "url": "https://www.prefectures-regions.gouv.fr/",
+          "label": "Préfectures de région — superficies : PACA 31 400 km², Bretagne 27 208, Grand Est 57 433, Centre-Val de Loire 39 151"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+          "label": "Superficies des pays (ONU) : Belgique 30 528, Haïti 27 750, Togo 56 785, Suisse 41 291, Géorgie 69 700, Slovaquie 49 035"
+        },
+        {
+          "url": "https://www.insee.fr/",
+          "label": "Insee — comparateur de territoires (superficies des régions)"
+        }
+      ],
+      "caption": "Et ta région, elle fait la taille de quel pays ? 🗺️\n\nLa PACA : un peu plus grande que la Belgique. La Bretagne : presque Haïti. Le Grand Est : plus grand que le Togo. Et le Centre-Val de Loire : presque aussi grand que la Suisse.\n\n👉 Et la tienne ?\n\n#france #régions #géographie #carte #culturegenerale",
+      "caption_tiktok": "Réponse à Rayan : la PACA fait la taille de… 🗺️ Et ta région ? #france #régions #géographie #carte #paca",
+      "caption_facebook_b": "Et ta région, elle fait la taille de quel pays ? 🗺️\n\nLa PACA, la Bretagne, le Grand Est, le Centre-Val de Loire… et à la fin, la carte des 13 régions avec leur pays.",
+      "caption_facebook_c": "La Bretagne fait presque la taille d'Haïti. 🗺️\n\nEt le Centre-Val de Loire est presque aussi grand que la Suisse.",
+      "caption_facebook_d": "Le Grand Est est plus grand que le Togo. 🗺️\n\n57 433 km² contre 56 785 : chaque région française a son pays jumeau.",
+      "yt_title": "Ta région fait la taille de quel pays ? 🗺️ Partie 2",
+      "yt_description": "Ta région fait la taille de quel pays ? 🗺️\n\nLa PACA (31 400 km²) est un peu plus grande que la Belgique (30 528), la Bretagne (27 208) presque aussi grande qu'Haïti (27 750), et le Grand Est (57 433) plus grand que le Togo (56 785).\n\nLe Centre-Val de Loire (39 151) est presque aussi grand que la Suisse (41 291). À la fin : la carte des 13 régions avec leur pays jumeau.\n\nTu savais… ? 👀\n\nSources : préfectures de région, Insee ; ONU, CIA World Factbook. Image : NASA Earth Observatory.\n\n#géographie #cultureg #apprendre #france #régions",
+      "alt_text": "Carte satellite de la France avec les 13 régions : la Belgique s'envole jusqu'à la PACA, Haïti traverse l'Atlantique jusqu'à la Bretagne, le Togo remonte jusqu'au Grand Est, la Suisse se pose sur le Centre-Val de Loire ; jauges région contre pays. Fin : les 13 régions colorées avec leur pays (Qatar, Belgique, Arménie, Haïti, Moldavie, Suisse, Togo, Slovaquie, Géorgie, Autriche, Irlande, Belgique, Chypre).",
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Ta région fait la taille de *quel pays* ?",
+          "sub": "Partie 2"
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "status": "verified",
+      "verified": "01/01/2027"
+    },
+    {
+      "id": "062",
+      "pillar": "echelle",
+      "series": "monde-redimensionne",
+      "publish_at": "2027-01-02T16:30:00+01:00",
+      "hook_options": [
+        "Et si chaque pays avait la taille de son nom ? (gardée : formule de 051 et de la preuve Globe ball 236 K)",
+        "La Belgique devient plus grande que la France (The Unexpected)",
+        "La Russie fond… à cause de son nom (Myth-Busting)"
+      ],
+      "share_trigger": "Format prouvé (Globe ball 236 K, 2,1 M en 1 j), nº 1 de l'indice d'explosion ; chacun cherche son pays (nombre de lettres affiché). Objectifs 72 h : FB ≥ 1 500 vues, YT ≥ 1 800 vues et ≥ 50 % « ont continué », TikTok ≥ 2 000 vues et ≥ 30 % jusqu'au bout, ≥ 3 partages, ≥ 5 enregistrements.",
+      "pinned_comment": "Depuis quel pays regardes-tu ? 🌍 Ton pays a combien de lettres ? Écris-le, je te dis s'il est plus grand que la France 👇\n\n🔤 Bonus : le plus grand de tous serait la République démocratique du Congo (29 lettres). Les plus petits : Iran, Irak, Oman, Laos, Mali, Togo, Cuba (4 lettres). Saint-Vincent-et-les-Grenadines ne fait que 389 km² en vrai.\n\nNoms français courts, lettres comptées sans espaces ni traits d'union. Sources : Commission nationale de toponymie (CNIG) ; ONU (UNGEGN) ; Banque mondiale (superficie).",
+      "sources": [
+        {
+          "url": "https://cnig.gouv.fr/IMG/pdf/7__liste_pays_territoires_et_villes_du_monde.pdf",
+          "label": "Commission nationale de toponymie — Pays, territoires et villes du monde (12/02/2025)"
+        },
+        {
+          "url": "https://ungegn.un.org/dashboard/countries/details?id=670",
+          "label": "ONU (UNGEGN) — nom français : Saint-Vincent-et-les-Grenadines"
+        },
+        {
+          "url": "https://data.worldbank.org/indicator/AG.SRF.TOTL.K2?locations=VC",
+          "label": "Banque mondiale — Saint-Vincent-et-les-Grenadines : 389 km²"
+        }
+      ],
+      "caption": "Et si chaque pays avait la taille de son nom ? 🔤\n\nLa Russie rétrécit : 6 lettres, pile la taille de la France. La Chine (5) encore plus petite. La Belgique (8) devient plus grande que la France… et un minuscule pays des Caraïbes devient un géant : Saint-Vincent-et-les-Grenadines (27 lettres).\n\n👉 Ton pays a combien de lettres ?\n\n#géographie #carte #pays #belgique #culturegenerale",
+      "caption_tiktok": "Et si chaque pays avait la taille de son nom ? 🔤 La Belgique 😄 #géographie #carte #pays #culturegenerale #belgique",
+      "caption_facebook_b": "Et si chaque pays avait la taille de son nom ? 🔤\n\nUne lettre = la même surface : la Russie devient aussi petite que la France, et la Belgique plus grande.",
+      "caption_facebook_c": "La Belgique devient plus grande que la France. 🔤\n\nSi chaque pays avait la taille de son nom : Belgique, 8 lettres ; France, 6.",
+      "caption_facebook_d": "Un pays de 389 km² devient un géant. 🔤\n\nSi chaque pays avait la taille de son nom, Saint-Vincent-et-les-Grenadines (27 lettres) serait plus de quatre fois plus grand que la Russie.",
+      "yt_title": "Et si chaque pays avait la taille de son nom ? 🔤",
+      "yt_description": "Et si chaque pays avait la taille de son nom ? 🔤\n\nSur cette carte, chaque pays prend une surface proportionnelle au nombre de lettres de son nom français. La Russie (6 lettres) rétrécit jusqu'à la taille de la France (6), la Chine (5) devient encore plus petite et la Belgique (8) plus grande que la France.\n\nEt un minuscule pays des Caraïbes devient un géant : Saint-Vincent-et-les-Grenadines, 27 lettres pour 389 km².\n\nTu savais… ? 👀\n\nSources : Commission nationale de toponymie ; ONU (UNGEGN) ; Banque mondiale. Image : NASA Earth Observatory.\n\n#géographie #cultureg #apprendre #carte #pays",
+      "alt_text": "Cartogramme sur le globe, chaque pays rempli de son drapeau et dimensionné selon le nombre de lettres de son nom : la Russie rétrécit jusqu'à la taille de la France (« 6 = 6 »), la Chine rétrécit, la Belgique (8 lettres) grossit ; enfin Saint-Vincent-et-les-Grenadines devient une grande bulle verte dans les Caraïbes (« 27 lettres »).",
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Et si chaque pays avait la taille de son *nom* ?",
+          "sub": "Le monde redimensionné"
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "status": "verified",
+      "verified": "01/01/2027"
+    },
+    {
+      "id": "063",
+      "pillar": "echelle",
+      "series": "combien-tiennent",
+      "publish_at": "2027-01-02T19:00:00+01:00",
+      "hook_options": [
+        "Combien de pays tiennent dans l'océan Pacifique ? (gardée : formule des « combien », prouvée à 200 K et 323 K)",
+        "Tous les pays du monde tiennent dans un seul océan (The Unexpected)",
+        "Le Pacifique avale la Russie… et tous les autres (Data-Driven)"
+      ],
+      "share_trigger": "Famille « combien tiennent » (043 : 6 760 vues FB) sur un sujet prouvé chez les créateurs (200 K et 323 K cette semaine) ; compteur 0 → 195 tout le long (leçon 22). Objectifs 72 h : FB ≥ 1 500 vues, YT ≥ 1 800 vues et ≥ 50 % « ont continué », TikTok ≥ 2 000 vues et ≥ 30 % jusqu'au bout, ≥ 3 partages, ≥ 5 enregistrements.",
+      "pinned_comment": "Depuis quel pays regardes-tu ? 🌍 Tu aurais parié que tous les pays tenaient dedans ? 👇\n\n🌊 Bonus : le Pacifique fait plus de 155 millions de km² (NOAA), 165 millions selon l'Unesco, plus que toutes les terres émergées réunies (148,9 millions). Sans l'Antarctique, les pays font environ 135 millions de km² : il reste au moins 20 millions, plus que la Russie (17,1 millions).\n\nSources : NOAA ; Unesco ; ONU et CIA World Factbook (superficies).",
+      "sources": [
+        {
+          "url": "https://oceanservice.noaa.gov/facts/biggestocean.html",
+          "label": "NOAA — le Pacifique, plus de 155 millions de km², plus grand que toutes les terres réunies"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Pacific_Ocean",
+          "label": "Pacifique : 165 250 000 km² (Unesco) ; terres émergées 148,94 millions de km²"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+          "label": "Superficies (ONU) : Russie 17 098 246 km², Canada 9 984 670, États-Unis 9 833 517, Chine 9 596 960"
+        }
+      ],
+      "caption": "Combien de pays tiennent dans l'océan Pacifique ? 🌊\n\nLa Russie, le plus grand pays du monde : sans problème. Puis le Canada, la Chine, les États-Unis… Les 195 pays du monde tiennent tous dedans, et il reste encore assez de place pour une deuxième Russie.\n\n👉 Tu l'aurais cru ?\n\n#géographie #océan #pacifique #carte #culturegenerale",
+      "caption_tiktok": "Combien de pays tiennent dans le Pacifique ? 🌊 Attends la fin du compteur 👀 #géographie #océan #pacifique #carte #culturegenerale",
+      "caption_facebook_b": "Combien de pays tiennent dans l'océan Pacifique ? 🌊\n\nTous. Les 195 pays du monde… et il reste encore de la place pour une deuxième Russie.",
+      "caption_facebook_c": "Tous les pays du monde tiennent dans un seul océan. 🌊\n\nLe Pacifique fait plus de 155 millions de km² ; les 195 pays, environ 135 millions.",
+      "caption_facebook_d": "Le Pacifique avale la Russie… et tous les autres pays. 🌊\n\nEt il reste encore au moins 20 millions de km² de libre.",
+      "yt_title": "Combien de pays tiennent dans le Pacifique ? 🌊",
+      "yt_description": "Combien de pays tiennent dans l'océan Pacifique ? 🌊\n\nLa Russie, le plus grand pays du monde (17,1 millions de km²), y tient sans problème, puis le Canada, la Chine et les États-Unis. Au bout du compteur, les 195 pays du monde (environ 135 millions de km² sans l'Antarctique) tiennent tous dedans.\n\nLe Pacifique fait plus de 155 millions de km² selon la NOAA (165 millions selon l'Unesco) : il reste au moins 20 millions de km², assez pour une deuxième Russie.\n\nTu savais… ? 👀\n\nSources : NOAA ; Unesco ; ONU, CIA World Factbook. Image : NASA Earth Observatory.\n\n#géographie #cultureg #apprendre #océan #pacifique",
+      "alt_text": "Globe centré sur le Pacifique : la Russie, remplie de son drapeau, décolle de sa vraie place et se pose dans l'océan, puis le Canada, la Chine et les États-Unis ; un compteur monte de 0 à 195 pendant que l'océan se remplit et que des drapeaux apparaissent ; jauge « Pacifique · au moins 155 millions de km² » ; enfin une 2e Russie se pose dans la place qui reste.",
+      "slides": [
+        {
+          "type": "hook",
+          "headline": "Combien de pays tiennent dans le *Pacifique* ?",
+          "sub": "Combien tiennent"
+        },
+        {
+          "type": "sources"
+        }
+      ],
+      "status": "verified",
+      "verified": "01/01/2027"
     }
   ]
 }

@@ -1,0 +1,16 @@
+# nom  temps(s)  niveau(dB) — SFX Brain (moteur/sfx), +6 dB (règle du 28/12). 063 Pacifique : vol de la Russie, chute des 3 géants, compteur qui défile, 2e Russie
+whoosh-slow-medium 0.2 -13
+riser-2s-soft 1.6 -16
+impact-medium-soft 4.34 -10
+pop-large-in 4.34 -9
+impact-light-soft 5.62 -11
+impact-light-soft 6.28 -11
+impact-light-soft 7.05 -11
+time-clock-fast 7.7 -17
+data-countup-long 9.6 -13
+pop-large-in 11.58 -8
+whoosh-slow-medium 12.4 -13
+riser-2s-strong 13.0 -15
+impact-deep-soft 14.94 -11
+pop-large-in 14.94 -9
+swipe-medium-soft 16.1 -14

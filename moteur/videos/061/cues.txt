@@ -1,0 +1,15 @@
+# nom  temps(s)  niveau(dB) — SFX Brain (moteur/sfx), +6 dB (règle du 28/12). 061 Ta région partie 2
+whoosh-slow-soft 0.2 -14
+writing-marker-draw 0.0 -16
+data-bar-grow 2.5 -12
+pop-large-in 4.04 -8
+whoosh-slow-medium 4.4 -13
+impact-light-soft 5.95 -11
+whoosh-slow-medium 7.3 -13
+data-bar-grow 8.1 -12
+pop-large-in 9.64 -8
+riser-2s-soft 11.1 -15
+data-bar-grow 11.5 -12
+pop-large-in 13.30 -8
+shimmer-medium-bright 14.4 -14
+appear-flip-quick 14.5 -15
