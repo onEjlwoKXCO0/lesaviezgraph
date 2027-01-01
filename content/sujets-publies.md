@@ -55,3 +55,9 @@ Thèmes déjà couverts : enclaves (Llívia) ; quiz 5 pays (Italie, Madagascar, 
 - 048 (29/12 19 h) · Baarle, Bizarrerie n°3 (22 enclaves belges, 7 néerlandaises, règle de la porte)
 - 051 (30/12 19 h) · Et si chaque pays avait la taille de sa population ? (Le monde redimensionné, épisode 1)
 - 053 (31/12 12 h 28) · Quel pays est l'Italie à l'envers ? (Nouvelle-Zélande, antipodes de la France)
+- 049 (30/12 12 h 30) · Quiz 5 « Ce pays, tu le trouves en trois secondes ? » (Équateur, Cambodge, Bénin, Paraguay, Népal)
+- 050 (30/12 16 h 30) · Combien de pays tiennent dans l'Antarctique ?
+- 052 (31/12 12 h 30) · Quiz 6 (Espagne, Inde, Vietnam…)
+- 054 (31/12 19 h) · Où la France touche-t-elle les Pays-Bas ? (Saint-Martin)
+- 055 (31/12 18 h) · Ta région fait la taille de quel pays ?
+- 056 (01/01 12 h 30) · Quiz 7 (Brésil, Mexique, Grèce…)

@@ -172,6 +172,42 @@
   {
    "q": "wash or wipe countries map",
    "angle": "Ton pays se lave ou s’essuie ?"
+  },
+  {
+   "q": "combien de pays tiennent dans l'océan Pacifique",
+   "angle": "Combien de pays tiennent dans le Pacifique ? — preuve Scale Check 200 K"
+  },
+  {
+   "q": "pays qui tourne comme une aiguille d'horloge",
+   "angle": "Suite 053 : un pays qui tourne — preuve 152 K / 161 K"
+  },
+  {
+   "q": "what if every country spun like a clock",
+   "angle": "Suite 053 (EN)"
+  },
+  {
+   "q": "taille de chaque pays longueur de son nom",
+   "angle": "Cartogramme : taille = longueur du nom — preuve Globe ball 236 K"
+  },
+  {
+   "q": "carte du monde ordre alphabétique",
+   "angle": "Carte rangée par ordre alphabétique — preuve Crustline 197 K"
+  },
+  {
+   "q": "un drapeau est faux sur cette carte",
+   "angle": "Quiz : un drapeau faux — preuve Globequake 274 K"
+  },
+  {
+   "q": "pays où il neige le plus au monde",
+   "angle": "Le pays où il neige le plus — preuve GeoGlobeTales 729 K"
+  },
+  {
+   "q": "pourquoi le Portugal n'est pas espagnol",
+   "angle": "Pourquoi X n'est pas Y (histoire-géo) — preuve 611 K"
+  },
+  {
+   "q": "combien de pays tiennent en Eurasie",
+   "angle": "Combien de pays tiennent dans un continent — preuve 159 K"
   }
  ]
 }

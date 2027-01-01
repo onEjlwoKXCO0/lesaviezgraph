@@ -53,6 +53,48 @@
   - **P1 « Ton pays se lave ou s'essuie ? »** (620 K, 1 481 commentaires : le meilleur déclencheur de commentaires de la liste). Condition : une source fiable par pays (enquête publiée) ; sans source, on ne le fait pas (§8).
   - **Écartés :** vote de l'ONU sur l'alimentation, « everyone went back », restitution des trésors (sujets politiques, que Meta peut classer « politique ») ; milliardaires (hors niche) ; Russie-États-Unis (déjà fait : Diomède, et 2 949 vues chez eux) ; congé maternité (2 025 vues : pas de demande).
 
+## 5. Veille du 01/01/2027 (relevé automatique, YouTube Shorts + Instagram)
+- **Méthode :** recherche YouTube (30 requêtes : créateurs de PLAN-100K et `sujets-candidats.json`) dans le navigateur intégré, filtre ≥ 100 000 vues et ≤ 30 jours ; chaîne et durée vérifiées avec yt-dlp quand c'était possible. Attention : YouTube traduit les titres anglais en français, la langue d'origine est indiquée quand elle a été vérifiée.
+- **whatsonearth2026 (Instagram) :** toujours 83 publications, aucun nouveau reel depuis le relevé du 30/12.
+
+| Vidéo (lien) | Chaîne | Vues | Publiée | Mécanique | Pour nous |
+|---|---|---|---|---|---|
+| [How Many Countries Fit in the Pacific Ocean?](https://www.youtube.com/shorts/jt_x3FBzX6Q) (EN, 14 s) | Scale Check | 200 066 | 28/12 | les 195 pays tombent un par un à taille réelle, du plus petit au plus grand | **P1** « Combien de pays tiennent dans le Pacifique ? » |
+| [How Many Countries REALLY Fit in the Pacific?](https://www.youtube.com/shorts/wxaO2FFhBVM) | non relevée | 323 000 | ~29/12 | même idée, vraies formes | preuve n° 2 du même sujet |
+| [Jusqu'où va l'Italie si elle tourne comme une aiguille d'horloge ?](https://www.youtube.com/shorts/jmVqPH74Wgg) | non relevée (yt-dlp en échec) | 152 000 | 31/12 (19 h avant le relevé) | un pays tourne autour d'un point, on regarde où il tombe | **P1** suite de notre 053 (Italie à l'envers, IG 1 589) |
+| [What If Every Country Spun Like a Clock Hand?](https://www.youtube.com/shorts/AoqT15oEfB0) | non relevée | 161 000 | 31/12 | même mécanique, tous les pays | preuve n° 2 |
+| [What If Every Country Became as Big as Its Name Is Long?](https://www.youtube.com/shorts/FxFA0lQbxdk) (EN, 41 s) | Globe ball | 236 419 | 27/12 | cartogramme : taille = longueur du nom | **P1** cartogramme (famille de 051) avec les noms français |
+| [What If Every Country Was as Big as Its Name Is Long?](https://www.youtube.com/shorts/jmDsLRmuTBk) | non relevée (countryballs) | 2 100 000 | 31/12 | même idée avec personnages | preuve du sujet, pas du style (personnages interdits) |
+| [What If the World Map Was in Alphabetical Order?](https://www.youtube.com/shorts/2gJymP0OJak) (EN, 43 s) | Crustline | 196 932 | 29/12 | chaque pays va à côté de son voisin alphabétique ; « qui serait ton voisin ? » | **P1** avec l'ordre alphabétique français (identité du spectateur) |
+| [One Flag on This Map Is WRONG](https://www.youtube.com/shorts/SSuqgZNNmzA) (EN, 18 s) | Globequake | 274 473 | 29/12 | quiz : un drapeau faux (ancien) sur une carte, 4 s par manche, 3 niveaux | **P1** quiz nouvelle formule (ou 3e format créateur si le quiz perd sa place) |
+| [Guess the 10 Countries by Missing Letters!](https://www.youtube.com/shorts/WqUhStk9ulY) | non relevée | 478 000 | ~24/12 | quiz lettres manquantes | P2 quiz |
+| [Which Country Gets the Most Snow?](https://www.youtube.com/watch?v=McBnkBSAxFM) (EN, 71 s) | GeoGlobeTales | 729 024 (17 920 j'aime) | 26/12 | carte du monde d'une donnée de saison, réponse inattendue | **P1** « Le pays où il neige le plus » (janvier) |
+| [New Zealand Fell Off The Map](https://www.youtube.com/watch?v=tdgjkCpaIdM) (42 s) | NationVS | 714 254 | 30/12 | pays oublié sur les cartes, en histoire avec personnages | P3 (personnages ; la Nouvelle-Zélande vient d'être traitée en 053) |
+| [La France plus petite que le Texas ?](https://www.youtube.com/watch?v=lqhe96mHIDk) (FR, 16 s) | Pays en boules | 217 661 | 26/12 | comparaison de taille France / État américain | P2 « Combien de France dans le Texas / l'Alaska ? » (Alaska déjà vu en 036 : angle à changer) |
+| [Pourquoi le Portugal n'est pas espagnol ?](https://www.youtube.com/shorts/zgbX1PcR6d8) | non relevée | 611 000 | 30/12 | question d'histoire-géo sur deux voisins | P2 (histoire ; pas de guerre à l'écran) |
+| [Pourquoi la Belgique n'est pas française ?](https://www.youtube.com/shorts/xo3HeCHXCSo) | non relevée | 146 000 | 31/12 | même formule | P2, public belge |
+| [La France touche les Pays-Bas… et la Belgique est furieuse](https://www.youtube.com/shorts/NqEV44xIDRw) | non relevée (personnages) | 616 000 | ~24/12 | notre sujet 054 en humour | leçon : même sujet, 616 K chez eux, 691 chez nous |
+| [Combien de pays tiennent en Eurasie ?](https://www.youtube.com/shorts/fxqOPq3LGUo) | non relevée | 159 000 | 31/12 | série « combien de pays tiennent » | P2 |
+| [Les 7 continents en 13 secondes](https://www.youtube.com/shorts/q9I4n7r_kwI) | non relevée | 194 000 | 31/12 | carte très courte, rythme | P3 |
+| [Mysterious Underground City (Derinkuyu)](https://www.youtube.com/shorts/BD5Zf28CfqQ) | non relevée | 688 000 | 30/12 | ville souterraine | P2 (déjà P1 de l'indice ; hors carte) |
+| [Le meilleur plat de chaque pays](https://www.youtube.com/shorts/8OV4lZxCpQQ) | non relevée | 170 000 | 26/12 | « … de chaque pays » | P2 (sources par pays à trouver) |
+
+- **Écartés :** carte de Noël de GeoGlobeTales (3 M, saison passée) ; Kaliningrad (résultats politiques et militaires) ; « La France offre la Corse à la Belgique » (personnages).
+
+### Sujets proposés pour le 02/01 et le 03/01 (décision de Claude, 01/01/2027)
+| Jour, heure | Place | Sujet | Preuve |
+|---|---|---|---|
+| 02/01 12 h 30 | quiz ou 3e format créateur | Un drapeau est faux sur cette carte (drapeaux anciens, 3 niveaux) | Globequake 274 K en 3 j |
+| 02/01 14 h 30 | format créateur | Combien de pays tiennent dans l'océan Pacifique ? | Scale Check 200 K (3 j) + 323 K |
+| 02/01 16 h 30 | suite de 053 | Et si la France tournait comme une aiguille d'horloge ? (où tombe-t-elle à 90°, 180°…) | 152 K et 161 K en 1 j ; notre 053 IG 1 589 (12 ×) |
+| 02/01 19 h | suite de 055 | Ton pays fait la taille de quelle région française ? (Belgique, Suisse, Tunisie…) | notre 055 IG 1 312 (10 ×), record d'interactions IG |
+| 03/01 12 h 30 | quiz ou 3e format créateur | Devine ces pays avec des lettres en moins | 478 K (8 j) ; version FR 279 K (indice du 31/12) |
+| 03/01 14 h 30 | format créateur | Et si la carte du monde était rangée par ordre alphabétique ? | Crustline 197 K (3 j) |
+| 03/01 16 h 30 | suite de 051 | Et si chaque pays avait la taille de la longueur de son nom ? | Globe ball 236 K ; 2,1 M en 1 j ; notre 051 |
+| 03/01 19 h | format créateur | Quel pays reçoit le plus de neige au monde ? | GeoGlobeTales 729 K (6 j) |
+
+Règle du quiz : si le quiz 7 (056) passe 1 000 vues Facebook à 24 h, les places de 12 h 30 sont des quiz ; sinon ce sont des formats de créateurs (les deux sujets ont leur propre preuve externe, ils restent valables). Faits à vérifier à 2 sources avant les textes (drapeaux anciens, superficies, neige : méthode de mesure à préciser).
+
 <!-- classement-auto:debut -->
 ## Classement automatique des idées (indice d'explosion du 2026-12-31)
 
