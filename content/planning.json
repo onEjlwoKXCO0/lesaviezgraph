@@ -99,6 +99,38 @@
     "richesse",
     "redimensionné"
    ]
+  },
+  {
+   "quand": "2027-01-02T14:30",
+   "sujet": "Ta région fait la taille de quel pays ? Partie 2",
+   "mots": [
+    "région",
+    "quel pays",
+    "PACA"
+   ]
+  },
+  {
+   "quand": "2027-01-02T16:30",
+   "sujet": "Qu'y a-t-il pile sous ton pays, de l'autre côté de la Terre ?",
+   "mots": [
+    "autre côté de la Terre",
+    "sous ton pays"
+   ]
+  },
+  {
+   "quand": "2027-01-02T19:00",
+   "sujet": "Combien de pays tiennent dans l'océan Pacifique ?",
+   "mots": [
+    "Pacifique"
+   ]
+  },
+  {
+   "quand": "2027-01-03T12:30",
+   "sujet": "Combien de pays faut-il traverser pour aller de la France à la Chine ?",
+   "mots": [
+    "traverser",
+    "France à la Chine"
+   ]
   }
  ]
 }
