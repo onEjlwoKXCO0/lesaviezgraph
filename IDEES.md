@@ -96,49 +96,60 @@
 Règle du quiz : si le quiz 7 (056) passe 1 000 vues Facebook à 24 h, les places de 12 h 30 sont des quiz ; sinon ce sont des formats de créateurs (les deux sujets ont leur propre preuve externe, ils restent valables). Faits à vérifier à 2 sources avant les textes (drapeaux anciens, superficies, neige : méthode de mesure à préciser).
 
 <!-- classement-auto:debut -->
-## Classement automatique des idées (indice d'explosion du 2026-12-31)
+## Classement automatique des idées (indice d'explosion du 2027-01-01)
 
 Priorité : P1 = top 3 (à produire dans les 3 jours), P2 = rangs 4 à 8 (à planifier), P3 = le reste (en attente). Avant de lancer une idée : vérifier `content/sujets-publies.md` et la condition de lancement de sa fiche ci-dessus.
 
 | Priorité | # | Idée | Requête | Indice | Vitesse (vues/j) | Saturation |
 |---|---|---|---|---|---|---|
-| P1 | 1 | Ville souterraine en Turquie — preuve whatsonearth2026 38 K | Derinkuyu ville souterraine | 377 250 | 503 000 | 50 % |
-| P1 | 2 | Je recolle tous les continents (Pangée) — preuve whatsonearth2026 753 K vues | Pangée continents recollés | 178 824 | 253 333 | 59 % |
-| P1 | 3 | … de chaque pays : plats nationaux | plat national de chaque pays carte | 116 265 | 134 000 | 26 % |
-| P2 | 4 | Combien de France dans l'Iran ? | Iran taille réelle | 76 267 | 104 000 | 53 % |
-| P2 | 5 | Belgique (public) | Belgique géographie | 56 667 | 85 000 | 67 % |
-| P2 | 6 | Antarctique | Antarctique taille | 46 883 | 77 600 | 79 % |
-| P2 | 7 | Le monde redimensionné par la population | si la taille des pays dépendait de leur population | 43 680 | 56 000 | 44 % |
-| P2 | 8 | Le monde redimensionné par la population (EN) | world map if countries were sized by population | 36 960 | 56 000 | 68 % |
-| P3 | 9 | Série Combien de France | combien de France dans | 36 375 | 48 500 | 50 % |
-| P3 | 10 | Quiz 5 pays | quiz pays du monde | 32 824 | 46 500 | 59 % |
-| P3 | 11 | Je transforme la carte : fusionner / échanger des pays — preuve whatsonearth2026 44-63 K | fusionner la France avec | 32 312 | 47 000 | 62 % |
-| P3 | 12 | Québec (public) | Québec géographie | 31 263 | 44 000 | 57 % |
-| P3 | 13 | Russie | Russie taille | 30 789 | 39 000 | 42 % |
-| P3 | 14 | Je transforme la carte avec des chiffres réels — preuve whatsonearth2026 552 K | pont entre la France et les États-Unis | 26 793 | 42 500 | 74 % |
-| P3 | 15 | Combien de pays tiennent dans la France ? | combien de pays tiennent dans la France | 24 474 | 31 000 | 42 % |
-| P3 | 16 | Le pays le plus étrange | pays le plus étrange du monde | 23 467 | 32 000 | 53 % |
-| P3 | 17 | Algérie (public) | Algérie plus grand pays d'Afrique | 22 769 | 32 000 | 57 % |
-| P3 | 18 | Bizarrerie : la Russie coupée de la Russie | Kaliningrad | 18 850 | 19 500 | 7 % |
-| P3 | 19 | Le monde redimensionné par les francophones | carte du monde nombre de francophones | 18 406 | 31 000 | 81 % |
-| P3 | 20 | Baarle (Belgique / Pays-Bas) | Baarle | 16 204 | 29 167 | 89 % |
-| P3 | 21 | Suisse (public) | Suisse géographie | 13 810 | 19 333 | 56 % |
-| P3 | 22 | Bizarrerie : l'île qui change de pays | île des Faisans | 13 333 | 20 000 | 67 % |
-| P3 | 23 | Lune contre Australie | Australie plus large que la Lune | 12 817 | 21 500 | 81 % |
-| P3 | 24 | Lune contre Australie (EN) | Australia wider than the moon | 11 180 | 21 500 | 96 % |
-| P3 | 25 | Quiz drapeaux | quiz drapeaux combien sur 20 | 7 920 | 12 000 | 68 % |
-| P3 | 26 | D'où ça vient vraiment : marques que tu crois américaines (texte + drapeaux, pas de logo) | marques que tu crois américaines | 6 540 | 10 900 | 80 % |
-| P3 | 27 | D'où ça vient vraiment : dessins animés de ton enfance (noms seuls, pas de personnage) | dessins animés de chaque pays | 6 229 | 9 733 | 72 % |
-| P3 | 28 | Groenland | Groenland taille | 5 843 | 9 600 | 78 % |
-| P3 | 29 | Micronations / plus petit pays | plus petit pays du monde | 5 740 | 9 567 | 80 % |
-| P3 | 30 | … de chaque pays : prénoms (identité du spectateur) — preuve whatsonearth2026 famille « de chaque pays » 205-810 K | prénom le plus donné dans chaque pays | 3 438 | 5 429 | 73 % |
-| P3 | 31 | Carte de Mercator / vraie taille | vraie taille des pays | 3 120 | 3 900 | 40 % |
-| P3 | 32 | Le jumeau à l'envers : l'Italie retournée tombe sur la Nouvelle-Zélande (preuve : warm.sector 21,7 K envois) | Nouvelle-Zélande Italie à l'envers | 2 250 | 4 000 | 88 % |
-| P3 | 33 | Le monde redimensionné par les budgets militaires (YouTube seulement) | dépenses militaires par pays carte | 1 067 | 1 920 | 89 % |
-| P3 | 34 | Pays non reconnus | pays qui n'existent pas | 953 | 1 800 | 94 % |
-| P3 | 35 | Classement animé des géants | plus grands pays du monde | 893 | 1 462 | 78 % |
-| P3 | 36 | Île aux serpents (Queimada Grande) — preuve whatsonearth2026 18 K | île interdite Brésil serpents | 712 | 1 300 | 90 % |
-| P3 | 37 | Enclaves | enclave pays | 700 | 1 400 | 100 % |
-| P3 | 38 | Bizarrerie : la ville coupée des États-Unis | Point Roberts | 682 | 1 300 | 95 % |
-| P3 | 39 | Îles isolées | île la plus isolée du monde | 325 | 536 | 79 % |
+| P1 | 1 | Cartogramme : taille = longueur du nom — preuve Globe ball 236 K | taille de chaque pays longueur de son nom | 628 150 | 739 000 | 30 % |
+| P1 | 2 | Carte de Mercator / vraie taille | vraie taille des pays | 493 679 | 601 000 | 36 % |
+| P1 | 3 | Combien de pays faut-il traverser au minimum de X à Y ? | fewest countries to cross | 423 391 | 541 000 | 43 % |
+| P2 | 4 | Ton pays se lave ou s’essuie ? | wash or wipe countries map | 242 000 | 286 000 | 31 % |
+| P2 | 5 | Ville souterraine en Turquie — preuve whatsonearth2026 38 K | Derinkuyu ville souterraine | 235 594 | 359 000 | 69 % |
+| P2 | 6 | Suite 053 : un pays qui tourne — preuve 152 K / 161 K | pays qui tourne comme une aiguille d'horloge | 221 717 | 329 000 | 65 % |
+| P2 | 7 | Combien de pays tiennent dans le Pacifique ? — preuve Scale Check 200 K | combien de pays tiennent dans l'océan Pacifique | 219 643 | 257 143 | 28 % |
+| P2 | 8 | Je recolle tous les continents (Pangée) — preuve whatsonearth2026 753 K vues | Pangée continents recollés | 211 111 | 253 333 | 33 % |
+| P3 | 9 | Pourquoi X n'est pas Y (histoire-géo) — preuve 611 K | pourquoi le Portugal n'est pas espagnol | 196 000 | 308 000 | 73 % |
+| P3 | 10 | Suite 053 (EN) | what if every country spun like a clock | 164 160 | 228 000 | 56 % |
+| P3 | 11 | Le pays le plus étrange | pays le plus étrange du monde | 143 231 | 196 000 | 54 % |
+| P3 | 12 | Combien de pays tiennent dans un continent — preuve 159 K | combien de pays tiennent en Eurasie | 118 833 | 161 000 | 52 % |
+| P3 | 13 | … de chaque pays : plats nationaux | plat national de chaque pays carte | 116 829 | 141 000 | 34 % |
+| P3 | 14 | Belgique (public) | Belgique géographie | 107 857 | 151 000 | 56 % |
+| P3 | 15 | Le pays où il neige le plus — preuve GeoGlobeTales 729 K | pays où il neige le plus au monde | 93 986 | 146 200 | 71 % |
+| P3 | 16 | Suisse (public) | Suisse géographie | 76 667 | 92 000 | 33 % |
+| P3 | 17 | Quiz : un drapeau faux — preuve Globequake 274 K | un drapeau est faux sur cette carte | 72 438 | 91 500 | 42 % |
+| P3 | 18 | Le jumeau à l'envers : l'Italie retournée tombe sur la Nouvelle-Zélande (preuve : warm.sector 21,7 K envois) | Nouvelle-Zélande Italie à l'envers | 62 400 | 96 000 | 70 % |
+| P3 | 19 | Le monde redimensionné par la population | si la taille des pays dépendait de leur population | 60 800 | 76 000 | 40 % |
+| P3 | 20 | Quiz 5 pays | quiz pays du monde | 57 000 | 76 000 | 50 % |
+| P3 | 21 | Classement animé des géants | plus grands pays du monde | 48 714 | 62 000 | 43 % |
+| P3 | 22 | Québec (public) | Québec géographie | 45 294 | 70 000 | 71 % |
+| P3 | 23 | Antarctique | Antarctique taille | 45 101 | 64 833 | 61 % |
+| P3 | 24 | Combien de France dans l'Iran ? | Iran taille réelle | 41 643 | 53 000 | 43 % |
+| P3 | 25 | Série Combien de France | combien de France dans | 30 470 | 43 800 | 61 % |
+| P3 | 26 | Je transforme la carte : fusionner / échanger des pays — preuve whatsonearth2026 44-63 K | fusionner la France avec | 29 688 | 38 000 | 44 % |
+| P3 | 27 | Bizarrerie : la Russie coupée de la Russie | Kaliningrad | 25 375 | 28 000 | 19 % |
+| P3 | 28 | Combien de pays tiennent dans la France ? | combien de pays tiennent dans la France | 25 188 | 29 250 | 28 % |
+| P3 | 29 | Algérie (public) | Algérie plus grand pays d'Afrique | 24 115 | 33 000 | 54 % |
+| P3 | 30 | Quiz drapeaux | quiz drapeaux combien sur 20 | 21 600 | 30 000 | 56 % |
+| P3 | 31 | Le monde redimensionné par la population (EN) | world map if countries were sized by population | 20 000 | 25 000 | 40 % |
+| P3 | 32 | Groenland | Groenland taille | 14 348 | 22 000 | 70 % |
+| P3 | 33 | Baarle (Belgique / Pays-Bas) | Baarle | 13 759 | 26 143 | 95 % |
+| P3 | 34 | Russie | Russie taille | 13 357 | 17 000 | 43 % |
+| P3 | 35 | … de chaque pays : prénoms (identité du spectateur) — preuve whatsonearth2026 famille « de chaque pays » 205-810 K | prénom le plus donné dans chaque pays | 11 200 | 16 000 | 60 % |
+| P3 | 36 | Le monde redimensionné par les francophones | carte du monde nombre de francophones | 10 385 | 18 000 | 85 % |
+| P3 | 37 | Lune contre Australie | Australie plus large que la Lune | 8 759 | 14 333 | 78 % |
+| P3 | 38 | Lune contre Australie (EN) | Australia wider than the moon | 8 144 | 14 333 | 86 % |
+| P3 | 39 | D'où ça vient vraiment : marques que tu crois américaines (texte + drapeaux, pas de logo) | marques que tu crois américaines | 6 585 | 10 900 | 79 % |
+| P3 | 40 | Micronations / plus petit pays | plus petit pays du monde | 5 867 | 9 600 | 78 % |
+| P3 | 41 | Bizarrerie : l'île qui change de pays | île des Faisans | 4 735 | 7 000 | 65 % |
+| P3 | 42 | Je transforme la carte avec des chiffres réels — preuve whatsonearth2026 552 K | pont entre la France et les États-Unis | 1 574 | 2 600 | 79 % |
+| P3 | 43 | D'où ça vient vraiment : dessins animés de ton enfance (noms seuls, pas de personnage) | dessins animés de chaque pays | 1 204 | 2 167 | 89 % |
+| P3 | 44 | Le monde redimensionné par les budgets militaires (YouTube seulement) | dépenses militaires par pays carte | 1 027 | 1 833 | 88 % |
+| P3 | 45 | Bizarrerie : la ville coupée des États-Unis | Point Roberts | 638 | 1 200 | 94 % |
+| P3 | 46 | Îles isolées | île la plus isolée du monde | 625 | 1 000 | 75 % |
+| P3 | 47 | Pays non reconnus | pays qui n'existent pas | 600 | 1 200 | 100 % |
+| P3 | 48 | Île aux serpents (Queimada Grande) — preuve whatsonearth2026 18 K | île interdite Brésil serpents | 416 | 700 | 81 % |
+| P3 | 49 | Enclaves | enclave pays | 393 | 740 | 94 % |
+| P3 | 50 | Combien de pays faut-il traverser au minimum de X à Y ? | combien de pays traverser pour aller | 25 | 50 | 100 % |
 <!-- classement-auto:fin -->
