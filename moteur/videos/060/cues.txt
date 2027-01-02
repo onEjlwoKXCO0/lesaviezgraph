@@ -1,17 +1,16 @@
-# nom  temps(s)  niveau(dB) — SFX Brain (moteur/sfx), +6 dB (règle du 28/12). 060 richesse : whoosh à chaque voyage, un seul pop par phrase, coup grave sur la chute finale
+# nom  temps(s)  niveau(dB) — SFX Brain (moteur/sfx), +6 dB (règle du 28/12). 060 richesse (PIB 2025, voix recollée le 02/01 : temps de sortie)
 data-decrease-long 0.0 -14
 riser-2s-soft 0.2 -16
 data-number-land 3.40 -9
-pop-small-in 4.48 -11
-whoosh-slow-medium 4.6 -13
-whoosh-slow-soft 5.7 -14
-whoosh-slow-medium 7.2 -13
-shimmer-short-bright 8.10 -14
-data-bar-grow 9.1 -12
-pop-large-in 9.72 -8
-whoosh-slow-medium 11.2 -13
-riser-2s-strong 11.5 -15
-data-bar-grow 12.6 -12
-pop-large-in 13.44 -8
-impact-deep-soft 13.44 -12
-swipe-medium-soft 15.4 -14
+whoosh-slow-medium 3.6 -13
+whoosh-slow-soft 4.65 -14
+whoosh-slow-medium 6.15 -13
+shimmer-short-bright 7.05 -14
+data-bar-grow 8.05 -12
+pop-large-in 8.67 -8
+whoosh-slow-medium 10.15 -13
+riser-2s-strong 10.45 -15
+data-bar-grow 11.55 -12
+pop-large-in 12.39 -8
+impact-deep-soft 12.39 -12
+swipe-medium-soft 14.35 -14
