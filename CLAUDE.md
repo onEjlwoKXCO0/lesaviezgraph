@@ -178,7 +178,7 @@ Proposer plusieurs variantes d'accroche. **Pas de putaclic trompeur**, ni de pro
 2. **Compréhension hors de France** (Belgique, Canada, Algérie, Afrique) : toute notion qu'ils peuvent ignorer (Guyane, outre-mer, institutions, sigles) est expliquée en 3-4 mots dans la voix ; le détail va dans le commentaire épinglé.
 3. **Teaser de fin** : compréhensible sans contexte, en une phrase concrète, et aligné sur le planning réel (le sujet annoncé est bien celui qui sort au prochain créneau). Toute promesse est tenue.
 4. **Accroche** : skill viral-hook-creator (3 variantes, 3 patterns), la meilleure gardée, les 2 autres notées dans le journal / `hook_options`.
-5. **Vérité et sources** : chaque chiffre et chaque affirmation vérifiés (2 sources), la nuance trouvée pendant la vérification va dans le commentaire épinglé (« Bonus »).
+5. **Vérité et sources** : chaque chiffre et chaque affirmation vérifiés (2 sources), la nuance trouvée pendant la vérification va dans le commentaire épinglé (« Bonus »), **avec les données les plus récentes publiées** (§8, règle 7).
 6. **Diction** : consignes de ton phrase par phrase, prononciation des noms difficiles, nombres écrits comme ils se disent.
 7. **Une seule variable** : le texte ne change rien d'autre que ce que le test prévoit.
 8. **Escalier et chutes** : chaque phrase apporte un fait nouveau plus fort que le précédent, plusieurs chutes jusqu'à la fin (la dernière est la plus forte) ; ~25 s visées ; aucune phrase de remplissage.
@@ -408,6 +408,7 @@ Règles : 1 idée par slide · ~40 mots max par slide · toujours une unité · 
 4. Santé : informatif uniquement, jamais de conseil (« tu devrais… »).
 5. Noter dans `sources[]` le titre lisible + l'URL. La slide `sources` (dernière) les affiche automatiquement.
 6. En cas de doute → on ne publie pas. Statut `idea` tant que ce n'est pas vérifié.
+7. **Toujours les données les plus récentes (règle de l'utilisateur du 02/01/2027).** Avant d'écrire un texte, vérifier quelle est la dernière année ou la dernière version publiée par la source (ex. API Banque mondiale avec `mrv=1`, dernière révision ONU, dernier recensement) et l'utiliser ; ne jamais reprendre un fichier déjà téléchargé sans revérifier. Si une année plus récente change une affirmation, on réécrit la phrase. L'année est affichée à l'écran et dans les sources. Raté qui a causé la règle : vidéo 060 écrite avec le PIB 2024 alors que 2025 était publié ; en 2025, la Russie repassait devant l'Italie et la phrase « plus petite que l'Italie » devenait fausse.
 
 **Liste noire des mythes à ne jamais publier :** on n'utilise que 10 % de son cerveau · mémoire du poisson rouge de 3 secondes · Grande Muraille visible depuis l'espace à l'œil nu · Napoléon était petit · les taureaux détestent le rouge · carte des goûts sur la langue · Einstein nul en maths · casques à cornes des Vikings · chauves-souris aveugles · chewing-gum avalé qui reste 7 ans. *(Exception : la série « Mytho ou pas ? », où le mythe est présenté puis démonté avec le tampon MYTHO, comme le post 005.)*
 
