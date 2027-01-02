@@ -66,13 +66,13 @@ const AUD = { '250': 'France', '056': 'Belgique', '012': 'Algérie', '756': 'Sui
 const unwrap = (() => { let p = null; return (l) => { if (p !== null) { while (l - p > 180) l -= 360; while (l - p < -180) l += 360; } p = l; return l; }; })();
 const K0 = face(unwrap(-205), 40), K1 = face(unwrap(-178), 18), K2 = face(unwrap(-162), 10), K3 = face(unwrap(-160), 2), K4 = face(unwrap(R2[0]), R2[1]), K5 = face(unwrap(-250), 38);
 const cam = makeCam([
-  { t: 0, ...K0, d: 4.2, p: 0.02, y: -1.4 }, { t: 2.2, ...K0, d: 2.85, p: 0.2, y: 0.05 }, { t: 4.4, ...K1, d: 2.85, p: 0.2, y: 0.1 },
+  { t: 0, ...K0, d: 3.4, p: 0.04, y: -1.5 }, { t: 2.2, ...K0, d: 2.75, p: 0.22, y: 0.05 }, { t: 4.4, ...K1, d: 2.85, p: 0.2, y: 0.1 },
   { t: 7.4, ...K2, d: 3.05, p: 0.16, y: 0.25 }, { t: 8.6, ...face(unwrap(-200), -25), d: 3.1, p: 0.12, y: 0.1 }, { t: 9.6, ...K3, d: 3.45, p: 0.06, y: 0.0 }, { t: 12.3, ...K3, d: 3.3, p: 0.1, y: -0.15 },
   { t: 13.9, ...K4, d: 3.05, p: 0.2, y: -0.05 }, { t: 15.9, ...K4, d: 2.9, p: 0.24, y: 0.1 }, { t: DUR, ...K5, d: 3.4, p: 0.08, y: 0.0 },
 ]);
 const SHAPES = [];
 function drop(o, t) {
-  if (o.big) { const t0 = o.id === '643' ? 0.15 : o.tl - 1.2; if (t < t0) return; const kk = ease((t - t0) / (o.tl - t0));
+  if (o.big) { const t0 = o.id === '643' ? 0.0 : o.tl - 1.2; if (t < t0) return; const kk = o.id === '643' ? ease(t / 2.2) : ease((t - t0) / (o.tl - t0)); // la Russie est au-dessus du Pacifique dès 2,2 s (1re récompense avant 1,5 s : elle quitte sa place), se pose sur « sans problème »
     const f = o.id === '643' ? [russia.ctr[0] - 360, russia.ctr[1]] : o.from[0] < -20 ? o.from : [o.from[0] - 360, o.from[1]];
     const at = [lerp(f[0], o.pos[0], kk), lerp(f[1], o.pos[1], kk) + Math.sin(kk * Math.PI) * 5];
     SHAPES.push([o.pts, at, clamp((t - t0) / 0.3), FLAGS[o.id]]);
