@@ -111,7 +111,11 @@
    "date": "2027-01-02",
    "time": "21:00",
    "format": "révélation",
-   "candidates": []
+   "candidates": [],
+   "post_id": "039",
+   "issue": 55,
+   "status": "manual",
+   "prepared_at": "2027-01-02T11:22+00:00"
   }
  ]
 }
