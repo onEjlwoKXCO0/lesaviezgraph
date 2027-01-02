@@ -45,7 +45,9 @@ function drawFx(t) {
   pill(X, innerWidth / 2, 335, 'richesse = tout ce que le pays produit en un an (PIB)', 'rgba(12,14,20,.88)', '#F3EEE3', 14, 1, win(t, -1, 2.9, 0.1, 0.4));
   ringAt(X, [90, 62], (t - T.fond) / 1.0, '#F2B766', 80, 3); 
   tagAt(X, [84, 60], 'Russie · 2 561 milliards $', win(t, 0.9, 4.9, 0.3, 0.4), { size: 14 });
-  tagAt(X, [-100, 58], 'Canada · 2 321', win(t, 5.0, 6.2, 0.2, 0.3)); tagAt(X, [134, -25], 'Australie · 1 805', win(t, 5.7, 7.4, 0.2, 0.4));
+  tagAt(X, [-100, 58], 'Canada · 2 321', win(t, 4.9, 6.6, 0.2, 0.3)); tagAt(X, [134, -25], 'Australie · 1 805', win(t, 5.6, 7.9, 0.2, 0.4));
+  // jauge qui reste pendant le voyage Canada → Australie → Europe (retour utilisateur du 02/01 : « on n'a pas le temps de voir les nombres »)
+  bars(X, t, win(t, 4.8, 8.6, 0.3, 0.4), 'PIB 2025 · MILLIARDS DE DOLLARS (BANQUE MONDIALE)', [['Russie', 2561, '2 561', '#F2B766'], ['Canada', 2321, '2 321', '#C9B6E4'], ['Australie', 1805, '1 805', '#C9B6E4']], 4.9, 2700);
   // pays de notre public, pendant la vue Europe
   tagAt(X, [2.5, 46.5], 'France · 3 380', win(t, 7.6, 10.9, 0.3, 0.4), { dy: 30, size: 12 }); tagAt(X, [8.2, 46.8], 'Suisse · 1 044', win(t, 7.8, 10.9, 0.3, 0.4), { dy: -34, size: 12 });
   tagAt(X, [3, 30], 'Algérie · 287', win(t, 7.9, 9.1, 0.3, 0.4), { size: 12 }); tagAt(X, [-6, 32], 'Maroc · 184', win(t, 8.0, 9.1, 0.3, 0.4), { dy: 30, size: 12 });
